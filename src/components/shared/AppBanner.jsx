@@ -1,5 +1,6 @@
 import useThemeSwitcher from '../../hooks/useThemeSwitcher';
 import { FiArrowDownCircle } from 'react-icons/fi';
+import { MapPinIcon } from '@heroicons/react/24/solid';
 import developerLight from '../../images/developer.svg';
 import developerDark from '../../images/developer-dark.svg';
 import { motion } from 'framer-motion';
@@ -37,8 +38,20 @@ const AppBanner = () => {
 					}}
 					className="font-general-medium mt-4 text-lg md:text-xl lg:text-2xl xl:text-3xl text-center sm:text-left leading-normal text-gray-500 dark:text-gray-200"
 				>
-					Unity XR Developer | <br/>
-					&ensp;Full-Stack .NET Developer			
+					Full-Stack AI and XR Engineer
+				</motion.p>
+				<motion.p
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					transition={{
+						ease: 'easeInOut',
+						duration: 0.9,
+						delay: 0.3,
+					}}
+					className="font-general-semibold mt-4 flex items-center justify-center sm:justify-start text-lg md:text-xl text-gray-600 dark:text-gray-200"
+				>
+					<MapPinIcon className="h-6 w-6 mr-2 text-red-500" aria-hidden="true" />
+					Bergen, Norway
 				</motion.p>
 				{/* <motion.div
 					initial={{ opacity: 0 }}
