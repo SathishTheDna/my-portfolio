@@ -1,105 +1,155 @@
-import { FaReact, FaHtml5, FaCss3Alt, FaPython, FaJava, FaGit, FaSourcetree, FaAws } from 'react-icons/fa';
-import { TbHexagonLetterCFilled } from "react-icons/tb";
-import { SiJavascript, SiTypescript, SiCsharp, SiCplusplus, SiMysql, SiUnity, SiThreedotjs, SiAframe, SiOpengl, SiWebrtc, SiDocker, SiSubversion, SiGithub, SiBitbucket, SiJira, SiLinux } from 'react-icons/si';
+import { FaAws, FaPython, FaJava, FaReact, FaHtml5, FaCss3Alt } from 'react-icons/fa';
+import {
+	SiCsharp, SiCplusplus, SiTypescript, SiJavascript, SiVercel, SiOnnx, SiNvidia, SiOpencv,
+	SiTensorflow, SiUnity, SiThreedotjs, SiOpengl, SiTailwindcss, SiDotnet, SiWebrtc, SiPostgresql,
+	SiSqlite, SiSupabase, SiDocker, SiLinux, SiGithub, SiAnthropic, SiGithubcopilot, SiGoogle,
+	SiAframe, SiAzuredevops, SiSubversion, SiJira,
+} from 'react-icons/si';
+import {
+	TbDatabase, TbTopologyStar3, TbBrain, TbVectorTriangle, TbRobot, TbWand, TbPlugConnected,
+	TbBrandOpenSource, TbCloudComputing, TbServer, TbDeviceDesktop, TbBrowser, TbBrandWindows,
+	TbHexagonLetterCFilled, TbScan, TbCube, TbSparkles, TbPalette, TbBug, TbApi, TbCardboards,
+	TbLayoutKanban,
+} from 'react-icons/tb';
+import { VscAzure } from 'react-icons/vsc';
 import { ReactComponent as BabylonIcon } from '../images/skills/babylon.svg';
+import { ReactComponent as TortoiseSVNIcon } from '../images/skills/tortoise-svn.svg';
 import { ReactComponent as MetaIcon } from '../images/skills/meta.svg';
-import { ReactComponent as HTCViveIcon } from '../images/skills/htc-vive.svg';
 import { ReactComponent as OpenXRIcon } from '../images/skills/openxr.svg';
 import { ReactComponent as ARCoreIcon } from '../images/skills/arcore.svg';
 import { ReactComponent as VuforiaIcon } from '../images/skills/vuforia.svg';
-import { ReactComponent as EighthWallWebIcon } from '../images/skills/eighthwall.svg';
-import { ReactComponent as ARjsIcon } from '../images/skills/arjs.svg';
 import { ReactComponent as WebXRIcon } from '../images/skills/webxr.svg';
 import { ReactComponent as AspDotNetIcon } from '../images/skills/aspdotnet.svg';
 import { ReactComponent as SQLServerIcon } from '../images/skills/sql-server.svg';
 import { ReactComponent as SignalRIcon } from '../images/skills/signalr.svg';
 import { ReactComponent as PostmanIcon } from '../images/skills/postman.svg';
-import { ReactComponent as TortoiseSVNIcon } from '../images/skills/tortoise-svn.svg';
-import { ReactComponent as MeldIcon } from '../images/skills/meld.svg';
-import { ReactComponent as VisualStudioIcon } from '../images/skills/visual-studio.svg';
-import { ReactComponent as VSCodeIcon } from '../images/skills/visual-studio-code.svg';
-import { ReactComponent as IoTIcon } from '../images/skills/IoT.svg';
 
+// Categories in order of relevance. Items are ordered by strength within each category.
+// A category has either data (a flat list) or groups (titled sub-lists).
 export const skillsData = [
-    {
-        id: 1,
-        title: 'Programming Languages',
-        data: [
-            { id: 1, title: 'C#', icon: <SiCsharp /> },
-            { id: 2, title: 'JavaScript', icon: <SiJavascript /> },
-            { id: 3, title: 'TypeScript', icon: <SiTypescript /> },
-            { id: 4, title: 'C++', icon: <SiCplusplus /> },
-            { id: 5, title: 'Python', icon: <FaPython /> },
-            { id: 6, title: 'Java', icon: <FaJava /> },
-            { id: 7, title: 'C', icon: <TbHexagonLetterCFilled /> },
-            { id: 8, title: 'HTML', icon: <FaHtml5 /> },
-            { id: 9, title: 'CSS', icon: <FaCss3Alt /> },
-        ]
-    },
-    {
-        id: 2,
-        title: 'Game Development',
-        data: [
-            { id: 1, title: 'Unity', icon: <SiUnity /> },
-            { id: 2, title: 'three.js', icon: <SiThreedotjs /> },
-            { id: 3, title: 'babylon.js', icon: <BabylonIcon /> },
-            { id: 4, title: 'A-Frame', icon: <SiAframe /> },
-            { id: 5, title: 'OpenGL', icon: <SiOpengl /> },
-        ]
-    },
-    {
-        id: 3,
-        title: 'XR Development',
-        data: [
-            { id: 1, title: 'Meta Quest', icon: <MetaIcon /> },
-            { id: 2, title: 'HTC Vive', icon: <HTCViveIcon /> },
-            { id: 3, title: 'OpenXR', icon: <OpenXRIcon /> },
-            { id: 4, title: 'ARFoundation', icon: <SiUnity /> },
-            { id: 5, title: 'AR Core', icon: <ARCoreIcon /> },
-            { id: 6, title: 'Vuforia', icon: <VuforiaIcon /> },
-            { id: 7, title: '8th Wall Web', icon: <EighthWallWebIcon /> },
-            { id: 8, title: 'AR.js', icon: <ARjsIcon /> },
-            { id: 9, title: 'WebXR', icon: <WebXRIcon /> },
-        ]
-    },
-    {
-        id: 4,
-        title: 'Web Development',
-        data: [
-            { id: 1, title: 'ASP.NET', icon: <AspDotNetIcon /> },
-            { id: 2, title: 'React', icon: <FaReact /> },
-            { id: 3, title: 'MySQL', icon: <SiMysql /> },
-            { id: 4, title: 'SQL Server', icon: <SQLServerIcon /> },
-            { id: 5, title: 'SignalR', icon: <SignalRIcon /> },
-            { id: 6, title: 'WebRTC', icon: <SiWebrtc /> },
-            { id: 7, title: 'AWS', icon: <FaAws /> },
-            { id: 8, title: 'Docker', icon: <SiDocker /> },
-            { id: 9, title: 'Postman', icon: <PostmanIcon /> },
-        ]
-    },
-    {
-        id: 6,
-        title: 'Source Control',
-        data: [
-            { id: 1, title: 'Git', icon: <FaGit /> },
-            { id: 2, title: 'Subversion', icon: <SiSubversion /> },
-            { id: 3, title: 'Github', icon: <SiGithub /> },
-            { id: 4, title: 'Bitbucket', icon: <SiBitbucket /> },
-            { id: 5, title: 'SourceTree', icon: <FaSourcetree /> },
-            { id: 6, title: 'Tortoise SVN', icon: <TortoiseSVNIcon/> },
-            { id: 7, title: 'Meld', icon: <MeldIcon /> },
-        ]
-    },
-    {
-        id: 7,
-        title: 'Miscellaneous',
-        data: [
-            { id: 1, title: 'Visual Studio', icon: <VisualStudioIcon /> },
-            { id: 2, title: 'VS Code', icon: <VSCodeIcon /> },
-            { id: 3, title: 'JIRA', icon: <SiJira /> },
-            { id: 4, title: 'Github Projects', icon: <SiGithub /> },
-            { id: 5, title: 'Linux', icon: <SiLinux /> },
-            { id: 6, title: 'IoT Sensors and Devices', icon: <IoTIcon /> },
-        ]
-    },
+	{
+		id: 'languages',
+		title: 'Languages',
+		data: [
+			{ title: 'C#', icon: <SiCsharp /> },
+			{ title: 'C++', icon: <SiCplusplus /> },
+			{ title: 'Python', icon: <FaPython /> },
+			{ title: 'Java', icon: <FaJava /> },
+			{ title: 'C', icon: <TbHexagonLetterCFilled /> },
+			{ title: 'TypeScript', icon: <SiTypescript /> },
+			{ title: 'JavaScript', icon: <SiJavascript /> },
+			{ title: 'SQL', icon: <TbDatabase /> },
+			{ title: 'Cypher', icon: <TbTopologyStar3 /> },
+		],
+	},
+	{
+		id: 'ai',
+		title: 'AI',
+		groups: [
+			{
+				title: 'Building with LLMs',
+				data: [
+					{ title: 'LLM Integration', icon: <TbBrain /> },
+					{ title: 'Vercel AI SDK', icon: <SiVercel /> },
+					{ title: 'RAG and Embeddings', icon: <TbVectorTriangle /> },
+					{ title: 'AI Agents', icon: <TbRobot /> },
+					{ title: 'Agent Skills', icon: <TbWand /> },
+					{ title: 'MCP', icon: <TbPlugConnected /> },
+					{ title: 'Microsoft Foundry', icon: <VscAzure /> },
+				],
+			},
+			{
+				title: 'Models and Inference',
+				data: [
+					{ title: 'Open-Source Models (Hugging Face)', icon: <TbBrandOpenSource /> },
+					{ title: 'Local and Cloud Deployment', icon: <TbCloudComputing /> },
+					{ title: 'Ollama', icon: <TbServer /> },
+					{ title: 'LM Studio', icon: <TbDeviceDesktop /> },
+					{ title: 'WebLLM', icon: <TbBrowser /> },
+					{ title: 'ONNX Runtime', icon: <SiOnnx /> },
+					{ title: 'TensorFlow Lite', icon: <SiTensorflow /> },
+					{ title: 'TensorRT', icon: <SiNvidia /> },
+					{ title: 'CUDA', icon: <SiNvidia /> },
+					{ title: 'DirectML', icon: <TbBrandWindows /> },
+				],
+			},
+			{
+				title: 'Vision',
+				data: [
+					{ title: 'OCR', icon: <TbScan /> },
+					{ title: 'OpenCV', icon: <SiOpencv /> },
+				],
+			},
+		],
+	},
+	{
+		id: 'xr',
+		title: 'XR and 3D',
+		data: [
+			{ title: 'Unity', icon: <SiUnity /> },
+			{ title: 'Unity DOTS/ECS', icon: <TbCube /> },
+			{ title: 'AI in Unity', icon: <TbSparkles /> },
+			{ title: 'Meta Quest', icon: <MetaIcon /> },
+			{ title: 'Pico', icon: <TbCardboards /> },
+			{ title: 'OpenXR', icon: <OpenXRIcon /> },
+			{ title: 'AR Foundation', icon: <SiUnity /> },
+			{ title: 'ARCore', icon: <ARCoreIcon /> },
+			{ title: 'Vuforia', icon: <VuforiaIcon /> },
+			{ title: 'WebXR', icon: <WebXRIcon /> },
+			{ title: 'three.js', icon: <SiThreedotjs /> },
+			{ title: 'Babylon.js', icon: <BabylonIcon /> },
+			{ title: 'A-Frame', icon: <SiAframe /> },
+			{ title: 'Shaders and Compute Shaders', icon: <TbPalette /> },
+			{ title: 'OpenGL', icon: <SiOpengl /> },
+			{ title: 'RenderDoc', icon: <TbBug /> },
+		],
+	},
+	{
+		id: 'frontend',
+		title: 'Frontend',
+		data: [
+			{ title: 'React', icon: <FaReact /> },
+			{ title: 'Tailwind CSS', icon: <SiTailwindcss /> },
+			{ title: 'HTML', icon: <FaHtml5 /> },
+			{ title: 'CSS', icon: <FaCss3Alt /> },
+		],
+	},
+	{
+		id: 'backend',
+		title: 'Backend and Data',
+		data: [
+			{ title: 'ASP.NET', icon: <AspDotNetIcon /> },
+			{ title: 'ASP.NET Web API', icon: <AspDotNetIcon /> },
+			{ title: 'WPF', icon: <SiDotnet /> },
+			{ title: 'WinForms', icon: <SiDotnet /> },
+			{ title: 'REST APIs', icon: <TbApi /> },
+			{ title: 'SignalR', icon: <SignalRIcon /> },
+			{ title: 'WebRTC', icon: <SiWebrtc /> },
+			{ title: 'PostgreSQL', icon: <SiPostgresql /> },
+			{ title: 'Neo4j', icon: <TbTopologyStar3 /> },
+			{ title: 'SQL Server', icon: <SQLServerIcon /> },
+			{ title: 'SQLite', icon: <SiSqlite /> },
+			{ title: 'Supabase', icon: <SiSupabase /> },
+		],
+	},
+	{
+		id: 'devops',
+		title: 'Cloud, DevOps and Tools',
+		data: [
+			{ title: 'Azure', icon: <VscAzure /> },
+			{ title: 'AWS', icon: <FaAws /> },
+			{ title: 'Docker', icon: <SiDocker /> },
+			{ title: 'Linux', icon: <SiLinux /> },
+			{ title: 'Git and GitHub', icon: <SiGithub /> },
+			{ title: 'Azure DevOps', icon: <SiAzuredevops /> },
+			{ title: 'Subversion (SVN)', icon: <SiSubversion /> },
+			{ title: 'TortoiseSVN', icon: <TortoiseSVNIcon /> },
+			{ title: 'Jira', icon: <SiJira /> },
+			{ title: 'GitHub Projects', icon: <TbLayoutKanban /> },
+			{ title: 'Postman', icon: <PostmanIcon /> },
+			{ title: 'Claude Code', icon: <SiAnthropic /> },
+			{ title: 'GitHub Copilot', icon: <SiGithubcopilot /> },
+			{ title: 'Google Antigravity', icon: <SiGoogle /> },
+		],
+	},
 ];

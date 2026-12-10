@@ -232,3 +232,9 @@ body {
 		opacity: 0.5;
 	}
 }
+
+/* Size inline SVG icons (imported .svg files) to match react-icons in skill chips */
+.skill-chip-icon svg {
+	width: 1.15rem;
+	height: 1.15rem;
+}
