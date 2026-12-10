@@ -3,7 +3,7 @@ import manomotionAddon from '../../images/projects/manomotion-sdk-add-on-plugins
 export const manomotionAddonData = {
 	ProjectId: 'manomotion-addon-plugins',
 	ProjectHeader: {
-		title: 'ManoMotion SDK add-on plugins',
+		title: 'ManoMotion SDK Add-On Plugins',
 		timeline: 'May 2019 - Sep 2019',
 		tags: 'Unity, AR'
 	},
@@ -11,7 +11,7 @@ export const manomotionAddonData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'ManoMotion Add-on Plugins',
+			title: 'ManoMotion SDK Add-On Plugins',
 			img: manomotionAddon
 		}
 	],
@@ -20,24 +20,38 @@ export const manomotionAddonData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'ManoMotion SDK', 'ARFoundation', 'Wikitude', 'Vuforia'
+                    'Unity', 'C#', 'ManoMotion SDK', 'AR Foundation', 'Vuforia', 'Wikitude'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: 'Developed ManoMotion add-on plugins for ARFoundation, Wikitude, and Vuforia SDKs.',
+		ObjectivesDetails: `Plugins that let the ManoMotion hand-tracking SDK work alongside three popular AR SDKs, AR Foundation, Vuforia and Wikitude, so outside developers can add hand gestures to the AR apps they build with them.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `During my internship at ManoMotion, I contributed to the development of Vuforia, Wikitude, and ARFoundation add-on plugins for the ManoMotion SDK. The ManoMotion SDK enables hand tracking and gesture recognition in AR and VR applications, addressing the challenge of accurately detecting and interpreting hand movements and gestures in real-time. By enhancing user interaction and immersion in AR and VR experiences, the ManoMotion SDK plays a crucial role in advancing the capabilities of interactive digital environments.`    
-            },
+				details: `At a Glance: Internship project · SDK-to-SDK integration · AR Foundation, Vuforia and Wikitude · Shared camera feed · Built for outside developers`
+			},
 			{
 				id: 2,
-				details:
-                    `My contribution to the development of add-on plugins aimed to extend the functionality of the ManoMotion SDK, enabling seamless integration with popular AR platforms and empowering developers to create more immersive and interactive AR applications. I collaborated with the community manager at ManoMotion aimed to enhance hand tracking and gesture recognition capabilities in AR and VR applications, facilitating smoother development workflows and accelerating the adoption of advanced interaction features in AR experiences.`
-            }
+				details: `ManoMotion is a Stockholm company that makes an SDK for tracking hands and recognising gestures in AR and VR apps, using only a phone's regular camera. Many developers build their AR apps on another AR SDK, such as Unity's AR Foundation, Vuforia or Wikitude, which tracks the world around the phone. To add ManoMotion's hand tracking to those apps, both SDKs have to run side by side and share the same camera feed.`
+			},
+			{
+				id: 3,
+				details: `What I did:`
+			},
+			{
+				id: 4,
+				details: `1. One Plugin per AR SDK: During my internship, I helped build add-on plugins for AR Foundation, Vuforia and Wikitude. Each plugin is the interface between the ManoMotion SDK and that AR SDK: it shares the camera feed between them, so hand tracking and world tracking run together. Developers can add hand gestures without changing how they build their AR app.`
+			},
+			{
+				id: 5,
+				details: `2. Built for Developers: I worked closely with ManoMotion's community manager, so the plugins were easy for outside developers to pick up and use.`
+			},
+			{
+				id: 6,
+				details: `Outcome: The plugins made the ManoMotion SDK easier to adopt, letting developers use hand tracking with the AR SDK they already knew.`
+			}
 		],
 		ExternalLinksHeading: 'Useful Links',
 		ExternalLinks: []
