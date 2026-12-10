@@ -5,7 +5,7 @@ export const vrArchVizData = {
 	ProjectId: 'vr-architecture-visualization',
 	ProjectHeader: {
 		title: 'VR Architecture Visualization App',
-		timeline: 'May 2018 - July 2018',
+		timeline: 'May 2018 - Jun 2018',
 		tags: 'Unity, VR'
 	},
 	ProjectMedia: [

@@ -49,7 +49,7 @@ export const vrShipSimulatorData = {
 			{
 				id: 1,
 				details:
-                    `VR Ship and Bridge Simulator is an immersive training solution developed during my tenure at Mount Visual in Bergen, specifically for Sayr AS as a demonstration of cost-effective safety navigation practices. Recognizing the challenges and costs associated with traditional in-person ship navigation training, we proposed and executed a comprehensive VR simulator to train individuals in safe navigation practices.`
+                    `VR Ship and Bridge Simulator is an immersive training solution developed during my tenure at Mount Visual in Bergen, specifically for Sayfr AS as a demonstration of cost-effective safety navigation practices. Recognizing the challenges and costs associated with traditional in-person ship navigation training, we proposed and executed a comprehensive VR simulator to train individuals in safe navigation practices.`
 			},
 			{
 				id: 2,
@@ -59,7 +59,7 @@ export const vrShipSimulatorData = {
             {
 				id: 3,
 				details:
-                    `Designed as a hands-only VR experience, this simulator includes interactive components for navigating the ship. Each training module offers branching pathways based on user selections, guiding them through various safety practices. Users progress through the modules by completing steps aligned with safety protocols, providing an effective and efficient training solution for Sayr AS.`
+                    `Designed as a hands-only VR experience, this simulator includes interactive components for navigating the ship. Each training module offers branching pathways based on user selections, guiding them through various safety practices. Users progress through the modules by completing steps aligned with safety protocols, providing an effective and efficient training solution for Sayfr AS.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
