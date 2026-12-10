@@ -7,25 +7,25 @@ export const vrHandKeypadData = {
 	ProjectHeader: {
 		title: 'VR Hand Keypad',
 		timeline: 'Apr 2020 - May 2020',
-		tags: 'Unity, VR'
+		tags: 'AI, VR, Unity'
 	},
 	ProjectMedia: [
 		{
 			id: 1,
 			type: 'image',
-			title: 'VR Hand Keypad',
+			title: 'Keypad on the Fingers',
 			img: vrHandKeypad1
 		},
         {
 			id: 2,
 			type: 'video',
-			title: 'VR Hand Keypad',
+			title: 'VR Hand Keypad Demo',
 			url: 'https://www.youtube.com/watch?v=tIxtW-0DnGU'
 		},
         {
 			id: 3,
 			type: 'image',
-			title: 'VR Hand Keypad',
+			title: 'Model Conversion Pipeline',
 			img: vrHandKeypad3
 		},
 	],
@@ -34,49 +34,42 @@ export const vrHandKeypadData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Meta Quest 1', 'Tensorflow Lite'
+                    'Python', 'TensorFlow', 'Keras', 'TensorFlow Lite', 'Neural Networks', 'Unity', 'C#', 'Meta Quest Hand Tracking'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: `Revolutionizing virtual interaction with intuitive hand gestures.`,
+		ObjectivesDetails: `A number keypad on your own fingers in VR: a neural network reads Meta Quest hand-tracking data and detects which key you press, in real time.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `During my internship at Breach VR, I sought innovative approaches to enhance VR interaction systems, leading me to explore the potential of natural hand gestures for intuitive interaction.`
+				details: `At a Glance: My own idea during my Breach VR internship · Neural network on hand-tracking data · TensorFlow Lite inside Unity · Runs in real time on the headset`
 			},
 			{
 				id: 2,
-				details:
-                    `Inspired by the expressiveness of human hands, I conceived the idea of the VR Hand Keyboard, envisioning the palm surface between finger joints as buttons in a virtual number keypad.`
+				details: `Typing in VR usually means pointing a controller at a floating keyboard. Meta Quest's hand tracking made it possible to use bare hands instead. During my internship at Breach VR, I came up with the idea of turning the segments of the fingers, between the joints, into the buttons of a number keypad.`
 			},
-            {
+			{
 				id: 3,
-				details:
-                    `I meticulously identified key hand tracking data from the Meta Quest Hand Tracking system that could facilitate accurate gesture recognition for the VR Hand Keyboard and gathered the data for each key presses.`
+				details: `What I did:`
 			},
-            {
+			{
 				id: 4,
-				details:
-                    `Using the collected data, I trained a neural network model to detect keypad presses without false positives, ensuring robust performance in real-world scenarios.`
+				details: `1. Choosing the Data: I worked out which of the Quest's hand-tracking data best tells the key presses apart, and recorded examples of every key being pressed.`
 			},
-            {
+			{
 				id: 5,
-				details:
-                    `To integrate the trained model into a Unity app, I navigated the challenges of building a TensorFlow Lite C SDK for Unity, overcoming hurdles due to the lack of documentation. I converted the Tensorflow Lite saved model to Tensorflow Lite Flat Buffers using Tensorflow Lite Converter.`
+				details: `2. Training the Model: I trained a neural network in Python with TensorFlow and Keras to detect which key is pressed. I tuned it to avoid false presses, so normal hand movement doesn't type anything.`
 			},
-            {
+			{
 				id: 6,
-				details:
-                    `With the trained model successfully integrated, I deployed the VR Hand Keyboard in the Unity app, enabling seamless real-time gesture recognition for intuitive interaction in virtual environments.`
+				details: `3. Running It on the Headset: I converted the model to TensorFlow Lite, a lightweight format for running models on devices. To run it in Unity, I built the TensorFlow Lite C library myself, with very little documentation to go on. The model then runs inside the VR app in real time, well under a millisecond per prediction in the demo.`
 			},
-            {
+			{
 				id: 7,
-				details:
-                    `The VR Hand Keyboard project offers a multifaceted solution with diverse applications. It enables users to input text seamlessly in virtual environments, enhances gaming experiences through intuitive gesture controls, fosters interactive learning tools for educational purposes, and provides accessible input methods for individuals with physical disabilities. Additionally, it facilitates collaboration and communication in virtual meetings or conferences, underscoring its versatility and potential impact across various domains.`
-			},
+				details: `Outcome: A working prototype of typing numbers in VR without controllers. The same TensorFlow Lite setup also powered my hands-only VR locomotion system.`
+			}
 		],
 		ExternalLinksHeading: 'Useful Links',
 		ExternalLinks: []
