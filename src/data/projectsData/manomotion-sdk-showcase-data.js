@@ -5,7 +5,7 @@ import manomotionShowcase3 from '../../images/projects/manomotion-internship-dem
 export const manomotionShowcaseData = {
 	ProjectId: 'manomotion-sdk-showcase',
 	ProjectHeader: {
-		title: 'ManoMotion SDK Showcase',
+		title: 'ManoMotion SDK Showcase App',
 		timeline: 'Aug 2019 - Sep 2019',
 		tags: 'Unity, AR'
 	},

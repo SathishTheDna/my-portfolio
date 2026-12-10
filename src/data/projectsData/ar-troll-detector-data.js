@@ -13,19 +13,19 @@ export const arTrollDetectorData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'AR Troll-detector',
+			title: 'Trolls on the iPad',
 			img: trollDetector1
 		},
 		{
 			id: 2,
 			type: 'image',
-			title: 'AR Troll-detector',
+			title: 'Boll and Bøllu in AR',
 			img: trollDetector2
 		},
 		{
 			id: 3,
 			type: 'image',
-			title: 'AR Troll-detector',
+			title: 'Families on the Trail',
 			img: trollDetector3
 		},
 	],

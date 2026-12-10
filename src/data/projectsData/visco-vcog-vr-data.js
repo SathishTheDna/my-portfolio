@@ -13,19 +13,19 @@ export const viscoVcogVrData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'Visco VCog VR',
+			title: 'Multiplayer VR Session',
 			img: vcogVr1
 		},
 		{
 			id: 2,
 			type: 'image',
-			title: 'Visco VCog VR',
+			title: 'VCog Digital Twin',
 			img: vcogVr2
 		},
 		{
 			id: 3,
 			type: 'image',
-			title: 'Visco VCog VR',
+			title: 'VCog Platform Overview',
 			img: vcogVr3
 		},
 	],
