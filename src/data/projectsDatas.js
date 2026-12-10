@@ -1,3 +1,4 @@
+import { viscoMetaSearchData } from "./projectsData/visco-metasearch-data";
 import { seaqBridgeVrData } from "./projectsData/seaq-bridge-vr-data";
 import { jarvisData } from "./projectsData/jarvis-data";
 import { arDigitalTwinData } from "./projectsData/ar-digital-twin-data";
@@ -25,6 +26,7 @@ import { viscoVcogVrData } from "./projectsData/visco-vcog-vr-data";
 import { panoramaViewerConverterData } from "./projectsData/panorama-viewer-converter-data";
 
 export const projectsData = [
+    viscoMetaSearchData,
     seaqBridgeVrData,
 	jarvisData,
     panoramaViewerConverterData,

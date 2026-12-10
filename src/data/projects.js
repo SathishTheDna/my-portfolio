@@ -17,6 +17,7 @@ import TuioClient from '../images/projects/tuio-client-package/tuio-client-packa
 import VRArchitecture from '../images/projects/vr-architecture-visualization/vr-architecture-1.png';
 import VRDevKit from '../images/projects/vr-dev-toolkit/vr-dev-toolkit.png';
 import VRHandKeypad from '../images/projects/vr-hand-keypad/vr-hand-keypad-1.png';
+import ViscoMetaSearch from '../images/projects/visco-metasearch/metasearch-how-it-works.jpg';
 import VRShipSimulator from '../images/projects/vr-ship-bridge-simulator/vr-ship-2.png';
 import XRPresentations from '../images/projects/xr-presentations/xr-presentations-2.png';
 import ViscoVcogVr from '../images/projects/visco-vcog-vr/vcog-vr-2.jpg';
@@ -25,6 +26,12 @@ import Jarvis from '../images/projects/jarvis/jarvis-architecture.jpg';
 import SeaqBridgeVr from '../images/projects/seaq-bridge-vr/seaq-bridge-screens.jpg';
 
 export const projectsData = [
+	{
+		id: 'visco-metasearch',
+		title: 'Visco MetaSearch',
+		category: 'Desktop Application',
+		img: ViscoMetaSearch,
+	},
 	{
 		// When declaring id remember that this id will be used to route to the specific project pages.
 		// Eg. /projects/xr-presentation-rooms/
