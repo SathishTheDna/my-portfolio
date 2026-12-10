@@ -13,19 +13,19 @@ export const arDigitalTwinData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'AR Digital Twin',
+			title: 'Live Sensor Data in AR',
 			img: arDigitalTwin3
 		},
 		{
 			id: 2,
 			type: 'video',
-			title: 'AR Digital Twin',
+			title: 'AR Digital Twin Demo',
 			url: 'https://www.youtube.com/watch?v=L2m9lddwmRQ'
 		},
         {
 			id: 3,
 			type: 'image',
-			title: 'AR Digital Twin',
+			title: 'Sensor Setup',
 			img: arDigitalTwin2
 		}
 	],
@@ -34,34 +34,38 @@ export const arDigitalTwinData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'ARCore', 'Firebase', 'NodeMCU', 'Arduino IDE'
+                    'Unity', 'C#', 'ARCore', 'Firebase Realtime Database', 'NodeMCU (ESP8266)', 'Arduino'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: 'Utilized IoT and AR to create a digital twin, demonstrating the power of AR in visualizing real-time industrial data.',
+		ObjectivesDetails: `A mobile AR app that shows live sensor data on top of a small industrial setup: an end-to-end digital twin, from sensors to the cloud to the phone.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-					'During our IoT course at Amrita University, Coimbatore, India, our team embarked on an innovative project that merged IoT technology with Augmented Reality (AR) to visualize real-time data from industrial equipment. Our goal was to showcase the concept of Digital Twin in AR, providing valuable insights into equipment performance and maintenance.',
+				details: `At a Glance: University team project · IoT course at Amrita · Sensors → Firebase → Unity AR app · Real-time data`
 			},
 			{
 				id: 2,
-				details:
-					'We employed a NodeMCU to interface with various sensors, including an LM35 analog temperature sensor, a DHT11 digital temperature and humidity sensor, and an HC-SR04 ultrasonic sensor. These sensors simulated data typically received from industrial equipment, enabling us to create a comprehensive visualization of the operational environment.'
-            },
+				details: `A digital twin is a live digital copy of real equipment, used to monitor how it runs. In our IoT course at Amrita, our team built a small one. A NodeMCU board read sensors that stood in for industrial equipment: a water tank's fill level (ultrasonic sensor), a boiler's temperature (LM35), and the room's air temperature and humidity (DHT11). It sent the readings to a Firebase Realtime Database in the cloud.`
+			},
 			{
 				id: 3,
-				details:
-					'By collecting and transmitting data from these sensors to a Firebase Real-time database, we laid the groundwork for our AR visualization. I then developed a Unity app to receive and present this data in AR, leveraging free 3D assets to craft a visually pleasing interface.'
-            },
+				details: `What I did:`
+			},
 			{
 				id: 4,
-				details:
-					'This project illuminated the potential of Digital Twin and AR visualization in optimizing industrial operations. Moving forward, we planned to enhance the project by integrating predictive maintenance algorithms and remote monitoring capabilities, further solidifying its value proposition in industrial contexts.'
-            },
+				details: `1. The AR App: I built the Unity AR app with ARCore. It places 3D models of a water tank and a boiler in the room, with live labels for water level, temperature and humidity next to them.`
+			},
+			{
+				id: 5,
+				details: `2. Live Data Link: I connected the app to Firebase, so the labels update in real time as the sensors change, with no refresh needed.`
+			},
+			{
+				id: 6,
+				details: `Outcome: A working end-to-end system across hardware, cloud and mobile AR. As a next step, we planned to add predictive maintenance, using the sensor history to warn before equipment fails. It was my first digital twin; today I build digital twin apps for industrial facilities professionally.`
+			}
 		],
 		ExternalLinksHeading: 'Useful Links',
 		ExternalLinks: []
