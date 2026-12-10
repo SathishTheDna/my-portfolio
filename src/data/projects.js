@@ -21,11 +21,18 @@ import VRShipSimulator from '../images/projects/vr-ship-bridge-simulator/vr-ship
 import XRPresentations from '../images/projects/xr-presentations/xr-presentations-2.png';
 import ViscoVcogVr from '../images/projects/visco-vcog-vr/vcog-vr-2.jpg';
 import PanoramaViewerConverter from '../images/projects/panorama-viewer-converter/panorama-pipeline.jpg';
+import Jarvis from '../images/projects/jarvis/jarvis-architecture.jpg';
 
 export const projectsData = [
 	{
 		// When declaring id remember that this id will be used to route to the specific project pages.
 		// Eg. /projects/xr-presentation-rooms/
+		id: 'jarvis',
+		title: 'Jarvis: Self-Hosted AI Knowledge Platform',
+		category: 'AI Application',
+		img: Jarvis,
+	},
+	{
 		id: 'panorama-viewer-converter',
 		title: 'Panorama Viewer and Converter',
 		category: 'Unity Non-XR Application',

@@ -1,5 +1,6 @@
 const selectOptions = [
 	'All Projects', // Element 0 should always be All categories.
+	'AI Application',
 	'Unity VR Application',
 	'Unity AR Application',
 	'Unity Non-XR Application',

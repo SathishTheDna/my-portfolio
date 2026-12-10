@@ -1,3 +1,4 @@
+import { jarvisData } from "./projectsData/jarvis-data";
 import { arDigitalTwinData } from "./projectsData/ar-digital-twin-data";
 import { arPongalGreetingsData } from "./projectsData/ar-pongal-greeting-data";
 import { emergencySearchDroneData } from "./projectsData/esr-drone-data";
@@ -23,6 +24,7 @@ import { viscoVcogVrData } from "./projectsData/visco-vcog-vr-data";
 import { panoramaViewerConverterData } from "./projectsData/panorama-viewer-converter-data";
 
 export const projectsData = [
+    jarvisData,
     panoramaViewerConverterData,
     viscoVcogVrData,
     xrPresentationsData,
