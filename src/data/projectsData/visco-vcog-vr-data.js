@@ -48,11 +48,11 @@ export const viscoVcogVrData = {
 			},
 			{
 				id: 2,
-				details: `VCog VR puts a digital twin, a detailed 3D replica of a real facility such as an offshore oil and gas platform, linked to its engineering and maintenance data, on a standalone Meta Quest 3 headset (no PC needed). Planners and field operators can walk through the facility, look up any piece of equipment and plan work before going on site, alone or together.`
+				details: `Visco is a Norwegian company that builds digital twin software for the process industry. When I was working there, I was the technical lead on VCog VR. A digital twin is a detailed 3D replica of a real facility, such as an offshore oil and gas platform, linked to its engineering and maintenance data. VCog VR runs this twin on a standalone Meta Quest 3 headset, with no PC needed. Planners and field operators can walk through the facility, look up any piece of equipment and plan work before going on site, alone or together.`
 			},
 			{
 				id: 3,
-				details: `The Challenge: When I joined in June 2024, the prototype ran at around 20 frames per second (FPS), even with Application SpaceWarp, a Meta technique where the app renders every other frame and the headset generates the rest. VR needs 72 FPS to feel smooth and avoid motion sickness, and each facility has 1 to 1.5 million objects that must stay accurate on mobile hardware.`
+				details: `The Challenge: When I joined Visco in June 2024, the prototype ran at around 20 frames per second (FPS), even with Application SpaceWarp, a Meta technique where the app renders every other frame and the headset generates the rest. VR needs 72 FPS to feel smooth and avoid motion sickness, and each facility has 1 to 1.5 million objects that must stay accurate on mobile hardware.`
 			},
 			{
 				id: 4,
