@@ -161,7 +161,7 @@ export const projectsData = [
 	},
 	{
 		id: 'hull-cleaning-robot-simulator',
-		title: 'Hull Cleaner Robot Simulator',
+		title: 'Ship Hull Cleaning Robot Simulator',
 		category: 'Unity Non-XR Application',
 		img: HullCleaner,
 	},
