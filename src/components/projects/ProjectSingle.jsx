@@ -17,11 +17,7 @@ const ProjectSingle = ({ id, title, category, image }) => {
 					<div>
 						<img
 							src={image}
-							className="rounded-t-xl w-full border-none"
-							style={{
-								height: '300px',
-								objectFit: 'cover'
-							}}
+							className="rounded-t-xl w-full aspect-video object-cover border-none"
 							alt="Single Project"
 						/>
 					</div>

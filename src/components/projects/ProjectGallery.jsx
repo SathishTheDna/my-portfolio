@@ -1,37 +1,83 @@
-import { useContext } from 'react';
+import { useCallback, useContext, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { FiPlay } from 'react-icons/fi';
 import SingleProjectContext from '../../context/SingleProjectContext';
+import MediaLightbox from './MediaLightbox';
+import { getYouTubeId, getYouTubeStart, getYouTubeThumbnail } from './youtube';
 
 const ProjectGallery = () => {
 	const { singleProjectData } = useContext(SingleProjectContext);
+	const [openIndex, setOpenIndex] = useState(null);
+
+	// Images and videos, in page order, as the full-screen viewer shows them.
+	const items = singleProjectData.ProjectMedia.map((media) => {
+		if (media.type === 'video') {
+			const videoId = getYouTubeId(media.url);
+			return {
+				type: 'video',
+				title: media.title,
+				videoId,
+				start: getYouTubeStart(media.url),
+				thumbnail: getYouTubeThumbnail(videoId),
+			};
+		}
+		return { type: 'image', title: media.title, img: media.img };
+	});
+
+	const close = useCallback(() => setOpenIndex(null), []);
+	const showPrev = useCallback(
+		() => setOpenIndex((i) => (i - 1 + items.length) % items.length),
+		[items.length]
+	);
+	const showNext = useCallback(
+		() => setOpenIndex((i) => (i + 1) % items.length),
+		[items.length]
+	);
 
 	return (
-		<div className="grid grid-cols-1 sm:grid-cols-3 sm:gap-10 mt-12">
-			{singleProjectData.ProjectMedia.map((media) => {
-				return (
-					<div className="mb-10 sm:mb-0" key={media.id}>
-						{
-							media.type === 'video' ?
-								<iframe
-									width="100%"
-									height="100%"
-									src={`https://www.youtube.com/embed/${media.url.split('v=')[1]}`}
-									title={media.title}
-									allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-									className="rounded-xl cursor-pointer shadow-lg sm:shadow-none"
-									allowFullScreen
-								></iframe>
-							:
-							<img
-								src={media.img}
-								className="rounded-xl cursor-pointer shadow-lg sm:shadow-none"
-								alt={media.title}
-								key={media.id}
-							/>
-						}						
-					</div>
-				);
-			})}
-		</div>
+		<>
+			<div className="grid grid-cols-1 sm:grid-cols-3 sm:gap-10 mt-12">
+				{items.map((item, index) => {
+					const isVideo = item.type === 'video';
+					return (
+						// Every image and video sits in the same 16:9 frame, so thumbnails line up on every page.
+						<div className="mb-10 sm:mb-0 aspect-video w-full rounded-xl overflow-hidden shadow-lg sm:shadow-none" key={index}>
+							<button
+								type="button"
+								onClick={() => setOpenIndex(index)}
+								className={`group relative block w-full h-full focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${isVideo ? 'cursor-pointer' : 'cursor-zoom-in'}`}
+								aria-label={isVideo ? `Play ${item.title} video` : `View ${item.title} image full screen`}
+							>
+								<img
+									src={isVideo ? item.thumbnail : item.img}
+									className="w-full h-full object-cover group-hover:opacity-90 duration-300"
+									alt={item.title}
+								/>
+								{isVideo && (
+									<span className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 duration-300">
+										<span className="flex items-center justify-center w-14 h-14 rounded-full bg-white/90 text-primary-dark shadow-lg group-hover:scale-110 duration-300">
+											<FiPlay className="w-6 h-6 ml-1" />
+										</span>
+									</span>
+								)}
+							</button>
+						</div>
+					);
+				})}
+			</div>
+
+			<AnimatePresence>
+				{openIndex !== null && (
+					<MediaLightbox
+						items={items}
+						index={openIndex}
+						onClose={close}
+						onPrev={showPrev}
+						onNext={showNext}
+					/>
+				)}
+			</AnimatePresence>
+		</>
 	);
 };
 
