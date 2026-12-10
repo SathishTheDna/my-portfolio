@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiBookOpen, FiBriefcase, FiMapPin } from 'react-icons/fi';
+import { FiBookOpen, FiBriefcase, FiExternalLink, FiMapPin } from 'react-icons/fi';
 import {
 	educationData,
 	experienceData,
@@ -120,10 +120,23 @@ const TimelineItem = ({ id, icon, children }) => (
 	</motion.li>
 );
 
-const Heading = ({ title, subtitle }) => (
+const Heading = ({ title, website, subtitle }) => (
 	<div className="mb-5">
 		<p className="font-general-medium text-xl sm:text-2xl text-primary-dark dark:text-primary-light">
-			{title}
+			{website ? (
+				<a
+					href={website}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`${title} website (opens in a new tab)`}
+					className="inline-flex items-center gap-2 hover:text-indigo-500 dark:hover:text-indigo-400 duration-300"
+				>
+					{title}
+					<FiExternalLink className="text-base opacity-70" />
+				</a>
+			) : (
+				title
+			)}
 		</p>
 		{subtitle && (
 			<p className="font-general-regular text-sm mt-1 flex items-center gap-1 text-ternary-dark dark:text-ternary-light opacity-80">
@@ -158,6 +171,7 @@ const Experience = () => {
 							<TimelineItem key={company.id} id={company.id} icon={<FiBriefcase />}>
 								<Heading
 									title={company.company}
+									website={company.website}
 									subtitle={
 										<>
 											<FiMapPin className="shrink-0" />
@@ -182,6 +196,7 @@ const Experience = () => {
 						<TimelineItem key={edu.id} id={edu.id} icon={<FiBookOpen />}>
 							<Heading
 								title={edu.school}
+								website={edu.website}
 								subtitle={
 									<>
 										<FiMapPin className="shrink-0" />

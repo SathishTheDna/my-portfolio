@@ -8,6 +8,7 @@ export const experienceData = [
 	{
 		id: 'visco',
 		company: 'Visco',
+		website: 'https://visco.no',
 		location: 'Bergen, Norway',
 		roles: [
 			{
@@ -52,6 +53,7 @@ export const experienceData = [
 	{
 		id: 'mount-visual',
 		company: 'Mount Visual',
+		website: 'https://www.mountvisual.no',
 		location: 'Bergen, Norway',
 		roles: [
 			{
@@ -77,6 +79,7 @@ export const experienceData = [
 	{
 		id: 'breach',
 		company: 'Breach',
+		website: 'https://breachvr.com',
 		location: 'Trondheim, Norway',
 		roles: [
 			{
@@ -111,6 +114,7 @@ export const experienceData = [
 	{
 		id: 'manomotion',
 		company: 'ManoMotion',
+		website: 'https://www.manomotion.com',
 		location: 'Stockholm, Sweden',
 		roles: [
 			{
@@ -140,6 +144,7 @@ export const experienceData = [
 	{
 		id: 'ludenso',
 		company: 'Ludenso',
+		website: 'https://www.ludenso.com',
 		location: 'Oslo, Norway',
 		roles: [
 			{
@@ -168,6 +173,7 @@ export const experienceData = [
 	{
 		id: 'focuz-ar',
 		company: 'Focuz AR',
+		website: 'https://www.focuzar.com',
 		location: 'Chennai, India',
 		roles: [
 			{
@@ -188,6 +194,7 @@ export const educationData = [
 	{
 		id: 'amrita',
 		school: 'Amrita Vishwa Vidyapeetham',
+		website: 'https://www.amrita.edu',
 		location: 'Coimbatore, India',
 		degree: 'Bachelor of Technology, Computer Science',
 		start: 'Jul 2016',
