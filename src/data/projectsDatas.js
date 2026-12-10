@@ -11,11 +11,10 @@ import { magipaintData } from "./projectsData/magipaint-ar-data";
 import { magistackData } from "./projectsData/magistack-ar-data";
 import { manomotionAddonData } from "./projectsData/manomotion-addon-plugins-data";
 import { manomotionShowcaseData } from "./projectsData/manomotion-sdk-showcase-data";
-import { multiTouchBrowsersData } from "./projectsData/multi-touch-browsers-data";
 import { multiTouchProductShowcaseData } from "./projectsData/multi-touch-products-data";
 import { salmonFarmShowcaseData } from "./projectsData/salmon-farm-data";
 import { storybitsData } from "./projectsData/storybits-data";
-import { tuioClientPackageData } from "./projectsData/tuio-client-package-data";
+import { multiTouchInputToolkitData } from "./projectsData/multi-touch-input-toolkit-data";
 import { vrArchVizData } from "./projectsData/vr-arch-visualization-data";
 import { vrDevToolkitData } from "./projectsData/vr-dev-toolkit-data";
 import { vrHandKeypadData } from "./projectsData/vr-hand-keypad-data";
@@ -44,12 +43,11 @@ export const projectsData = [
     multiTouchProductShowcaseData,
     gestureGloveData,
     vrDevToolkitData,
-    tuioClientPackageData,
+    multiTouchInputToolkitData,
     storybitsData,
     manomotionAddonData,
     manomotionShowcaseData,
     hullCleanerData,
-    multiTouchBrowsersData,
     arPongalGreetingsData,
     arDigitalTwinData
 ];

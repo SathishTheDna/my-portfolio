@@ -1,4 +1,4 @@
-import storybitsAR from '../../images/projects/storybits/storybits.png';
+import storybitsAR from '../../images/projects/storybits/storybits.jpg';
 
 export const storybitsData = {
 	ProjectId: 'storybits',

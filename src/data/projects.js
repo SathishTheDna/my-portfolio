@@ -1,21 +1,20 @@
 import ARDigitalTwin from '../images/projects/ar-digital-twin/ar-digital-twin-3.png';
 import ARPongalGreetings from '../images/projects/ar-pongal-greetings/pongal-1.png';
-import BrowserInUnity from '../images/projects/browser-in-unity/vuplex-brower.png';
 import Drone from '../images/projects/emergency-rescue-drone/drone-3.png';
 import GloveGesture from '../images/projects/glove-gesture-recognition/glove-gesture-2.png';
 import HandsOnlyLocomotion from '../images/projects/hands-only-locomotion-system/locomotion-1.png';
-import HullCleaner from '../images/projects/hull-cleaner/hull-cleaner-1.png';
+import HullCleaner from '../images/projects/hull-cleaner/hull-cleaner-1.jpg';
 import Trollheimen from '../images/projects/itrollheimen/itrollheimen-2.png';
-import KongsbergDisplay from '../images/projects/kongsberg-product-display/kongsberg-1.jpeg';
+import KongsbergDisplay from '../images/projects/kongsberg-product-display/product-showcase.jpg';
 import MagiPaint from '../images/projects/magipaint-ar/magipaint-2.png';
 import MagiStack from '../images/projects/magistack-ar/stack-3.png';
 import ManomotionInternship from '../images/projects/manomotion-internship-demo/manomotion-internship-1.png';
-import ManomotionAddOn from '../images/projects/manomotion-sdk-add-on-plugins/manomotion-addon.png';
+import ManomotionAddOn from '../images/projects/manomotion-sdk-add-on-plugins/manomotion-addon-plugins.jpg';
 import SalmonFarm from '../images/projects/salmon-farm-showcase/salmon-1.png';
-import StoryBits from '../images/projects/storybits/storybits.png';
-import TuioClient from '../images/projects/tuio-client-package/tuio-client-package.png';
+import StoryBits from '../images/projects/storybits/storybits.jpg';
+import TuioClient from '../images/projects/multi-touch-input-toolkit/tuio-client-package.jpg';
 import VRArchitecture from '../images/projects/vr-architecture-visualization/vr-architecture-1.png';
-import VRDevKit from '../images/projects/vr-dev-toolkit/vr-dev-toolkit.png';
+import VRDevKit from '../images/projects/vr-dev-toolkit/vr-dev-toolkit.jpg';
 import VRHandKeypad from '../images/projects/vr-hand-keypad/vr-hand-keypad-1.png';
 import ViscoMetaSearch from '../images/projects/visco-metasearch/metasearch-how-it-works.jpg';
 import VRShipSimulator from '../images/projects/vr-ship-bridge-simulator/vr-ship-2.png';
@@ -137,8 +136,8 @@ export const projectsData = [
 		img: VRDevKit,
 	},
 	{
-		id: 'tuio-client-package',
-		title: 'Unity Tuio Client and TouchScript Integration',
+		id: 'multi-touch-input-toolkit',
+		title: 'Multi-touch Input Toolkit for Unity',
 		category: 'Unity Non-XR Application',
 		img: TuioClient,
 	},
@@ -165,12 +164,6 @@ export const projectsData = [
 		title: 'Hull Cleaner Robot Simulator',
 		category: 'Unity Non-XR Application',
 		img: HullCleaner,
-	},
-	{
-		id: 'multi-touch-supported-browsers',
-		title: 'Multi-touch supported browsers in Unity',
-		category: 'Unity Non-XR Application',
-		img: BrowserInUnity,
 	},
 	{
 		id: 'pongal-greetings',

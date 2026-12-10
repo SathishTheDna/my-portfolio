@@ -1,4 +1,4 @@
-import vrDevToolkit from '../../images/projects/vr-dev-toolkit/vr-dev-toolkit.png';
+import vrDevToolkit from '../../images/projects/vr-dev-toolkit/vr-dev-toolkit.jpg';
 
 export const vrDevToolkitData = {
 	ProjectId: 'vr-dev-toolkit',

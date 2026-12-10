@@ -1,4 +1,4 @@
-import manomotionAddon from '../../images/projects/manomotion-sdk-add-on-plugins/manomotion-addon.png';
+import manomotionAddon from '../../images/projects/manomotion-sdk-add-on-plugins/manomotion-addon-plugins.jpg';
 
 export const manomotionAddonData = {
 	ProjectId: 'manomotion-addon-plugins',

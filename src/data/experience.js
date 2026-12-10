@@ -66,8 +66,7 @@ export const experienceData = [
 					'Additionally, created internal packages and demos with versatile applications for future projects.',
 				],
 				projects: [
-					'multi-touch-supported-browsers',
-					'tuio-client-package',
+					'multi-touch-input-toolkit',
 					'hull-cleaning-robot-simulator',
 					'multi-touch-product-showcase',
 					'salmon-farm-showcase',

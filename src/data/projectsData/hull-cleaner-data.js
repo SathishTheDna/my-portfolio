@@ -1,4 +1,4 @@
-import hullCleaner1 from '../../images/projects/hull-cleaner/hull-cleaner-1.png';
+import hullCleaner1 from '../../images/projects/hull-cleaner/hull-cleaner-1.jpg';
 import hullCleaner2 from '../../images/projects/hull-cleaner/hull-cleaner-2.png';
 import hullCleaner3 from '../../images/projects/hull-cleaner/hull-cleaner-3.png';
 
@@ -15,6 +15,18 @@ export const hullCleanerData = {
 			type: 'image',
 			title: 'Hull Cleaner',
 			img: hullCleaner1
+		},
+		{
+			id: 2,
+			type: 'image',
+			title: 'Hull Cleaner',
+			img: hullCleaner2
+		},
+		{
+			id: 3,
+			type: 'image',
+			title: 'Hull Cleaner',
+			img: hullCleaner3
 		}
 	],
 	ProjectInfo: {
