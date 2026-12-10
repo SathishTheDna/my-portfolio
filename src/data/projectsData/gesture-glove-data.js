@@ -5,27 +5,27 @@ import gestureGlove3 from '../../images/projects/glove-gesture-recognition/glove
 export const gestureGloveData = {
 	ProjectId: 'gesture-recognition-glove',
 	ProjectHeader: {
-		title: 'Real-time Numerical Gesture Recognition using MPU 9250 motion sensor',
+		title: 'Real-time Numerical Gesture Recognition Using MPU9250 Motion Sensor',
 		timeline: 'Aug 2019 - May 2020',
-		tags: 'Unity, IoT'
+		tags: 'AI, IoT, Unity'
 	},
 	ProjectMedia: [
 		{
 			id: 1,
 			type: 'image',
-			title: 'Gesture Glove',
+			title: 'Data Glove',
 			img: gestureGlove2
 		},
         {
 			id: 2,
 			type: 'image',
-			title: 'Gesture Glove',
+			title: 'System Pipeline',
 			img: gestureGlove1
 		},
         {
 			id: 3,
 			type: 'image',
-			title: 'Gesture Glove',
+			title: 'Glove in Use',
 			img: gestureGlove3
 		},
 	],
@@ -34,39 +34,56 @@ export const gestureGloveData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Tensorflow Lite', 'NodeMCU', 'MPU 9250 Motion Sensor', 'Arduino IDE'
+                    'TensorFlow', 'TensorFlow Lite', 'Neural Networks', 'Unity', 'C#', 'ESP8266 NodeMCU', 'MPU9250 Motion Sensor', 'Arduino'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: 'Research Publication proposing a low-cost Data Glove for Gesture Recognition',
+		ObjectivesDetails: `A low-cost data glove that recognises number gestures in real time with a neural network, at 98.41% accuracy and 2 ms per prediction. Published as a conference paper.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-					`Collaborated with a team of three students at Amrita University on real-time numerical gesture recognition project. In the realm of Human-Computer Interaction research, hand gesture recognition plays a pivotal role in advancing interactive systems. However, existing approaches predominantly rely on expensive camera-based or 3D depth sensors, which are sensitive to environmental changes. To address these limitations, our project proposes a cost-effective data glove for gesture recognition with a main focus for numerical gesture recognition.`
-            },
+				details: `At a Glance: Published research (Springer) · Team of three · Neural network on motion-sensor data · 98.41% accuracy · 2 ms inference · Low-cost IoT glove`
+			},
 			{
 				id: 2,
-				details:
-					`We conducted a extensive research on existing solutions and evaluating the performance of different machine learning and neural network models. After thorough experimentation and analysis, I spearheaded the selection and training of a neural network model optimized for numerical gesture recognition. This involved fine-tuning the model parameters and validating its accuracy and efficiency. Subsequently, I converted the trained model to tensorflow lite flat buffers for seamless integration with our Unity application, leveraging the Tensorflow Lite C SDK for deployment. Our aim was to ensure that the system could perform real-time inference with minimal latency, a critical requirement for interactive applications.`,
-            },
-            {
+				details: `Hand gesture recognition usually relies on cameras or depth sensors, which are expensive and sensitive to lighting and surroundings. At Amrita, our team of three proposed a cheaper alternative: a glove with a single motion sensor, with the main focus on recognising number gestures in real time.`
+			},
+			{
 				id: 3,
-				details:
-					`To showcase the practical application of our solution, we developed a small car-lane changing game within Unity. This game served as a real-time demonstration of the glove's responsiveness and accuracy in recognizing numerical gestures, providing tangible evidence of its effectiveness. Additionally, we presented our findings and insights in a conference paper at the International Conference on Intelligent Computing, Information, and Control Systems. This dissemination of our research contributed to the broader academic and research community, highlighting the potential of our approach in advancing human-computer interaction technologies.`
-            }
+				details: `What I did:`
+			},
+			{
+				id: 4,
+				details: `1. The Glove (IoT): We built the glove around an MPU9250 motion sensor on the back of the hand, which measures movement (accelerometer) and rotation (gyroscope). An ESP8266 NodeMCU board reads the sensor and streams the data to a PC, and a small switch on the finger marks when a gesture starts and ends.`
+			},
+			{
+				id: 5,
+				details: `2. Choosing the Model (AI): We collected gesture data with the glove and compared several machine learning and neural network models on it. I led the choice and training of the final neural network, tuning it for both accuracy and speed.`
+			},
+			{
+				id: 6,
+				details: `3. Real-time Inference: I converted the trained model to TensorFlow Lite, a lightweight format for running models on devices, and ran it inside a Unity app for Windows using the TensorFlow Lite C API. Each reading is cleaned up, turned into features and passed to the model, which predicts the gesture in about 2 ms.`
+			},
+			{
+				id: 7,
+				details: `4. A Game to Prove It: We built a small car lane-changing game in Unity, controlled by number gestures, to show the glove working live.`
+			},
+			{
+				id: 8,
+				details: `Outcome: We published the work at the International Conference on Intelligent Computing, Information and Control Systems (Springer, 2021), with a best accuracy of 98.41%. I later used the same approach, a TensorFlow Lite model running inside Unity, for my hands-only VR locomotion system.`
+			}
 		],
 		ExternalLinksHeading: 'Useful Links',
 		ExternalLinks: [
             {
                 id: 1,
                 name: 'Research Publication',
-                url: 'https://link.springer.com/chapter/10.1007/978-981-15-8443-5_4#:~:text=In%20this%20paper%2C%20an%20effective,hand%2C%20to%20predict%20numerical%20gestures.'
+                url: 'https://link.springer.com/chapter/10.1007/978-981-15-8443-5_4'
             },
             {
-                id: 1,
+                id: 2,
                 name: 'Certificate and Documents',
                 url: 'https://drive.google.com/drive/folders/1HVtepCSkabNUFUkSdx7smFGBIIoIpSMe?usp=sharing'
             },

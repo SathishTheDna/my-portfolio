@@ -107,7 +107,7 @@ export const projectsData = [
 	},
 	{
 		id: 'gesture-recognition-glove',
-		title: 'Real-time Numerical Gesture Recognition using MPU 9250 Motion Sensor',
+		title: 'Real-time Numerical Gesture Recognition Using MPU9250 Motion Sensor',
 		category: 'Unity Non-XR Application',
 		img: GloveGesture,
 	},	
