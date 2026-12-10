@@ -16,19 +16,19 @@ export const magistackData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'MagiStack AR',
+			title: 'Three Themed Islands',
 			img: magistack1
 		},
         {
 			id: 2,
 			type: 'image',
-			title: 'MagiStack AR',
+			title: 'Snow Theme and High Score',
 			img: magistack3
 		},
         {
 			id: 3,
 			type: 'image',
-			title: 'MagiStack AR',
+			title: 'Desert Theme',
 			img: magistack4
 		},
 	],
@@ -37,39 +37,42 @@ export const magistackData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'ARFoundation', 'ARCore', 'Vuforia', 'ManoMotion Hand Tracking Technology'
+                    'Unity', 'C#', 'Vuforia', 'ARCore', 'AR Foundation', 'ManoMotion SDK'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: 'AR adaptation of the popular Stack game.',
+		ObjectivesDetails: `An AR block-stacking game built for Ludenso, later extended with hand-gesture controls together with ManoMotion, who showcased it at CES 2019 (Consumer Electronics Show) and AWE 2019 (Augmented World Expo).`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `Embark on an adventure with my AR Stack game, offering a fresh take on the classic Stack game. Stack blocks as high as possible in augmented reality, immersing yourself in simple yet stunning graphics designed for an unforgettable gaming experience. Compete against friends and yourself for the highest score, all within the realm of AR.`    
-            },
+				details: `At a Glance: Built for Ludenso and ManoMotion · Marker-based, then markerless AR · Hand-gesture controls · Showcased at CES and AWE 2019 · Published on Google Play`
+			},
 			{
 				id: 2,
-				details:
-                    `Choose from three captivating themes - Snow, Desert, or Water landscapes - each providing a unique backdrop for your stacking journey. Explore diverse stack block textures, while experiencing tactile haptic feedback and delightful sounds, enhancing the game's immersive nature.`
-            },
-            {
+				details: `MagiStack was my first project with Ludenso, the Oslo AR company that contacted me after seeing my AR Pongal Greetings app. You stack moving blocks as high as you can, on a small 3D island placed in the real world.`
+			},
+			{
 				id: 3,
-				details:
-                    `Initially released as version 1, the game utilized Ludenso's proprietary markers with Vuforia, offering a marker-based experience. Later, I upgraded the game with ARCore for markerless tracking, enabling users to place the game on any surface, further enhancing the immersive experience.`
-            },
-            {
+				details: `What I did:`
+			},
+			{
 				id: 4,
-				details:
-                    `In version 2, I collaborated with ManoMotion to integrate hand gesture recognition capabilities, elevating the interactivity of the game. ManoMotion used this app to showcase their mobile hand tracking SDK’s capabilities in AWE and CES 2019.`
-            },
-            {
+				details: `1. The Game: I built the whole game, with three themed islands (snow, desert and water), different block textures, haptic feedback, sound and high scores.`
+			},
+			{
 				id: 5,
-				details:
-                    `Praised for its addictive gameplay, diverse themes, and immersive AR experience, the app garnered overwhelmingly positive reviews, solidifying its place as a must-try AR game.`
-            }
+				details: `2. From Markers to Any Surface: Version 1 tracked Ludenso's printed markers with Vuforia. I then moved the game to markerless AR with ARCore, so players can place it on any table or floor.`
+			},
+			{
+				id: 6,
+				details: `3. Hand Gestures: For version 2, I worked with ManoMotion to add hand-gesture controls using their SDK, which tracks hands with a regular phone camera. Players pinch in the air to place and play the game.`
+			},
+			{
+				id: 7,
+				details: `Outcome: ManoMotion used MagiStack to showcase their hand-tracking SDK at two major industry events in 2019: CES, the Consumer Electronics Show in Las Vegas, one of the world's largest technology trade shows, and AWE, the Augmented World Expo, one of the largest conferences for AR and VR.`
+			}
 		],
 		ExternalLinksHeading: 'Useful Links',
 		ExternalLinks: [
