@@ -20,8 +20,10 @@ import { vrLocomotionData } from "./projectsData/vr-locomotion-data";
 import { vrShipSimulatorData } from "./projectsData/vr-ship-simulator-data";
 import { xrPresentationsData } from "./projectsData/xr-presentation-rooms-data";
 import { viscoVcogVrData } from "./projectsData/visco-vcog-vr-data";
+import { panoramaViewerConverterData } from "./projectsData/panorama-viewer-converter-data";
 
 export const projectsData = [
+    panoramaViewerConverterData,
     viscoVcogVrData,
     xrPresentationsData,
     vrShipSimulatorData,

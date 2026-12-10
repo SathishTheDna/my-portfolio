@@ -20,11 +20,18 @@ import VRHandKeypad from '../images/projects/vr-hand-keypad/vr-hand-keypad-1.png
 import VRShipSimulator from '../images/projects/vr-ship-bridge-simulator/vr-ship-2.png';
 import XRPresentations from '../images/projects/xr-presentations/xr-presentations-2.png';
 import ViscoVcogVr from '../images/projects/visco-vcog-vr/vcog-vr-2.jpg';
+import PanoramaViewerConverter from '../images/projects/panorama-viewer-converter/panorama-pipeline.jpg';
 
 export const projectsData = [
 	{
 		// When declaring id remember that this id will be used to route to the specific project pages.
 		// Eg. /projects/xr-presentation-rooms/
+		id: 'panorama-viewer-converter',
+		title: 'Panorama Viewer and Converter',
+		category: 'Unity Non-XR Application',
+		img: PanoramaViewerConverter,
+	},
+	{
 		id: 'visco-vcog-vr',
 		title: 'Visco VCog VR',
 		category: 'Unity VR Application',
