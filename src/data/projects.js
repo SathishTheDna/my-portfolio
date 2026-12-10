@@ -22,11 +22,18 @@ import XRPresentations from '../images/projects/xr-presentations/xr-presentation
 import ViscoVcogVr from '../images/projects/visco-vcog-vr/vcog-vr-2.jpg';
 import PanoramaViewerConverter from '../images/projects/panorama-viewer-converter/panorama-pipeline.jpg';
 import Jarvis from '../images/projects/jarvis/jarvis-architecture.jpg';
+import SeaqBridgeVr from '../images/projects/seaq-bridge-vr/seaq-bridge-screens.jpg';
 
 export const projectsData = [
 	{
 		// When declaring id remember that this id will be used to route to the specific project pages.
 		// Eg. /projects/xr-presentation-rooms/
+		id: 'seaq-bridge-vr',
+		title: 'Vard Electro SeaQ Bridge VR Viewer',
+		category: 'Unity VR Application',
+		img: SeaqBridgeVr,
+	},
+	{
 		id: 'jarvis',
 		title: 'Jarvis: Self-Hosted AI Knowledge Platform',
 		category: 'AI Application',
