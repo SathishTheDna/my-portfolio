@@ -11,7 +11,7 @@ export const vrDevToolkitData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'VR Development Toolkit',
+			title: 'How the Toolkit Works',
 			img: vrDevToolkit
 		}
 	],
@@ -20,23 +20,37 @@ export const vrDevToolkitData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Meta Quest 1', 'HTC Vive', 'OpenVR'
+                    'Unity', 'C#', 'OpenVR', 'Meta Quest', 'HTC Vive', 'Windows'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: `Contributed to Breach VR's multiplayer cross-platform application development toolkit.`,
+		ObjectivesDetails: `Breach VR's in-house Unity toolkit for building multiplayer VR apps that run on Meta Quest, HTC Vive and Windows from one codebase. I refactored and extended it.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `During my tenure at Breach VR, I significantly contributed to the enhancement and expansion of their VR Development Toolkit, a versatile multiplayer cross-platform solution catering to Meta headsets, HTC Vive, and Windows machines.`
+				details: `At a Glance: Internal toolkit · Multiplayer · Cross-platform: Meta Quest, HTC Vive and Windows · Base for the studio's VR apps`
 			},
 			{
 				id: 2,
-				details:
-                    `Through refactoring and feature additions across different subsystems, the toolkit's functionality and usability were notably improved, enabling its seamless integration into various projects at Breach VR, including XR Presentation Rooms and VR Fire Training simulations.`
+				details: `Breach VR is a Trondheim studio that builds VR and AR apps. So that each new VR app didn't start from scratch, the studio kept its own toolkit for the parts every app needs, such as multiplayer sessions and support for different headsets. With it, the same app could run on Meta Quest, HTC Vive and Windows.`
+			},
+			{
+				id: 3,
+				details: `What I did:`
+			},
+			{
+				id: 4,
+				details: `1. Refactoring: I refactored several of the toolkit's subsystems, making the code cleaner and easier to reuse across projects.`
+			},
+			{
+				id: 5,
+				details: `2. New Features: I added features that the studio's projects needed, extending what the toolkit could do.`
+			},
+			{
+				id: 6,
+				details: `Outcome: The toolkit became the base for Breach VR projects such as XR Presentation Rooms and VR fire training simulations.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
