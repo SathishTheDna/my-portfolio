@@ -48,7 +48,7 @@ export const gestureGloveData = {
 			},
 			{
 				id: 2,
-				details: `Hand gesture recognition usually relies on cameras or depth sensors, which are expensive and sensitive to lighting and surroundings. At Amrita, our team of three proposed a cheaper alternative: a glove with a single motion sensor, with the main focus on recognising number gestures in real time.`
+				details: `Hand gesture recognition usually relies on cameras or depth sensors, which are expensive and sensitive to lighting and surroundings. At Amrita University, our team of three proposed a cheaper alternative: a glove with a single motion sensor, with the main focus on recognising number gestures in real time.`
 			},
 			{
 				id: 3,

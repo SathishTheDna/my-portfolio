@@ -9,25 +9,25 @@ export const vrLocomotionData = {
 	ProjectHeader: {
 		title: 'Hands-only Locomotion System for Meta Quest',
 		timeline: 'Feb 2020 - May 2020',
-		tags: 'Unity, VR'
+		tags: 'AI, VR, Unity'
 	},
 	ProjectMedia: [
 		{
 			id: 1,
 			type: 'image',
-			title: 'VR Locomotion',
+			title: 'Teleporting by Hand',
 			img: vrLocomotion1
 		},
         {
 			id: 2,
 			type: 'image',
-			title: 'VR Locomotion',
+			title: 'Dynamic Gesture Recognition',
 			img: vrLocomotion4
 		},
         {
 			id: 3,
 			type: 'image',
-			title: 'VR Locomotion',
+			title: 'Locomotion Types Covered',
 			img: vrLocomotion5
 		},
 	],
@@ -36,43 +36,45 @@ export const vrLocomotionData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Meta Quest 1', 'Tensorflow Lite'
+                    'Python', 'TensorFlow', 'TensorFlow Lite', 'Neural Networks', 'Unity', 'C#', 'Meta Quest Hand Tracking'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: `A comprehensive locomotion system with static and dynamic hand gestures as input.`,
+		ObjectivesDetails: `My bachelor's thesis: a complete VR locomotion system controlled only by hand gestures on Meta Quest, with a neural network recognising moving gestures in real time.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `This project was part of my internship at Breach VR in Trondheim and also served as my bachelor's thesis in Computer Science Engineering at Amrita University. The primary aim was to create a natural and immersive locomotion system for VR using Meta Quest’s hand tracking technology, eliminating the need for traditional VR controllers.`
+				details: `At a Glance: Bachelor's thesis · Internship at Breach VR · Static and dynamic hand gestures · Neural network with TensorFlow Lite · Sitting and standing, continuous and teleport`
 			},
 			{
 				id: 2,
-				details:
-                    `Traditional VR controllers, while functional, reduce the naturalness and immersiveness of VR experiences. The Meta Quest’s hand tracking capabilities offer an opportunity to improve these aspects by using real hands as the primary input modality.`
+				details: `Moving around in VR usually needs controllers, which makes it feel less natural. Meta Quest's hand tracking made it possible to use real hands instead. During my internship at Breach VR, which was also my bachelor's thesis at Amrita University, I set out to build a locomotion system driven only by hand gestures.`
 			},
-            {
+			{
 				id: 3,
-				details:
-                    `The project involved investigating various hand gestures and movements to determine the most intuitive methods for VR locomotion. Multiple iterations of the hand-based locomotion system were developed, incorporating user feedback to refine and enhance the user experience. Addressing the limitations of computer-vision based hand tracking was crucial to ensure reliability and responsiveness in different VR scenarios.`
+				details: `What I did:`
 			},
-            {
+			{
 				id: 4,
-				details:
-                    `This work explored the potential of using real hands as the input modality for VR locomotion. Several hand gestures were proposed, with static gestures outperforming dynamic ones. For critical functions like locomotion, the system was designed to avoid false positive errors, ensuring precise and intentional movements in VR.`
+				details: `1. Designing the Gestures: I studied many hand gestures and movements to find the most natural one for each way of moving, and refined them over several rounds of user feedback.`
 			},
-            {
+			{
 				id: 5,
-				details:
-                    `The continuous and non-continuous locomotion modules developed can be readily deployed in any VR application. The teleportation technique proved best for non-continuous locomotion, while static single-hand gestures were most effective for continuous locomotion in a sitting position. For standing positions, dynamic gestures for walking, jumping, flying, and swimming were implemented successfully, though dynamic gesture recognition faced challenges with false positives due to hand tracking noise in Meta Quest 1.`
+				details: `2. Recognising Gestures with AI: Static gestures, which are hand poses, are detected from the hand-tracking data. Dynamic gestures, which are movements such as swimming strokes, are recognised by a neural network I trained and ran inside Unity with TensorFlow Lite, in under a millisecond per prediction.`
 			},
-            {
+			{
 				id: 6,
-				details:
-                    `Despite the challenges, the developed system demonstrated the feasibility of hand-based VR locomotion. With advancements in hand tracking technology, such systems will become more robust. The proposed gestures and locomotion methods are not limited to Meta Quest but can be adapted for future VR headsets with hand tracking capabilities.`
+				details: `3. A Complete Locomotion System: I built modules for every case: teleportation for jumping between spots, single-hand static gestures for moving while seated, and dynamic gestures to walk, jump, swim and fly while standing. I designed them to avoid false positives, because moving by accident is worse than not moving at all.`
+			},
+			{
+				id: 7,
+				details: `Findings: Static gestures worked better than dynamic ones. Teleportation was best for jumping between spots, and single-hand static gestures were best for moving while seated. Dynamic gestures worked, but gave more false positives because of noise in the first Meta Quest's hand tracking.`
+			},
+			{
+				id: 8,
+				details: `Outcome: The locomotion modules can be dropped into any VR app and adapted to any headset with hand tracking. The thesis showed that hands-only locomotion is practical, and that it will only get more reliable as hand tracking improves.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',

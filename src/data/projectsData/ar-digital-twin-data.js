@@ -44,11 +44,11 @@ export const arDigitalTwinData = {
 		ProjectDetails: [
 			{
 				id: 1,
-				details: `At a Glance: University team project · IoT course at Amrita · Sensors → Firebase → Unity AR app · Real-time data`
+				details: `At a Glance: University team project · IoT course at Amrita University · Sensors → Firebase → Unity AR app · Real-time data`
 			},
 			{
 				id: 2,
-				details: `A digital twin is a live digital copy of real equipment, used to monitor how it runs. In our IoT course at Amrita, our team built a small one. A NodeMCU board read sensors that stood in for industrial equipment: a water tank's fill level (ultrasonic sensor), a boiler's temperature (LM35), and the room's air temperature and humidity (DHT11). It sent the readings to a Firebase Realtime Database in the cloud.`
+				details: `A digital twin is a live digital copy of real equipment, used to monitor how it runs. In our IoT course at Amrita University, our team built a small one. A NodeMCU board read sensors that stood in for industrial equipment: a water tank's fill level (ultrasonic sensor), a boiler's temperature (LM35), and the room's air temperature and humidity (DHT11). It sent the readings to a Firebase Realtime Database in the cloud.`
 			},
 			{
 				id: 3,

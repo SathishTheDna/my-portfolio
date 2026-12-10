@@ -48,7 +48,7 @@ export const emergencySearchDroneData = {
 			},
 			{
 				id: 2,
-				details: `Floods are a common disaster in South India, and rescuers often can't see into hard-to-reach places, such as small rooftops, areas under trees and buildings where people are trapped. Cisco thingQbator is a programme that helps students turn ideas into prototypes and start-ups. In its second cohort at Amrita, I led a team of four: two software engineering students, an aerospace engineering student and me.`
+				details: `Floods are a common disaster in South India, and rescuers often can't see into hard-to-reach places, such as small rooftops, areas under trees and buildings where people are trapped. Cisco thingQbator is a programme that helps students turn ideas into prototypes and start-ups. In its second cohort at Amrita University, I led a team of four: two software engineering students, an aerospace engineering student and me.`
 			},
 			{
 				id: 3,
