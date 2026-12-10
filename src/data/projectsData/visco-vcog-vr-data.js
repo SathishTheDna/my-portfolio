@@ -44,7 +44,7 @@ export const viscoVcogVrData = {
 		ProjectDetails: [
 			{
 				id: 1,
-				details: `At a Glance: Technical lead and de facto senior developer · Meta Quest 3 · Data-Oriented Technology Stack (DOTS) · 1 to 1.5 million objects per facility · 20 → 72 FPS`
+				details: `At a Glance: Technical lead · Meta Quest 3 · Data-Oriented Technology Stack (DOTS) · 1 to 1.5 million objects per facility · 20 → 72 FPS`
 			},
 			{
 				id: 2,
@@ -60,7 +60,7 @@ export const viscoVcogVrData = {
 			},
 			{
 				id: 5,
-				details: `1. Engineering Foundations: Refactored most of the codebase, owned the architecture and data models, introduced cleaner programming patterns and team conventions, and upgraded the project to Unity 6. Acted as the team's de facto senior developer, mentoring two junior developers and guiding how the team built the app.`
+				details: `1. Engineering Foundations: Refactored most of the codebase, owned the architecture and data models, introduced cleaner programming patterns and team conventions, and upgraded the project to Unity 6. Mentored two junior developers and guided how the team built the app.`
 			},
 			{
 				id: 6,
