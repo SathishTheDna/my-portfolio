@@ -37,7 +37,7 @@ export const magistackData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'ARFoundation', 'ARCore', 'Vuforia', 'Manomotion Hand Tracking Technology'
+                    'Unity', 'ARFoundation', 'ARCore', 'Vuforia', 'ManoMotion Hand Tracking Technology'
 				],
 			},
 		],
@@ -63,7 +63,7 @@ export const magistackData = {
             {
 				id: 4,
 				details:
-                    `In version 2, I collaborated with Manomotion to integrate hand gesture recognition capabilities, elevating the interactivity of the game. Manomotion used this app to showcase their mobile hand tracking SDK’s capabilities in AWE and CES 2019.`
+                    `In version 2, I collaborated with ManoMotion to integrate hand gesture recognition capabilities, elevating the interactivity of the game. ManoMotion used this app to showcase their mobile hand tracking SDK’s capabilities in AWE and CES 2019.`
             },
             {
 				id: 5,

@@ -149,13 +149,13 @@ export const projectsData = [
 	},
 	{
 		id: 'manomotion-addon-plugins',
-		title: 'Manomotion SDK Add-On Plugins',
+		title: 'ManoMotion SDK Add-On Plugins',
 		category: 'Unity AR Application',
 		img: ManomotionAddOn,
 	},
 	{
 		id: 'manomotion-sdk-showcase',
-		title: 'Manomotion SDK Showcase App',
+		title: 'ManoMotion SDK Showcase App',
 		category: 'Unity AR Application',
 		img: ManomotionInternship,
 	},
