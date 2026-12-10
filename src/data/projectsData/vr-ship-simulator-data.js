@@ -38,7 +38,7 @@ export const vrShipSimulatorData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Oculus Quest 2'
+                    'Unity', 'Meta Quest 2'
 				],
 			},
 		],

@@ -20,7 +20,7 @@ export const vrDevToolkitData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Oculus Quest 1', 'HTC Vive', 'OpenVR'
+                    'Unity', 'Meta Quest 1', 'HTC Vive', 'OpenVR'
 				],
 			},
 		],
@@ -31,7 +31,7 @@ export const vrDevToolkitData = {
 			{
 				id: 1,
 				details:
-                    `During my tenure at Breach VR, I significantly contributed to the enhancement and expansion of their VR Development Toolkit, a versatile multiplayer cross-platform solution catering to Oculus headsets, HTC Vive, and Windows machines.`
+                    `During my tenure at Breach VR, I significantly contributed to the enhancement and expansion of their VR Development Toolkit, a versatile multiplayer cross-platform solution catering to Meta headsets, HTC Vive, and Windows machines.`
 			},
 			{
 				id: 2,

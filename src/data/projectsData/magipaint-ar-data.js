@@ -45,7 +45,7 @@ export const magipaintData = {
 			{
 				id: 1,
 				details:
-                    `Developed while working as a part-time developer with Ludenso, this AR Painting App brings a new dimension to creative expression on Android mobile phones. Published on the Google Play Store, this app leverages Vuforia for an immersive augmented reality (AR) experience.`
+                    `Developed while working as a part-time developer with Ludenso, this AR Painting App brings a new dimension to creative expression on Android mobile phones. Previously published on the Google Play Store, the app used Vuforia to deliver an immersive augmented reality (AR) experience.`
             },
 			{
 				id: 2,
@@ -78,13 +78,5 @@ export const magipaintData = {
                     `This app showcases the potential of AR technology in creative applications, providing users with a unique and engaging way to visualize their artistic ideas in the real world.`
             }
 		],
-		ExternalLinksHeading: 'Useful Links',
-		ExternalLinks: [
-            {
-                id: 1,
-                name: 'Google PlayStore Link',
-                url: 'https://play.google.com/store/apps/details?id=com.techydna.magipaintar'
-            }
-        ]
 	}
 }

@@ -35,7 +35,7 @@ export const xrPresentationsData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Oculus Quest 1 and 2', 'HTC Vive', 'OpenVR', 'OpenXR', 'WebRTC', 'Photon Unity Networking'
+                    'Unity', 'Meta Quest 1 and 2', 'HTC Vive', 'OpenVR', 'OpenXR', 'WebRTC', 'Photon Unity Networking'
 				],
 			},
 		],
@@ -53,7 +53,7 @@ export const xrPresentationsData = {
             },
             {
               id: 3,
-              details: `The app supports streaming from the virtual environment to any social platform and is compatible with standalone VR headsets, PC VR headsets like Oculus and HTC Vive, and Windows PCs.`
+              details: `The app supports streaming from the virtual environment to any social platform and is compatible with standalone VR headsets, PC VR headsets like Meta and HTC Vive, and Windows PCs.`
             },
             {
               id: 4,
@@ -88,13 +88,5 @@ export const xrPresentationsData = {
               details: `XR Presentation Rooms exemplifies innovation in virtual collaboration, offering robust tools and seamless integration to enhance productivity and engagement in a virtual setting.`
             }
         ],
-		ExternalLinksHeading: 'Useful Links',
-		ExternalLinks: [
-            {
-                id: 1,
-                name: 'Project Website',
-                url: 'https://breachvr.com/project/xr-presentations/'
-            }
-        ]
 	}
 }

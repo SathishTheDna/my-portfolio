@@ -75,16 +75,11 @@ export const magistackData = {
 		ExternalLinks: [
             {
                 id: 1,
-                name: 'Google PlayStore Link',
-                url: 'https://play.google.com/store/apps/details?id=com.techydna.magistack'
-            },
-            {
-                id: 2,
                 name: 'AWE 2019 Showcase',
                 url: 'https://www.youtube.com/watch?v=dKYBUwtnUVY'
             },
             {
-                id: 3,
+                id: 2,
                 name: 'CES 2019 Showcase',
                 url: 'https://www.youtube.com/watch?v=xZeq9I6Cw_k'
             },

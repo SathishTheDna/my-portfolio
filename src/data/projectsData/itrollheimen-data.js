@@ -58,13 +58,5 @@ export const itrollheimenData = {
                     `Children are encouraged to explore their surroundings, discovering hidden secrets and learning from the trolls they encounter along the way. iTrollheimen offers a magical gateway to the wonders of nature, inspiring young adventurers to connect with their surroundings and embark on unforgettable journeys of discovery.`
 			}
 		],
-		ExternalLinksHeading: 'Useful Links',
-		ExternalLinks: [
-            {
-                id: 1,
-                name: 'Project Website',
-                url: 'https://breachvr.com/project/itrollheimen/'
-            }
-        ]
 	}
 }

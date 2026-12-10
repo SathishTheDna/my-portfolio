@@ -7,8 +7,8 @@ import vrLocomotion5 from '../../images/projects/hands-only-locomotion-system/lo
 export const vrLocomotionData = {
 	ProjectId: 'vr-locomotion-system',
 	ProjectHeader: {
-		title: 'Hands-only Locomotion System for Oculus Quest',
-		timeline: 'Feb 2019 - May 2019',
+		title: 'Hands-only Locomotion System for Meta Quest',
+		timeline: 'Feb 2020 - May 2020',
 		tags: 'Unity, VR'
 	},
 	ProjectMedia: [
@@ -36,7 +36,7 @@ export const vrLocomotionData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Oculus Quest 1', 'Tensorflow Lite'
+                    'Unity', 'Meta Quest 1', 'Tensorflow Lite'
 				],
 			},
 		],
@@ -47,12 +47,12 @@ export const vrLocomotionData = {
 			{
 				id: 1,
 				details:
-                    `This project was part of my internship at Breach VR in Trondheim and also served as my bachelor's thesis in Computer Science Engineering at Amrita University. The primary aim was to create a natural and immersive locomotion system for VR using Oculus Quest’s hand tracking technology, eliminating the need for traditional VR controllers.`
+                    `This project was part of my internship at Breach VR in Trondheim and also served as my bachelor's thesis in Computer Science Engineering at Amrita University. The primary aim was to create a natural and immersive locomotion system for VR using Meta Quest’s hand tracking technology, eliminating the need for traditional VR controllers.`
 			},
 			{
 				id: 2,
 				details:
-                    `Traditional VR controllers, while functional, reduce the naturalness and immersiveness of VR experiences. The Oculus Quest’s hand tracking capabilities offer an opportunity to improve these aspects by using real hands as the primary input modality.`
+                    `Traditional VR controllers, while functional, reduce the naturalness and immersiveness of VR experiences. The Meta Quest’s hand tracking capabilities offer an opportunity to improve these aspects by using real hands as the primary input modality.`
 			},
             {
 				id: 3,
@@ -67,12 +67,12 @@ export const vrLocomotionData = {
             {
 				id: 5,
 				details:
-                    `The continuous and non-continuous locomotion modules developed can be readily deployed in any VR application. The teleportation technique proved best for non-continuous locomotion, while static single-hand gestures were most effective for continuous locomotion in a sitting position. For standing positions, dynamic gestures for walking, jumping, flying, and swimming were implemented successfully, though dynamic gesture recognition faced challenges with false positives due to hand tracking noise in Oculus Quest 1.`
+                    `The continuous and non-continuous locomotion modules developed can be readily deployed in any VR application. The teleportation technique proved best for non-continuous locomotion, while static single-hand gestures were most effective for continuous locomotion in a sitting position. For standing positions, dynamic gestures for walking, jumping, flying, and swimming were implemented successfully, though dynamic gesture recognition faced challenges with false positives due to hand tracking noise in Meta Quest 1.`
 			},
             {
 				id: 6,
 				details:
-                    `Despite the challenges, the developed system demonstrated the feasibility of hand-based VR locomotion. With advancements in hand tracking technology, such systems will become more robust. The proposed gestures and locomotion methods are not limited to Oculus Quest but can be adapted for future VR headsets with hand tracking capabilities.`
+                    `Despite the challenges, the developed system demonstrated the feasibility of hand-based VR locomotion. With advancements in hand tracking technology, such systems will become more robust. The proposed gestures and locomotion methods are not limited to Meta Quest but can be adapted for future VR headsets with hand tracking capabilities.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',

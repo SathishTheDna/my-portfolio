@@ -34,7 +34,7 @@ export const vrHandKeypadData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Oculus Quest 1', 'Tensorflow Lite'
+                    'Unity', 'Meta Quest 1', 'Tensorflow Lite'
 				],
 			},
 		],
@@ -55,7 +55,7 @@ export const vrHandKeypadData = {
             {
 				id: 3,
 				details:
-                    `I meticulously identified key hand tracking data from the Oculus Hand Tracking system that could facilitate accurate gesture recognition for the VR Hand Keyboard and gathered the data for each key presses.`
+                    `I meticulously identified key hand tracking data from the Meta Quest Hand Tracking system that could facilitate accurate gesture recognition for the VR Hand Keyboard and gathered the data for each key presses.`
 			},
             {
 				id: 4,

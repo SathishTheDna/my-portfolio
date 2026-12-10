@@ -19,11 +19,18 @@ import VRDevKit from '../images/projects/vr-dev-toolkit/vr-dev-toolkit.png';
 import VRHandKeypad from '../images/projects/vr-hand-keypad/vr-hand-keypad-1.png';
 import VRShipSimulator from '../images/projects/vr-ship-bridge-simulator/vr-ship-2.png';
 import XRPresentations from '../images/projects/xr-presentations/xr-presentations-2.png';
+import ViscoVcogVr from '../images/projects/visco-vcog-vr/vcog-vr-2.jpg';
 
 export const projectsData = [
 	{
 		// When declaring id remember that this id will be used to route to the specific project pages.
 		// Eg. /projects/xr-presentation-rooms/
+		id: 'visco-vcog-vr',
+		title: 'Visco VCog VR',
+		category: 'Unity VR Application',
+		img: ViscoVcogVr,
+	},
+	{
 		id: 'xr-presentation-rooms', 
 		title: 'XR Presentation Rooms',
 		category: 'Unity VR Application',
@@ -43,7 +50,7 @@ export const projectsData = [
 	},
 	{
 		id: 'vr-locomotion-system',
-		title: 'Hands-only Locomotion System for Oculus Quest',
+		title: 'Hands-only Locomotion System for Meta Quest',
 		category: 'Unity VR Application',
 		img: HandsOnlyLocomotion,
 	},
