@@ -101,7 +101,7 @@ export const projectsData = [
 	},
 	{
 		id: 'emergency-search-rescue-drone',
-		title: 'Emergency Search and Rescue Hexacopter',
+		title: 'Emergency Search and Rescue Drone',
 		category: 'IoT Project',
 		img: Drone,
 	},
