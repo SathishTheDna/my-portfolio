@@ -11,7 +11,7 @@ export const vrShipSimulatorData = {
 	ProjectHeader: {
 		title: 'VR Ship and Bridge Simulator',
 		timeline: 'Nov 2022 - Feb 2023',
-		tags: 'Unity, VR'
+		tags: 'Unity, VR, Training'
 	},
 	ProjectMedia: [
 		{

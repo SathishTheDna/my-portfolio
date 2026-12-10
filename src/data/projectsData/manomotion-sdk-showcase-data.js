@@ -7,7 +7,7 @@ export const manomotionShowcaseData = {
 	ProjectHeader: {
 		title: 'ManoMotion SDK Showcase App',
 		timeline: 'Aug 2019 - Sep 2019',
-		tags: 'Unity, AR'
+		tags: 'Unity, Hand Tracking'
 	},
 	ProjectMedia: [
 		{

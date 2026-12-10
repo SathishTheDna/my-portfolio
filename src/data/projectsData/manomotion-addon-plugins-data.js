@@ -5,7 +5,7 @@ export const manomotionAddonData = {
 	ProjectHeader: {
 		title: 'ManoMotion SDK Add-On Plugins',
 		timeline: 'May 2019 - Sep 2019',
-		tags: 'Unity, AR'
+		tags: 'Unity, AR, SDK'
 	},
 	ProjectMedia: [
 		{

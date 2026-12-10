@@ -6,7 +6,7 @@ export const multiTouchInputToolkitData = {
 	ProjectHeader: {
 		title: 'Multi-touch Input Toolkit for Unity',
 		timeline: 'Feb 2023 - Dec 2023',
-		tags: 'Unity'
+		tags: 'Unity, Multi-touch'
 	},
 	ProjectMedia: [
 		{

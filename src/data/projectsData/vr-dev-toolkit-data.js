@@ -5,7 +5,7 @@ export const vrDevToolkitData = {
 	ProjectHeader: {
 		title: 'VR Development Toolkit',
 		timeline: 'May 2020 - Dec 2020',
-		tags: 'Unity, VR'
+		tags: 'Unity, VR, Multiplayer'
 	},
 	ProjectMedia: [
 		{

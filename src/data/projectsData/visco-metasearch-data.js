@@ -35,7 +35,7 @@ export const viscoMetaSearchData = {
 				title: 'Tools & Technologies',
 				techs: [
 					'C#', '.NET 10', 'WPF', 'SQLite (FTS5)', 'PaddleOCR (PP-OCRv6)', 'ONNX Runtime', 'TensorRT', 'CUDA',
-					'DirectML', 'OpenCV', 'PDFium', 'Python', 'Model Context Protocol (MCP)', 'xUnit', 'Claude Code', 'GitHub Copilot'
+					'DirectML', 'OpenCV', 'PDFium', 'Python', 'Model Context Protocol (MCP)', 'Claude Code', 'GitHub Copilot'
 				],
 			},
 		],

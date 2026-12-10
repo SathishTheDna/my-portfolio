@@ -8,7 +8,7 @@ export const xrPresentationsData = {
 	ProjectHeader: {
 		title: 'XR Presentation Rooms',
 		timeline: 'Jun 2020 - Dec 2021',
-		tags: 'Unity, VR'
+		tags: 'Unity, VR, Multiplayer'
 	},
 	ProjectMedia: [
 		{

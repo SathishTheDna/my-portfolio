@@ -6,7 +6,7 @@ export const multiTouchProductShowcaseData = {
 	ProjectHeader: {
 		title: 'Multi-touch Product Showcase with Object Recognition',
 		timeline: 'Feb 2023 - May 2023',
-		tags: 'Unity'
+		tags: 'Unity, Multi-touch'
 	},
 	ProjectMedia: [
 		{

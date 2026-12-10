@@ -10,8 +10,8 @@ export const salmonFarmShowcaseData = {
 	ProjectId: 'salmon-farm-showcase',
 	ProjectHeader: {
 		title: 'Salmon Farm Showcase App',
-		timeline: 'Oct 2022 - June 2023',
-		tags: 'Unity'
+		timeline: 'Oct 2022 - Jun 2023',
+		tags: 'Unity, Touch Screen'
 	},
 	ProjectMedia: [
 		{

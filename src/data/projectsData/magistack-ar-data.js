@@ -10,7 +10,7 @@ export const magistackData = {
 	ProjectHeader: {
 		title: 'MagiStack AR',
 		timeline: 'Aug 2018 - Jan 2020',
-		tags: 'Unity, AR'
+		tags: 'Unity, AR, Hand Tracking'
 	},
 	ProjectMedia: [
 		{

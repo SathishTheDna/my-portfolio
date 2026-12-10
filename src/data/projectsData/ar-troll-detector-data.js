@@ -6,7 +6,7 @@ export const arTrollDetectorData = {
 	ProjectId: 'ar-troll-detector',
 	ProjectHeader: {
 		title: 'AR Troll-detector',
-		timeline: 'April 2022 - July 2022',
+		timeline: 'Apr 2022 - Jul 2022',
 		tags: 'Unity, AR'
 	},
 	ProjectMedia: [
@@ -34,7 +34,7 @@ export const arTrollDetectorData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-					'Unity', 'AR Foundation', 'Unity Visual Scripting', 'Mapbox'
+					'Unity', 'C#', 'AR Foundation', 'ARKit', 'Unity Visual Scripting', 'Mapbox'
 				],
 			},
 		],

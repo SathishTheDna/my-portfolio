@@ -34,7 +34,7 @@ export const viscoVcogVrData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-					'Unity 6', 'Data-Oriented Technology Stack (DOTS)', 'Netcode for GameObjects', 'Meta Avatars', 'Compute Shaders', 'Meta Quest 3', 'RenderDoc'
+					'Unity 6', 'C#', 'Data-Oriented Technology Stack (DOTS)', 'Netcode for GameObjects', 'Meta Avatars', 'Compute Shaders', 'Meta Quest 3', 'RenderDoc'
 				],
 			},
 		],

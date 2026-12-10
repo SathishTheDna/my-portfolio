@@ -6,8 +6,8 @@ export const hullCleanerData = {
 	ProjectId: 'hull-cleaning-robot-simulator',
 	ProjectHeader: {
 		title: 'Ship Hull Cleaning Robot Simulator',
-		timeline: 'July 2023 - Aug 2023',
-		tags: 'Unity'
+		timeline: 'Jul 2023 - Aug 2023',
+		tags: 'Unity, Simulation, macOS'
 	},
 	ProjectMedia: [
 		{
