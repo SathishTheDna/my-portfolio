@@ -119,7 +119,7 @@ export const projectsData = [
 	},
 	{
 		id: 'multi-touch-product-showcase',
-		title: 'Multi-touch supported Product showcase App with Object Recognition',
+		title: 'Multi-touch Product Showcase with Object Recognition',
 		category: 'Unity Non-XR Application',
 		img: KongsbergDisplay,
 	},

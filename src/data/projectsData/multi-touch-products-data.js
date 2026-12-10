@@ -4,7 +4,7 @@ import multiTouchProductShowcase2 from '../../images/projects/kongsberg-product-
 export const multiTouchProductShowcaseData = {
 	ProjectId: 'multi-touch-product-showcase',
 	ProjectHeader: {
-		title: 'Multi-touch supported Product Display App',
+		title: 'Multi-touch Product Showcase with Object Recognition',
 		timeline: 'Feb 2023 - May 2023',
 		tags: 'Unity'
 	},
@@ -12,13 +12,13 @@ export const multiTouchProductShowcaseData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'Multi-touch Product Showcase',
+			title: 'How the Showcase Works',
 			img: multiTouchProductShowcase1
 		},
         {
 			id: 2,
 			type: 'image',
-			title: 'Multi-touch Product Showcase',
+			title: 'Object on the Table',
 			img: multiTouchProductShowcase2
 		}
 	],
@@ -27,23 +27,41 @@ export const multiTouchProductShowcaseData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'TUIO', 'TouchScript'
+                    'Unity', 'C#', 'TUIO', 'TouchScript'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: `Experience interactive product showcases on a 55" multi-touch display with object recognition support.`,
+		ObjectivesDetails: `A product showcase app for Kongsberg Digital's conference stands, built for a 55" touch table with multi-touch and object recognition support.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `During my tenure at Mount Visual in Bergen, I developed a multi-touch supported app for Kongsberg Digital AS to showcase their products at conferences. Tailored specifically for a 55" multi-touch display with object recognition support, the app utilized a TUIO Client package and TouchScript to enable multi-touch Unity UI interactions.`
+				details: `At a Glance: Client app for Kongsberg Digital · 55" touch table · Multi-touch and object recognition · Built on my Multi-touch Input Toolkit`
 			},
 			{
 				id: 2,
-				details:
-                    `The display, known as the Scape Lab, is manufactured and sold by Interactive Scape in Germany. It offers a blend of flexibility and stability, making it ideal for various environments including laboratories, institutes, offices, and educational institutions. Its wheeled steel frame ensures easy mobility, while the 24/7 operation allows uninterrupted productivity. With multi-touch support and object recognition capabilities, the interactive experience is enhanced, allowing users to explore products with ease and interactivity.`
+				details: `Mount Visual is a Norwegian studio in Bergen that makes technical animation and interactive apps for industries such as maritime and aquaculture. When I was working there, Kongsberg Digital wanted visitors at their conference stands to explore their products on a large touch table. The table, a Scape Lab from Interactive Scape, recognises both fingers and tagged objects placed on it.`
+			},
+			{
+				id: 3,
+				details: `What I did:`
+			},
+			{
+				id: 4,
+				details: `1. Multi-touch UI: Visitors browse the products with touch gestures, and several people can use the table at the same time.`
+			},
+			{
+				id: 5,
+				details: `2. Object Recognition: Placing a tagged object on the table brings up the matching product.`
+			},
+			{
+				id: 6,
+				details: `3. Built on the Toolkit: The app gets its touch and object input through my Multi-touch Input Toolkit for Unity, which uses TUIO and TouchScript.`
+			},
+			{
+				id: 7,
+				details: `Outcome: Kongsberg Digital used the app to showcase their products at conferences.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
