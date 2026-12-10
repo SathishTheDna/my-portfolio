@@ -6,7 +6,7 @@ import { arPongalGreetingsData } from "./projectsData/ar-pongal-greeting-data";
 import { emergencySearchDroneData } from "./projectsData/esr-drone-data";
 import { gestureGloveData } from "./projectsData/gesture-glove-data";
 import { hullCleanerData } from "./projectsData/hull-cleaner-data";
-import { itrollheimenData } from "./projectsData/itrollheimen-data";
+import { arTrollDetectorData } from "./projectsData/ar-troll-detector-data";
 import { magipaintData } from "./projectsData/magipaint-ar-data";
 import { magistackData } from "./projectsData/magistack-ar-data";
 import { manomotionAddonData } from "./projectsData/manomotion-addon-plugins-data";
@@ -32,7 +32,7 @@ export const projectsData = [
     viscoVcogVrData,
     xrPresentationsData,
     vrShipSimulatorData,
-    itrollheimenData,
+    arTrollDetectorData,
     vrLocomotionData,
     vrHandKeypadData,
     magistackData,

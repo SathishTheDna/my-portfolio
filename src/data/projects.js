@@ -4,7 +4,7 @@ import Drone from '../images/projects/emergency-rescue-drone/drone-3.png';
 import GloveGesture from '../images/projects/glove-gesture-recognition/glove-gesture-2.png';
 import HandsOnlyLocomotion from '../images/projects/hands-only-locomotion-system/locomotion-1.png';
 import HullCleaner from '../images/projects/hull-cleaner/hull-cleaner-1.jpg';
-import Trollheimen from '../images/projects/itrollheimen/itrollheimen-2.png';
+import Trollheimen from '../images/projects/ar-troll-detector/itrollheimen-2.png';
 import KongsbergDisplay from '../images/projects/kongsberg-product-display/product-showcase.jpg';
 import MagiPaint from '../images/projects/magipaint-ar/magipaint-2.png';
 import MagiStack from '../images/projects/magistack-ar/stack-3.png';
@@ -70,8 +70,8 @@ export const projectsData = [
 		img: VRShipSimulator,
 	},
 	{
-		id: 'itrollheimen',
-		title: 'iTrollheimen AR',
+		id: 'ar-troll-detector',
+		title: 'AR Troll-detector',
 		category: 'Unity AR Application',
 		img: Trollheimen,
 	},

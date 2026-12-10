@@ -91,7 +91,7 @@ export const experienceData = [
 					'Engineered avatar systems with facial animations and crafted productivity tools for enhanced collaboration, optimizing performance for seamless user experiences.',
 				],
 				projects: [
-					'itrollheimen',
+					'ar-troll-detector',
 					'storybits',
 					'xr-presentation-rooms',
 					'vr-dev-toolkit',
