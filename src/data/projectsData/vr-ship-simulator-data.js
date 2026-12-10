@@ -17,19 +17,19 @@ export const vrShipSimulatorData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'VR Ship and Bridge Simulator',
+			title: 'Bridge Controls',
 			img: vrShipSimulator1
 		},
         {
 			id: 2,
 			type: 'image',
-			title: 'VR Ship and Bridge Simulator',
+			title: 'Steering with Bare Hands',
 			img: vrShipSimulator2
 		},
         {
 			id: 3,
 			type: 'image',
-			title: 'VR Ship and Bridge Simulator',
+			title: 'Crew on the Bridge',
 			img: vrShipSimulator7
 		},
 	],
@@ -38,28 +38,41 @@ export const vrShipSimulatorData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Meta Quest 2'
+                    'Unity', 'C#', 'Unity Visual Scripting', 'Meta Quest 2', 'Hand Tracking'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: `Simulator to train users about Safe Navigation practices.`,
+		ObjectivesDetails: `A hands-only VR training demo for Sayfr that teaches safe ship navigation on a virtual bridge, guided by animated crew members.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `VR Ship and Bridge Simulator is an immersive training solution developed during my tenure at Mount Visual in Bergen, specifically for Sayfr AS as a demonstration of cost-effective safety navigation practices. Recognizing the challenges and costs associated with traditional in-person ship navigation training, we proposed and executed a comprehensive VR simulator to train individuals in safe navigation practices.`
+				details: `At a Glance: Client demo for Sayfr · Built solo · Meta Quest 2 hand tracking, no controllers · Branching training modules · Animated, lip-synced crew`
 			},
 			{
 				id: 2,
-				details:
-                    `Featuring animated full-body lipsynced avatars, this VR simulator offers users an interactive learning experience. I spearheaded the development independently, scripting the training modules using Unity Visual Script Graphs. Leveraging avatars sourced from another Mount Visual project, capable of responding to scripted modules, I ensured a dynamic and engaging training environment.`
+				details: `Mount Visual is a Norwegian studio in Bergen that makes technical animation and interactive apps for industries such as maritime and aquaculture. Training people in safe ship navigation usually happens in person, which is costly and hard to arrange. When I was working there, we proposed a VR bridge simulator to Sayfr to show that this training can be done in VR at much lower cost, and I built it on my own.`
 			},
-            {
+			{
 				id: 3,
-				details:
-                    `Designed as a hands-only VR experience, this simulator includes interactive components for navigating the ship. Each training module offers branching pathways based on user selections, guiding them through various safety practices. Users progress through the modules by completing steps aligned with safety protocols, providing an effective and efficient training solution for Sayfr AS.`
+				details: `What I did:`
+			},
+			{
+				id: 4,
+				details: `1. Hands-only Bridge Controls: Users operate the ship with their real hands, using the speed lever, the rudder control and the horn, with no controllers needed.`
+			},
+			{
+				id: 5,
+				details: `2. Branching Training Modules: I scripted the training with Unity Visual Scripting. Each module branches on the user's choices, and users move on by completing the steps of the safety procedure.`
+			},
+			{
+				id: 6,
+				details: `3. Crew That Guides You: I reused full-body, lip-synced avatars from another Mount Visual project and connected them to the training modules, so the crew talks to users and reacts to what they do.`
+			},
+			{
+				id: 7,
+				details: `Outcome: A working demo that showed Sayfr how VR can make navigation safety training cheaper and easier to run.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
