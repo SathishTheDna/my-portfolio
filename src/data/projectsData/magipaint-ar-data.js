@@ -19,13 +19,13 @@ export const magipaintData = {
         {
 			id: 2,
 			type: 'image',
-			title: 'MagiPaint AR',
+			title: 'Cube Menu and Brush',
 			img: magipaint2
 		},
         {
 			id: 3,
 			type: 'image',
-			title: 'MagiPaint AR',
+			title: 'Drawing in AR',
 			img: magipaint3
 		},
 	],
@@ -34,49 +34,46 @@ export const magipaintData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Android Studio', 'Vuforia'
+                    'Unity', 'C#', 'Vuforia', 'Android Studio', 'Android Plugins'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: 'Create, Save, and Share 3D drawings in AR.',
+		ObjectivesDetails: `An Android AR drawing app: draw in 3D around a printed marker, using a six-sided cube as both menu and brush, then save and share your drawings. Built for Ludenso's MagiMask headset.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `Developed while working as a part-time developer with Ludenso, this AR Painting App brings a new dimension to creative expression on Android mobile phones. Previously published on the Google Play Store, the app used Vuforia to deliver an immersive augmented reality (AR) experience.`
-            },
+				details: `At a Glance: Part-time role at Ludenso · Android AR app · Vuforia marker tracking · Custom Android plugin · Published on Google Play`
+			},
 			{
 				id: 2,
-				details:
-                    `The app features a main base marker from Ludenso, serving as the canvas for users to draw on. A cube marker with six faces acts as the interactive menu, with a virtual brush emerging from it to pinpoint exact locations in the real world where users want to draw.`
-            },
-            {
+				details: `Ludenso is an AR company in Oslo that makes the MagiMask, an AR headset: you slot your phone into the front, and special lenses make the view immersive. As a part-time developer there, I built MagiPaint, which turns a printed marker into a canvas for drawing in 3D.`
+			},
+			{
 				id: 3,
-				details:
-                    `Key features:`
-            },
-            {
+				details: `What I did:`
+			},
+			{
 				id: 4,
-				details:
-                    `3D Drawing: Users draw in 3D space with respect to the main base marker. Lines and curves comprise datapoints, representing the position of each point in 3D space, connected through line renderers.`
-            },
-            {
+				details: `1. Drawing in 3D: Each stroke is recorded as a series of points in 3D space, relative to the base marker, and joined with line renderers. Drawings stay in place as you move around them.`
+			},
+			{
 				id: 5,
-				details:
-                    `Android Integration: Developed an Android plugin using Android Studio to save, load, and share AR drawings in a custom file format.`
-            },
-            {
+				details: `2. Cube as Menu and Brush: A six-sided cube marker works as the menu, with each face selecting a different option. A virtual brush comes out of the cube to point at exactly where you want to draw.`
+			},
+			{
 				id: 6,
-				details:
-                    `Immersive Experience: Designed to be used with Ludenso’s MagiMask AR Headset, where users insert their mobile phones into the headset. The real world is viewed through the phone's camera feed with virtual content overlaid on top of the marker for an immersive AR painting experience.`
-            },
-            {
+				details: `3. Save, Load and Share: I wrote an Android plugin in Android Studio that saves, loads and shares drawings in a custom file format.`
+			},
+			{
 				id: 7,
-				details:
-                    `This app showcases the potential of AR technology in creative applications, providing users with a unique and engaging way to visualize their artistic ideas in the real world.`
-            }
+				details: `4. Headset Mode: The app works with the phone slotted into the MagiMask. The phone's camera shows the real world, with the drawing placed on top of the marker, and the headset's lenses make it immersive.`
+			},
+			{
+				id: 8,
+				details: `Outcome: MagiPaint AR was published on Google Play for Ludenso's users.`
+			}
 		],
 	}
 }
