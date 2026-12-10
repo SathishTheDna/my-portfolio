@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
-const ProjectSingle = ({ id, title, category, image }) => {
+const ProjectSingle = ({ id, title, image }) => {
 	return (
 		<motion.div
 			initial={{ opacity: 0 }}
@@ -22,12 +22,9 @@ const ProjectSingle = ({ id, title, category, image }) => {
 						/>
 					</div>
 					<div className="text-center px-4 py-6">
-						<p className="font-general-medium text-lg md:text-xl text-ternary-dark dark:text-ternary-light mb-2">
+						<p className="font-general-medium text-lg md:text-xl text-ternary-dark dark:text-ternary-light">
 							{title}
 						</p>
-						<span className="text-lg text-ternary-dark dark:text-ternary-light">
-							{category}
-						</span>
 					</div>
 				</div>
 			</Link>

@@ -2,7 +2,8 @@ import { useContext } from 'react';
 import { FiSearch } from 'react-icons/fi';
 import ProjectSingle from './ProjectSingle';
 import { ProjectsContext } from '../../context/ProjectsContext';
-import ProjectsFilter from './ProjectsFilter';
+// Category filter temporarily hidden.
+// import ProjectsFilter from './ProjectsFilter';
 
 const ProjectsGrid = ({showAll}) => {
 	const {
@@ -29,17 +30,6 @@ const ProjectsGrid = ({showAll}) => {
 			</div>
 
 			<div className="mt-10 sm:mt-16">
-				<h3
-					className="font-general-regular 
-                        text-center text-secondary-dark
-                        dark:text-ternary-light
-                        text-md
-                        sm:text-xl
-                        mb-3
-                        "
-				>
-					Search projects by title or filter by category
-				</h3>
 				<div
 					className="
                         flex
@@ -94,7 +84,8 @@ const ProjectsGrid = ({showAll}) => {
 						/>
 					</div>
 
-					<ProjectsFilter setSelectProject={setSelectProject} />
+					{/* Category filter temporarily hidden. */}
+					{/* <ProjectsFilter setSelectProject={setSelectProject} /> */}
 				</div>
 			</div>
 
@@ -103,7 +94,6 @@ const ProjectsGrid = ({showAll}) => {
 							<ProjectSingle
 								id = {project.id}
 								title={project.title}
-								category={project.category}
 								image={project.img}
 								key={project.id}
 							/>
