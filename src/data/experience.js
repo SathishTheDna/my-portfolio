@@ -231,6 +231,16 @@ const toMonthIndex = (date) => {
 };
 
 // Inclusive month count, formatted like "2 yrs 7 mos".
+// Spoken languages, in LinkedIn's proficiency terms.
+export const languagesData = [
+	{ name: 'English', level: 'Full working proficiency' },
+	{ name: 'Norwegian', level: 'B1 (intermediate)' },
+	{ name: 'Tamil', level: 'Native or bilingual' },
+	{ name: 'Kannada', level: 'Native or bilingual' },
+	{ name: 'Telugu', level: 'Native or bilingual' },
+	{ name: 'Hindi', level: 'Elementary' },
+];
+
 export const formatDuration = (start, end) => {
 	const months = toMonthIndex(end) - toMonthIndex(start) + 1;
 	const years = Math.floor(months / 12);

@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiBookOpen, FiBriefcase, FiExternalLink, FiMapPin } from 'react-icons/fi';
+import { FiBookOpen, FiBriefcase, FiExternalLink, FiGlobe, FiMapPin } from 'react-icons/fi';
 import {
 	educationData,
 	experienceData,
+	languagesData,
 	formatDuration,
 	formatRange,
 } from '../data/experience';
@@ -217,6 +218,28 @@ const Experience = () => {
 				</ol>
 			</section>
 
+			<section className="mt-16 sm:mt-24">
+				<SectionTitle>Languages</SectionTitle>
+				<ol className="max-w-4xl mx-auto">
+					<TimelineItem id="languages" icon={<FiGlobe />}>
+						<ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+							{languagesData.map((lang) => (
+								<li
+									key={lang.name}
+									className="rounded-lg border border-indigo-100 dark:border-secondary-dark px-4 py-3"
+								>
+									<p className="font-general-medium text-lg text-primary-dark dark:text-primary-light">
+										{lang.name}
+									</p>
+									<p className="font-general-regular text-sm text-ternary-dark dark:text-ternary-light opacity-80">
+										{lang.level}
+									</p>
+								</li>
+							))}
+						</ul>
+					</TimelineItem>
+				</ol>
+			</section>
 		</div>
 	);
 };

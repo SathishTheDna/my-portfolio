@@ -29,7 +29,7 @@ import { ReactComponent as PostmanIcon } from '../images/skills/postman.svg';
 export const skillsData = [
 	{
 		id: 'languages',
-		title: 'Languages',
+		title: 'Programming Languages',
 		data: [
 			{ title: 'C#', icon: <SiCsharp /> },
 			{ title: 'C++', icon: <SiCplusplus /> },
