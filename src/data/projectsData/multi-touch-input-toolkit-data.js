@@ -61,7 +61,7 @@ export const multiTouchInputToolkitData = {
 			},
 			{
 				id: 7,
-				details: `Outcome: The package became a drop-in base for Mount Visual's multi-touch apps, including a product showcase app for a 55" touch table. The browser demo laid the groundwork for adding web content to future apps.`
+				details: `Outcome: The package became a drop-in base for Mount Visual's multi-touch apps, including a product showcase app for a 55" touch table with multi-touch and object recognition support. The browser demo laid the groundwork for adding web content to future apps.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
