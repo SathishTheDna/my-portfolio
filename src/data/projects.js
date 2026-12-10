@@ -13,7 +13,7 @@ import ManomotionAddOn from '../images/projects/manomotion-sdk-add-on-plugins/ma
 import SalmonFarm from '../images/projects/salmon-farm-showcase/salmon-1.png';
 import StoryBits from '../images/projects/storybits/storybits.jpg';
 import TuioClient from '../images/projects/multi-touch-input-toolkit/tuio-client-package.jpg';
-import VRArchitecture from '../images/projects/vr-architecture-visualization/vr-architecture-1.png';
+import VRArchitecture from '../images/projects/vr-architecture-visualization/vr-architecture.jpg';
 import VRDevKit from '../images/projects/vr-dev-toolkit/vr-dev-toolkit.jpg';
 import VRHandKeypad from '../images/projects/vr-hand-keypad/vr-hand-keypad-1.png';
 import ViscoMetaSearch from '../images/projects/visco-metasearch/metasearch-how-it-works.jpg';

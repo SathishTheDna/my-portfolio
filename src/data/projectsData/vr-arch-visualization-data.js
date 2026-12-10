@@ -1,5 +1,4 @@
-import vrArchVisualization1 from '../../images/projects/vr-architecture-visualization/vr-architecture-1.png';
-import vrArchVisualization2 from '../../images/projects/vr-architecture-visualization/vr-architecture-2.png';
+import vrArchVisualization from '../../images/projects/vr-architecture-visualization/vr-architecture.jpg';
 
 export const vrArchVizData = {
 	ProjectId: 'vr-architecture-visualization',
@@ -12,14 +11,8 @@ export const vrArchVizData = {
 		{
 			id: 1,
 			type: 'image',
-			title: 'VR Arch Visualization',
-			img: vrArchVisualization1
-		},
-        {
-			id: 2,
-			type: 'image',
-			title: 'VR Arch Visualization',
-			img: vrArchVisualization2
+			title: 'How the App Works',
+			img: vrArchVisualization
 		}
 	],
 	ProjectInfo: {
@@ -27,38 +20,42 @@ export const vrArchVizData = {
 			{
 				title: 'Tools & Technologies',
 				techs: [
-                    'Unity', 'Lenovo Mirage Solo VR Headset'
+                    'Unity', 'C#', 'Lenovo Mirage Solo'
 				],
 			},
 		],
 		ObjectivesHeading: 'Overview',
-		ObjectivesDetails: `Explore and personalize your virtual living space seamlessly with this intuitive app.`,
+		ObjectivesDetails: `A VR app for the Lenovo Mirage Solo headset that lets people walk through an apartment design and furnish it themselves, choosing the furniture, materials and colours.`,
 		ProjectDetailsHeading: 'Project Details',
 		ProjectDetails: [
 			{
 				id: 1,
-				details:
-                    `Step into the realm of virtual architecture with my VR Architecture Visualization App, developed during an internship at Focuz AR. Tailored for the Lenovo Mirage Solo VR headset, this app redefines how users interact with apartment designs.`
+				details: `At a Glance: Internship project at Focuz AR · Standalone VR headset · Interactive interior design · Working demo`
 			},
 			{
 				id: 2,
-				details:
-                    `Users are transported into a virtual apartment where they can navigate seamlessly and explore their space. They can unleash their creativity by adding furniture from a diverse gallery and customizing textures and colors to reflect their unique style and preferences.`
+				details: `Focuz AR is an AR and VR company in Chennai, India. Buyers and designers usually judge an apartment from drawings or renders. During my internship there, I built a VR app that lets them stand inside the apartment instead, on the Lenovo Mirage Solo, a standalone headset that needs no PC.`
 			},
 			{
 				id: 3,
-				details:
-                    `Beyond personalization, this app fosters collaboration and communication in the design process. Whether seeking feedback from friends or collaborating with interior designers, users can easily share their designs and ideas, facilitating productive discussions and informed decisions.`
+				details: `What I did:`
 			},
 			{
 				id: 4,
-				details:
-                    `Future development plans for this demo included the ability to save and share modifications, enhancing the collaborative and iterative design process.`
+				details: `1. Walking Through the Apartment: Users move freely through a full-size virtual apartment to get a real sense of its space.`
 			},
 			{
 				id: 5,
-				details:
-                    `From conceptualization to execution, my VR Architecture Visualization App empowers users to iterate and innovate, transforming their vision into reality within the virtual realm.`
+				details: `2. Furnishing It: Users pick furniture from a gallery and place it in the rooms.`
+			},
+			{
+				id: 6,
+				details: `3. Changing the Look: Users change the textures and colours of surfaces, to try out different styles.`
+			}
+			,
+			{
+				id: 7,
+				details: `Outcome: A working demo of interior design in VR. The planned next step was saving and sharing designs, so buyers could get feedback from friends or work with interior designers.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
