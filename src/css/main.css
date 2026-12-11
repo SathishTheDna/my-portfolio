@@ -944,6 +944,9 @@ Ensure the default browser behavior of the `hidden` attribute.
 .overflow-x-clip {
   overflow-x: clip;
 }
+.whitespace-nowrap {
+  white-space: nowrap;
+}
 .rounded-full {
   border-radius: 9999px;
 }

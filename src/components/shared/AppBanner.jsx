@@ -14,13 +14,18 @@ const stats = [
 	{ value: '1', label: 'research publication' },
 ];
 
+const [firstName, ...familyParts] = profile.name.split(' ');
+const familyName = familyParts.join(' ');
+
 const AppBanner = () => (
 	<section className="relative pt-10 sm:pt-16 pb-14 sm:pb-20">
 		<Container className="grid items-center gap-8 lg:gap-12 lg:grid-cols-[1.35fr_1fr]">
 			<div className="animate-fade-up">
 				<p className="text-lg sm:text-xl text-slate-300">{profile.greeting}</p>
 				<h1 className="mt-3 text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.05] tracking-tight text-gradient">
-					{profile.name}
+					{/* First name on line 1, family name (Raja Bommannan) together on line 2. */}
+					<span className="block">{firstName}</span>{' '}
+					<span className="block whitespace-nowrap">{familyName}</span>
 				</h1>
 				<p className="mt-5 text-xl sm:text-2xl font-medium text-slate-200">{profile.title}</p>
 				<p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2.5 pr-4 text-base sm:text-lg font-semibold text-slate-100">
