@@ -48,7 +48,7 @@ export const viscoVcogVrData = {
 			},
 			{
 				id: 2,
-				details: `Visco is a Norwegian company that builds digital twin software for the process industry. When I was working there, I was the technical lead on VCog VR. A digital twin is a detailed 3D replica of a real facility, such as an offshore oil and gas platform, linked to its engineering and maintenance data. VCog VR runs this twin on a standalone Meta Quest 3 headset, with no PC needed. Planners and field operators can walk through the facility, look up any piece of equipment and plan work before going on site, alone or together.`
+				details: `I work at Visco, a Norwegian company that builds digital twin software for the process industry. I was the technical lead on VCog VR. A digital twin is a detailed 3D replica of a real facility, such as an offshore oil and gas platform, linked to its engineering and maintenance data. VCog VR runs this twin on a standalone Meta Quest 3 headset, with no PC needed. Planners and field operators can walk through the facility, look up any piece of equipment and plan work before going on site, alone or together.`
 			},
 			{
 				id: 3,

@@ -48,7 +48,7 @@ export const seaqBridgeVrData = {
 			},
 			{
 				id: 2,
-				details: `Visco is a Norwegian company that builds digital twin and XR software. When I was working there, the maritime technology company Vard Electro asked us for a VR version of a new design of its SeaQ integrated ship bridge. They needed it for a client pitch. We met them on a Thursday morning, and the app had to be ready by the following Tuesday morning.`
+				details: `I work at Visco, a Norwegian company that builds digital twin and XR software. The maritime technology company Vard Electro asked us for a VR version of a new design of its SeaQ integrated ship bridge. They needed it for a client pitch. We met them on a Thursday morning, and the app had to be ready by the following Tuesday morning.`
 			},
 			{
 				id: 3,

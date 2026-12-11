@@ -49,7 +49,7 @@ export const viscoMetaSearchData = {
 			},
 			{
 				id: 2,
-				details: `Visco is a Norwegian company that builds digital twin software for the oil and gas industry. When I was working there, bringing an existing (brownfield) facility into the digital twin started with enrichment. Every part of the 3D model must be linked to the right equipment tag and its data. The tagging team did this by hand, searching thousands of mixed client files.`
+				details: `I work at Visco, a Norwegian company that builds digital twin software for the oil and gas industry. Bringing an existing (brownfield) facility into the digital twin starts with enrichment. Every part of the 3D model must be linked to the right equipment tag and its data. The tagging team did this by hand, searching thousands of mixed client files.`
 			},
 			{
 				id: 3,

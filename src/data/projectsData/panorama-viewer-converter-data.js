@@ -55,7 +55,7 @@ export const panoramaViewerConverterData = {
 			},
 			{
 				id: 2,
-				details: `Offshore facilities are often captured as 360° panoramas: photos of the real site taken from positions covering the entire platform. Visco is a Norwegian company that builds digital twin software for the process industry. When I was working there, Visco wanted to show these panoramas in its inspection and maintenance app. Field crews carry this app on tablets and phones, and panoramas let them compare the 3D model with the real site. Working alone, I built a prototype viewer and laid the groundwork for adding panoramas to the app.`
+				details: `Offshore facilities are often captured as 360° panoramas: photos of the real site taken from positions covering the entire platform. I work at Visco, a Norwegian company that builds digital twin software for the process industry. Visco wanted to show these panoramas in its inspection and maintenance app. Field crews carry this app on tablets and phones, and panoramas let them compare the 3D model with the real site. Working alone, I built a prototype viewer and laid the groundwork for adding panoramas to the app.`
 			},
 			{
 				id: 3,
