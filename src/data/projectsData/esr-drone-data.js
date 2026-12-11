@@ -1,5 +1,5 @@
-import esrDrone2 from '../../images/projects/emergency-rescue-drone/drone-2.png';
-import esrDrone3 from '../../images/projects/emergency-rescue-drone/drone-3.png';
+import esrDrone2 from '../../images/projects/emergency-rescue-drone/drone-2.webp';
+import esrDrone3 from '../../images/projects/emergency-rescue-drone/drone-3.webp';
 
 export const emergencySearchDroneData = {
 	ProjectId: 'emergency-search-rescue-drone',

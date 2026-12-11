@@ -1,3 +1,5 @@
-# https://www.robotstxt.org/robotstxt.html
+# Allow all crawlers, including search engines and AI assistants.
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://sathishthedna.github.io/my-portfolio/sitemap.xml

@@ -1,6 +1,6 @@
-import gestureGlove1 from '../../images/projects/glove-gesture-recognition/glove-gesture-1.png';
-import gestureGlove2 from '../../images/projects/glove-gesture-recognition/glove-gesture-2.png';
-import gestureGlove3 from '../../images/projects/glove-gesture-recognition/glove-gesture-3.png';
+import gestureGlove1 from '../../images/projects/glove-gesture-recognition/glove-gesture-1.webp';
+import gestureGlove2 from '../../images/projects/glove-gesture-recognition/glove-gesture-2.webp';
+import gestureGlove3 from '../../images/projects/glove-gesture-recognition/glove-gesture-3.webp';
 
 export const gestureGloveData = {
 	ProjectId: 'gesture-recognition-glove',

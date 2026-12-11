@@ -1,6 +1,6 @@
-import magipaint1 from '../../images/projects/magipaint-ar/magipaint-1.png';
-import magipaint2 from '../../images/projects/magipaint-ar/magipaint-2.png';
-import magipaint3 from '../../images/projects/magipaint-ar/magipaint-3.png';
+import magipaint1 from '../../images/projects/magipaint-ar/magipaint-1.webp';
+import magipaint2 from '../../images/projects/magipaint-ar/magipaint-2.webp';
+import magipaint3 from '../../images/projects/magipaint-ar/magipaint-3.webp';
 
 export const magipaintData = {
 	ProjectId: 'magipaint-ar',

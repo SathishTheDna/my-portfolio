@@ -13,7 +13,7 @@ export const experienceData = [
 		location: 'Bergen, Norway',
 		roles: [
 			{
-				title: 'Applied AI & XR Engineer',
+				title: 'Software Engineer - AI and XR',
 				type: 'Full-time · On-site',
 				start: 'Jun 2024',
 				end: null,

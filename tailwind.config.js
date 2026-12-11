@@ -5,7 +5,20 @@ module.exports = {
 	darkMode: 'class',
 	theme: {
 		extend: {
+			fontFamily: {
+				sans: ['GeneralSans-Variable', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+			},
+			keyframes: {
+				'fade-up': {
+					'0%': { opacity: '0', transform: 'translateY(12px)' },
+					'100%': { opacity: '1', transform: 'translateY(0)' },
+				},
+			},
+			animation: {
+				'fade-up': 'fade-up 0.7s ease-out both',
+			},
 			colors: {
+				ink: '#070b14',
 				'primary-light': '#F7F8FC',
 				'secondary-light': '#FFFFFF',
 				'ternary-light': '#f6f7f8',

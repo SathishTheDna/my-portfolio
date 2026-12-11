@@ -1,44 +1,40 @@
-import React from 'react';
 import { skillsData } from '../../data/skills';
+import { Card, Chip, Section } from '../ui';
 
 const SkillChips = ({ items }) => (
-	<div className="flex flex-wrap gap-2.5">
+	<div className="flex flex-wrap gap-2">
 		{items.map((skill) => (
-			<span
-				key={skill.title}
-				className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-secondary-light dark:bg-secondary-dark text-sm sm:text-base text-primary-dark dark:text-ternary-light shadow-sm"
-			>
-				{skill.icon && <span className="skill-chip-icon text-lg shrink-0">{skill.icon}</span>}
+			<Chip key={skill.title} icon={skill.icon}>
 				{skill.title}
-			</span>
+			</Chip>
 		))}
 	</div>
 );
 
-const Skills = () => {
-	return (
-		<section className="py-5 sm:py-10 mt-2 sm:mt-4">
-			<div className="text-center">
-				<p className="font-general-medium text-2xl sm:text-4xl mb-1 text-ternary-dark dark:text-ternary-light">
-					Skills
-				</p>
-			</div>
+// Categories with sub-groups (AI) come first and take the full width. If an odd number
+// of plain categories is left over, the last one also takes the full width.
+const ordered = [...skillsData.filter((c) => c.groups), ...skillsData.filter((c) => !c.groups)];
+const flatIds = skillsData.filter((c) => !c.groups).map((c) => c.id);
+const isWide = (category) =>
+	Boolean(category.groups) ||
+	(flatIds.length % 2 === 1 && category.id === flatIds[flatIds.length - 1]);
 
-			<div className="mt-5 sm:mt-12 space-y-6">
-				{skillsData.map((category) => (
-					<div
-						key={category.id}
-						className="bg-primary-light dark:bg-ternary-dark p-5 sm:p-6 rounded-xl shadow-md"
-					>
-						<h3 className="font-general-medium text-lg sm:text-xl mb-4 text-secondary-dark dark:text-ternary-light">
-							{category.title}
-						</h3>
+const Skills = () => (
+	<Section id="skills" eyebrow="Toolbox" title="Skills">
+		<div className="grid gap-5 md:grid-cols-2">
+			{ordered.map((category) => (
+				<Card
+					key={category.id}
+					className={`p-6 sm:p-7 ${isWide(category) ? 'md:col-span-2' : ''}`}
+				>
+					<h3 className="text-lg font-semibold text-slate-50">{category.title}</h3>
+					<div className="mt-4">
 						{category.data && <SkillChips items={category.data} />}
 						{category.groups && (
-							<div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+							<div className="grid gap-6 lg:grid-cols-3">
 								{category.groups.map((group) => (
 									<div key={group.title}>
-										<p className="font-general-medium text-sm uppercase tracking-wide mb-3 text-ternary-dark dark:text-ternary-light opacity-70">
+										<p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-slate-400">
 											{group.title}
 										</p>
 										<SkillChips items={group.data} />
@@ -47,10 +43,10 @@ const Skills = () => {
 							</div>
 						)}
 					</div>
-				))}
-			</div>
-		</section>
-	);
-};
+				</Card>
+			))}
+		</div>
+	</Section>
+);
 
 export default Skills;

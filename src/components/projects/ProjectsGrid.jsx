@@ -2,103 +2,77 @@ import { useContext } from 'react';
 import { FiSearch } from 'react-icons/fi';
 import ProjectSingle from './ProjectSingle';
 import { ProjectsContext } from '../../context/ProjectsContext';
+import { ArrowLink, Section } from '../ui';
 // Category filter temporarily hidden.
 // import ProjectsFilter from './ProjectsFilter';
 
-const ProjectsGrid = ({showAll}) => {
-	const {
-		projects,
-		searchProject,
-		setSearchProject,
-		searchProjectsByTitle,
-		selectProject,
-		selectProjectsByCategory,
-	} = useContext(ProjectsContext);
+const FEATURED_COUNT = 6;
 
-	const selectedProjects = selectProject ? selectProjectsByCategory : 
-								(searchProject ? searchProjectsByTitle : projects);
+// showAll: the full Projects page with search. Otherwise: the first projects, for the Home page.
+const ProjectsGrid = ({ showAll }) => {
+	const { projects, searchProject, setSearchProject, searchProjectsByTitle } = useContext(ProjectsContext);
 
-	const visibleProjects = showAll ? selectedProjects : selectedProjects.slice(0, 6);
+	const visibleProjects = showAll
+		? searchProject
+			? searchProjectsByTitle
+			: projects
+		: projects.slice(0, FEATURED_COUNT);
+
+	const grid = (
+		<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{visibleProjects.map((project) => (
+				<ProjectSingle key={project.id} id={project.id} title={project.title} image={project.img} />
+			))}
+		</div>
+	);
+
+	if (!showAll) {
+		return (
+			<Section
+				id="projects"
+				eyebrow="Selected work"
+				title="Featured Projects"
+				action={<ArrowLink to="/projects">All {projects.length} projects</ArrowLink>}
+			>
+				{grid}
+			</Section>
+		);
+	}
 
 	return (
-		<section className="py-5 sm:py-10 mt-2 sm:mt-4">
-			<div className="text-center">
-				<p className="font-general-medium text-2xl sm:text-4xl mb-1 text-ternary-dark dark:text-ternary-light">
-					Projects portfolio
-				</p>
-			</div>
-
-			<div className="mt-10 sm:mt-16">
-				<div
-					className="
-                        flex
-                        justify-between
-                        border-b border-primary-light
-                        dark:border-secondary-dark
-                        pb-3
-                        gap-3
-                        "
-				>
-					<div className="flex justify-between gap-2">
-						<span
-							className="
-                                hidden
-                                sm:block
-                                bg-primary-light
-                                dark:bg-ternary-dark
-                                p-2.5
-                                shadow-sm
-                                rounded-xl
-                                cursor-pointer
-                                "
-						>
-							<FiSearch className="text-ternary-dark dark:text-ternary-light w-5 h-5"></FiSearch>
-						</span>
-						<input
-							onChange={(e) => {
-								setSearchProject(e.target.value);
-							}}
-							className="font-general-medium 
-                                pl-3
-                                pr-1
-                                sm:px-4
-                                py-2
-                                border 
-                            border-gray-200
-                                dark:border-secondary-dark
-                                rounded-lg
-                                text-sm
-                                sm:text-md
-                                bg-secondary-light
-                                dark:bg-ternary-dark
-                                text-primary-dark
-                                dark:text-ternary-light
-                                "
-							id="name"
-							name="name"
-							type="search"
-							required=""
-							placeholder="Search Projects"
-							aria-label="Name"
-						/>
-					</div>
-
-					{/* Category filter temporarily hidden. */}
-					{/* <ProjectsFilter setSelectProject={setSelectProject} /> */}
+		<Section className="pt-10 sm:pt-14">
+			<div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+				<div>
+					<p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-indigo-300/90">Portfolio</p>
+					<h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight text-slate-50">Projects</h1>
+					<p className="mt-3 text-slate-400">
+						{projects.length} projects across AI, XR, IoT and full-stack software.
+					</p>
 				</div>
+				<label className="relative block w-full sm:w-80">
+					<span className="sr-only">Search projects</span>
+					<FiSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+					<input
+						type="search"
+						value={searchProject}
+						onChange={(e) => setSearchProject(e.target.value)}
+						placeholder="Search projects"
+						className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-4 text-slate-100 placeholder-slate-500 outline-none transition focus:border-indigo-400/60 focus:bg-white/[0.06] focus:ring-2 focus:ring-indigo-500/20"
+					/>
+				</label>
 			</div>
 
-			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-6 sm:gap-10">
-				{visibleProjects.map((project) => (
-							<ProjectSingle
-								id = {project.id}
-								title={project.title}
-								image={project.img}
-								key={project.id}
-							/>
-					  ))}
-			</div>
-		</section>
+			{/* Category filter temporarily hidden. */}
+			{/* <ProjectsFilter setSelectProject={setSelectProject} /> */}
+
+			{visibleProjects.length > 0 ? (
+				grid
+			) : (
+				<p className="rounded-2xl border border-white/10 bg-white/[0.03] p-10 text-center text-slate-400">
+					No projects match “{searchProject}”.
+				</p>
+			)}
+		</Section>
 	);
 };
 

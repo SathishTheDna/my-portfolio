@@ -1,138 +1,175 @@
 import { useContext } from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
 import SingleProjectContext from '../../context/SingleProjectContext';
-import { FiExternalLink } from 'react-icons/fi';
+import { Card, Chip } from '../ui';
+
+// Project details are plain strings that start with a label, such as "At a Glance:",
+// "What I did:", "1. Title: text" or "Outcome:". This turns them into typed blocks
+// so each kind can be laid out on its own. The text itself is shown unchanged.
+const NUMBERED = /^(\d+)\.\s+([^:]{1,90}):\s+([\s\S]+)$/;
+const LABELLED = /^([A-Z][A-Za-z0-9 '&()-]{1,40}):\s+([\s\S]+)$/;
+
+const parseDetails = (details) => {
+	const blocks = [];
+	details.forEach(({ id, details: text }) => {
+		const trimmed = text.trim();
+		if (/^What I did:?$/i.test(trimmed)) {
+			blocks.push({ kind: 'heading', id, text: trimmed.replace(/:$/, '') });
+			return;
+		}
+		const numbered = trimmed.match(NUMBERED);
+		if (numbered) {
+			const item = { id, number: numbered[1], title: numbered[2], text: numbered[3] };
+			const last = blocks[blocks.length - 1];
+			if (last?.kind === 'steps') last.items.push(item);
+			else blocks.push({ kind: 'steps', id, items: [item] });
+			return;
+		}
+		const labelled = trimmed.match(LABELLED);
+		if (labelled) {
+			const [, label, body] = labelled;
+			if (label === 'At a Glance') {
+				blocks.push({ kind: 'glance', id, items: body.split(' · ').map((s) => s.trim()).filter(Boolean) });
+			} else if (label === 'Outcome') {
+				blocks.push({ kind: 'outcome', id, label, text: body });
+			} else if (label === 'Publication' || label === 'Thesis') {
+				blocks.push({ kind: 'reference', id, label, text: body });
+			} else {
+				blocks.push({ kind: 'labelled', id, label, text: body });
+			}
+			return;
+		}
+		blocks.push({ kind: 'text', id, text: trimmed });
+	});
+	return blocks;
+};
+
+const Block = ({ block }) => {
+	switch (block.kind) {
+		case 'glance':
+			return (
+				<Card className="p-5 sm:p-6">
+					<h3 className="text-xs font-medium uppercase tracking-[0.18em] text-indigo-300/90">At a Glance</h3>
+					<ul className="mt-4 flex flex-wrap gap-2">
+						{block.items.map((item) => (
+							<li
+								key={item}
+								className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-slate-200"
+							>
+								{item}
+							</li>
+						))}
+					</ul>
+				</Card>
+			);
+		case 'heading':
+			return <h2 className="pt-4 text-2xl font-semibold tracking-tight text-slate-50">{block.text}</h2>;
+		case 'steps':
+			return (
+				<ol className="space-y-4">
+					{block.items.map((item) => (
+						<li key={item.id} className="relative rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6 sm:pl-16">
+							<span
+								aria-hidden="true"
+								className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/15 text-sm font-semibold text-indigo-200 ring-1 ring-inset ring-indigo-400/30 sm:absolute sm:left-5 sm:top-6 sm:mb-0"
+							>
+								{item.number}
+							</span>
+							<h3 className="text-lg font-semibold text-slate-50">
+								<span className="sr-only">{item.number}. </span>
+								{item.title}
+							</h3>
+							<p className="mt-2 leading-relaxed text-slate-300">{item.text}</p>
+						</li>
+					))}
+				</ol>
+			);
+		case 'outcome':
+			return (
+				<div className="rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-400/[0.08] to-transparent p-5 sm:p-6">
+					<h3 className="text-xs font-medium uppercase tracking-[0.18em] text-emerald-300">{block.label}</h3>
+					<p className="mt-3 text-lg leading-relaxed text-slate-100">{block.text}</p>
+				</div>
+			);
+		case 'reference':
+			return (
+				<div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6">
+					<h3 className="text-xs font-medium uppercase tracking-[0.18em] text-slate-400">{block.label}</h3>
+					<p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">{block.text}</p>
+				</div>
+			);
+		case 'labelled':
+			return (
+				<div>
+					<h3 className="text-lg font-semibold text-slate-50">{block.label}</h3>
+					<p className="mt-2 text-base sm:text-lg leading-relaxed text-slate-300">{block.text}</p>
+				</div>
+			);
+		default:
+			return <p className="text-base sm:text-lg leading-relaxed text-slate-300">{block.text}</p>;
+	}
+};
+
+const SideTitle = ({ children }) => (
+	<h2 className="text-xs font-medium uppercase tracking-[0.18em] text-slate-400">{children}</h2>
+);
 
 const ProjectInfo = () => {
 	const { singleProjectData } = useContext(SingleProjectContext);
+	const info = singleProjectData.ProjectInfo;
+	const tools = info.Technologies[0];
+	const links = info.ExternalLinks ?? [];
+	const blocks = parseDetails(info.ProjectDetails);
 
 	return (
-		<div className="block sm:flex gap-0 sm:gap-10 mt-14">
-			<div className="w-full sm:w-1/3 text-left">
-				{/* Single project client details */}
-				{/* <div className="mb-7">
-					<p className="font-general-regular text-2xl font-semibold text-secondary-dark dark:text-secondary-light mb-2">
-						{singleProjectData.ProjectInfo.ClientHeading}
-					</p>
-					<ul className="leading-loose">
-						{singleProjectData.ProjectInfo.CompanyInfo.map(
-							(info) => {
-								return (
-									<li
-										className="font-general-regular text-ternary-dark dark:text-ternary-light"
-										key={info.id}
-									>
-										<span>{info.title}: </span>
-										<a
-											href="https://stoman.me"
-											className={
-												info.title === 'Website' ||
-												info.title === 'Phone'
-													? 'hover:underline hover:text-indigo-500 dark:hover:text-indigo-400 cursor-pointer duration-300'
-													: ''
-											}
-											aria-label="Project Website and Phone"
-										>
-											{info.details}
-										</a>
-									</li>
-								);
-							}
-						)}
-					</ul>
-				</div> */}
+		<div className="mt-12 sm:mt-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+			<div className="min-w-0">
+				<h2 className="text-xs font-medium uppercase tracking-[0.18em] text-indigo-300/90">
+					{info.ObjectivesHeading}
+				</h2>
+				<p className="mt-3 text-xl sm:text-2xl leading-relaxed text-slate-100">{info.ObjectivesDetails}</p>
 
-				{/* Single project objectives */}
-				<div className="mb-7">
-					<p className="font-general-regular text-2xl font-semibold text-ternary-dark dark:text-ternary-light mb-2">
-						{singleProjectData.ProjectInfo.ObjectivesHeading}
-					</p>
-					<p className="font-general-regular text-primary-dark dark:text-ternary-light">
-						{singleProjectData.ProjectInfo.ObjectivesDetails}
-					</p>
+				<h2 className="sr-only">{info.ProjectDetailsHeading}</h2>
+				<div className="mt-10 space-y-6">
+					{blocks.map((block) => (
+						<Block key={block.id} block={block} />
+					))}
 				</div>
+			</div>
 
-				{/* Single project technologies */}
-				<div className="mb-7">
-					<p className="font-general-regular text-2xl font-semibold text-ternary-dark dark:text-ternary-light mb-2">
-						{singleProjectData.ProjectInfo.Technologies[0].title}
-					</p>
-					<p className="font-general-regular text-primary-dark dark:text-ternary-light">
-						{singleProjectData.ProjectInfo.Technologies[0].techs.join(
-							', '
-						)}
-					</p>
-				</div>
-
-				{/* Useful Links */}
-				{
-					(singleProjectData.ProjectInfo.ExternalLinks?.length ?? 0) !== 0 && (
-						<div className="mb-7">
-							<p className="font-general-regular text-2xl font-semibold text-ternary-dark dark:text-ternary-light mb-2">
-								{singleProjectData.ProjectInfo.ExternalLinksHeading}
-							</p>
-							
-							{singleProjectData.ProjectInfo.ExternalLinks.map(
-								(linkDetails) => {
-									return (
-										<a
-											href={linkDetails.url}
-											key={linkDetails.id}
-											target="__blank"
-											rel="noopener noreferrer"
-											className="text-gray-400 hover:text-primary-dark dark:hover:text-primary-light shadow-sm duration-500 flex items-center mb-3"
-										>
-											<span>{linkDetails.name}</span>
-											<FiExternalLink className="text-lg lg:text-2xl ml-1" />
-										</a>
-									);
-								}
-							)}
+			<aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
+				<Card className="p-5 sm:p-6">
+					<SideTitle>{tools.title}</SideTitle>
+					<div className="mt-4 flex flex-wrap gap-2">
+						{tools.techs.map((tech) => (
+							<Chip key={tech} className="text-[0.8rem]">
+								{tech}
+							</Chip>
+						))}
 					</div>
-				)}
-				
-				{/* Single project social sharing */}
-				{/* <div>
-					<p className="font-general-regular text-2xl font-semibold text-ternary-dark dark:text-ternary-light mb-2">
-						{singleProjectData.ProjectInfo.SocialSharingHeading}
-					</p>
-					<div className="flex items-center gap-3 mt-5">
-						{singleProjectData.ProjectInfo.SocialSharing.map(
-							(social) => {
-								return (
+				</Card>
+
+				{links.length > 0 && (
+					<Card className="p-5 sm:p-6">
+						<SideTitle>{info.ExternalLinksHeading || 'Useful Links'}</SideTitle>
+						<ul className="mt-4 space-y-2">
+							{links.map((link) => (
+								<li key={link.id}>
 									<a
-										key={social.id}
-										href={social.url}
-										target="__blank"
-										aria-label="Share Project"
-										className="bg-ternary-light dark:bg-ternary-dark text-gray-400 hover:text-primary-dark dark:hover:text-primary-light p-2 rounded-lg shadow-sm duration-500"
+										href={link.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-slate-200 transition hover:border-indigo-400/40 hover:bg-white/[0.06] hover:text-white"
 									>
-										<span className="text-lg lg:text-2xl">
-											{social.icon}
-										</span>
+										<span>{link.name}</span>
+										<FiArrowUpRight className="shrink-0 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-indigo-300" />
 									</a>
-								);
-							}
-						)}
-					</div>
-				</div> */}
-			</div>
-
-			{/*  Single project right section */}
-			<div className="w-full sm:w-2/3 text-left mt-10 sm:mt-0">
-				<p className="font-general-regular text-primary-dark dark:text-primary-light text-2xl font-bold mb-7">
-					{singleProjectData.ProjectInfo.ProjectDetailsHeading}
-				</p>
-				{singleProjectData.ProjectInfo.ProjectDetails.map((details) => {
-					return (
-						<p
-							key={details.id}
-							className="font-general-regular mb-5 text-lg text-ternary-dark dark:text-ternary-light"
-						>
-							{details.details}
-						</p>
-					);
-				})}
-			</div>
+								</li>
+							))}
+						</ul>
+					</Card>
+				)}
+			</aside>
 		</div>
 	);
 };

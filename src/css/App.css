@@ -3,8 +3,67 @@
  * Powered by: @realstoman
 */
 
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5.5rem;
+	color-scheme: dark;
+	background-color: #070b14;
+}
+
 body {
-	font-family: 'GeneralSans-Variable';
+	font-family: 'GeneralSans-Variable', ui-sans-serif, system-ui, sans-serif;
+	background-color: #070b14;
+	color: #cbd5e1;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background: rgba(129, 140, 248, 0.35);
+	color: #fff;
+}
+
+:focus-visible {
+	outline: 2px solid #818cf8;
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+/* Page backdrop: soft colour glows at the top, behind everything. */
+.page-backdrop {
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 900px;
+	pointer-events: none;
+	background:
+		radial-gradient(700px 380px at 15% -5%, rgba(99, 102, 241, 0.22), transparent 70%),
+		radial-gradient(600px 340px at 85% 0%, rgba(34, 211, 238, 0.14), transparent 70%);
+}
+
+/* Faint engineering grid that fades out downwards. */
+.page-grid {
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 760px;
+	pointer-events: none;
+	background-image:
+		linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+	background-size: 56px 56px;
+	-webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+	mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.is-prerendered .animate-fade-up {
+	animation: none;
+}
+
+.text-gradient {
+	background: linear-gradient(100deg, #f8fafc 10%, #a5b4fc 55%, #67e8f9 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
 }
 
 /* Fonts */
@@ -202,35 +261,6 @@ body {
 
 .font-general-bold-italic {
 	font-family: 'GeneralSans-BoldItalic';
-}
-
-/* Scroll to top style */
-.scrollToTop {
-	@apply bg-indigo-600;
-	@apply text-white;
-	position: fixed;
-	width: 100%;
-	align-items: center;
-	height: 20px;
-	justify-content: center;
-	z-index: 999;
-	cursor: pointer;
-	animation: fadeIn 0.3s;
-	transition: opacity 0.4s;
-	opacity: 0.9;
-}
-
-.scrollToTop:hover {
-	opacity: 1;
-}
-
-@keyframes fadeIn {
-	0% {
-		opacity: 0;
-	}
-	100% {
-		opacity: 0.5;
-	}
 }
 
 /* Size inline SVG icons (imported .svg files) to match react-icons in skill chips */

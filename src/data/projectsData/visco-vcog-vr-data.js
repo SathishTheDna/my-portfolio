@@ -1,5 +1,5 @@
 import vcogVr1 from '../../images/projects/visco-vcog-vr/vcog-vr-1.jpg';
-import vcogVr2 from '../../images/projects/visco-vcog-vr/vcog-vr-2.jpg';
+import vcogVr2 from '../../images/projects/visco-vcog-vr/vcog-vr-2.webp';
 import vcogVr3 from '../../images/projects/visco-vcog-vr/vcog-vr-3.png';
 
 export const viscoVcogVrData = {

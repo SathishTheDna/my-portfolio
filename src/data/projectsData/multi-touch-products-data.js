@@ -1,5 +1,5 @@
 import multiTouchProductShowcase1 from '../../images/projects/kongsberg-product-display/product-showcase.jpg';
-import multiTouchProductShowcase2 from '../../images/projects/kongsberg-product-display/kongsberg-1.jpeg';
+import multiTouchProductShowcase2 from '../../images/projects/kongsberg-product-display/kongsberg-1.webp';
 
 export const multiTouchProductShowcaseData = {
 	ProjectId: 'multi-touch-product-showcase',

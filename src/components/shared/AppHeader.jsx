@@ -1,206 +1,92 @@
-import { useState } from 'react';
-import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
-import useThemeSwitcher from '../../hooks/useThemeSwitcher';
-import HireMeModal from '../HireMeModal';
-import logoLight from '../../images/logo-light.png';
-import logoDark from '../../images/logo-dark.png';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { FiMenu, FiX } from 'react-icons/fi';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { profile } from '../../data/profile';
+import { Container } from '../ui';
+
+// Home sections are linked with a hash; Projects and Experience are their own pages.
+const navItems = [
+	{ label: 'About', to: '/#about' },
+	{ label: 'Experience', to: '/experience', page: true },
+	{ label: 'Projects', to: '/projects', page: true },
+	{ label: 'Skills', to: '/#skills' },
+];
+
+const linkClass = (active) =>
+	`rounded-lg px-3 py-2 text-[0.95rem] font-medium transition duration-200 ${
+		active ? 'text-white bg-white/[0.07]' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
+	}`;
+
+const NavItem = ({ item, onClick }) =>
+	item.page ? (
+		<NavLink to={item.to} onClick={onClick} className={({ isActive }) => linkClass(isActive)}>
+			{item.label}
+		</NavLink>
+	) : (
+		<Link to={item.to} onClick={onClick} className={linkClass(false)}>
+			{item.label}
+		</Link>
+	);
 
 const AppHeader = () => {
-	const [showMenu, setShowMenu] = useState(false);
-	const [showModal, setShowModal] = useState(false);
-	const [activeTheme, setTheme] = useThemeSwitcher();
+	const [open, setOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
+	const { pathname } = useLocation();
 
-	function toggleMenu() {
-		if (!showMenu) {
-			setShowMenu(true);
-		} else {
-			setShowMenu(false);
-		}
-	}
+	useEffect(() => setOpen(false), [pathname]);
 
-	function showHireMeModal() {
-		if (!showModal) {
-			document
-				.getElementsByTagName('html')[0]
-				.classList.add('overflow-y-hidden');
-			setShowModal(true);
-		} else {
-			document
-				.getElementsByTagName('html')[0]
-				.classList.remove('overflow-y-hidden');
-			setShowModal(false);
-		}
-	}
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 8);
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	}, []);
 
 	return (
-		<motion.nav
-			initial={{ opacity: 0 }}
-			animate={{ opacity: 1 }}
-			id="nav"
-			className="sm:container sm:mx-auto"
+		<header
+			className={`sticky top-0 z-40 transition duration-300 ${
+				scrolled || open
+					? 'border-b border-white/10 bg-ink/80 backdrop-blur-xl'
+					: 'border-b border-transparent'
+			}`}
 		>
-			<div className="z-10 max-w-screen-lg xl:max-w-screen-xl block sm:flex sm:justify-between sm:items-center py-6">
-				{/* Header menu links and small screen hamburger menu */}
-				<div className="flex justify-between items-center px-4 sm:px-0">
-					<div>
-						<Link to="/">
-							{activeTheme === 'dark' ? (
-								<img
-									src={logoDark}
-									className="w-36"
-									alt="Dark Logo"
-								/>
-							) : (
-								<img
-									src={logoLight}
-									className="w-36"
-									alt="Dark Logo"
-								/>
-							)}
-						</Link>
-					</div>
+			<Container className="flex h-16 sm:h-[4.5rem] items-center justify-between">
+				<Link to="/" className="group flex items-center gap-3" aria-label={`${profile.name}, home`}>
+					<span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 text-[0.95rem] font-bold text-white shadow-lg shadow-indigo-500/30">
+						SR
+					</span>
+					<span className="hidden sm:block text-[1.05rem] font-semibold tracking-tight text-slate-100 group-hover:text-white">
+						{profile.name}
+					</span>
+				</Link>
 
-					{/* Theme switcher small screen */}
-					<div
-						onClick={() => setTheme(activeTheme)}
-						aria-label="Theme Switcher"
-						className="block sm:hidden ml-0 bg-primary-light dark:bg-ternary-dark p-3 shadow-sm rounded-xl cursor-pointer"
-					>
-						{activeTheme === 'dark' ? (
-							<FiMoon className="text-ternary-dark hover:text-gray-400 dark:text-ternary-light dark:hover:text-primary-light text-xl" />
-						) : (
-							<FiSun className="text-gray-200 hover:text-gray-50 text-xl" />
-						)}
-					</div>
+				<nav aria-label="Main" className="hidden md:flex items-center gap-1">
+					{navItems.map((item) => (
+						<NavItem key={item.label} item={item} />
+					))}
+				</nav>
 
-					{/* Small screen hamburger menu */}
-					<div className="sm:hidden">
-						<button
-							onClick={toggleMenu}
-							type="button"
-							className="focus:outline-none"
-							aria-label="Hamburger Menu"
-						>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								viewBox="0 0 24 24"
-								className="h-7 w-7 fill-current text-secondary-dark dark:text-ternary-light"
-							>
-								{showMenu ? (
-									<FiX className="text-3xl" />
-								) : (
-									<FiMenu className="text-3xl" />
-								)}
-							</svg>
-						</button>
-					</div>
-				</div>
-
-				{/* Header links small screen */}
-				<div
-					className={
-						showMenu
-							? 'block m-0 sm:ml-4 mt-5 sm:mt-3 sm:flex p-5 sm:p-0 justify-center items-center shadow-lg sm:shadow-none'
-							: 'hidden'
-					}
+				<button
+					type="button"
+					onClick={() => setOpen((v) => !v)}
+					className="md:hidden rounded-lg p-2 text-slate-200 hover:bg-white/[0.06]"
+					aria-label={open ? 'Close menu' : 'Open menu'}
+					aria-expanded={open}
 				>
-					<Link
-						to="/projects"
-						className="block text-left text-lg text-primary-dark dark:text-ternary-light hover:text-secondary-dark dark:hover:text-secondary-light  sm:mx-4 mb-2 sm:py-2"
-						aria-label="Projects"
-					>
-						Projects
-					</Link>
-					<Link
-						to="/experience"
-						className="block text-left text-lg text-primary-dark dark:text-ternary-light hover:text-secondary-dark dark:hover:text-secondary-light  sm:mx-4 mb-2 sm:py-2 border-t-2 pt-3 sm:pt-2 sm:border-t-0 border-primary-light dark:border-secondary-dark"
-						aria-label="Experience"
-						onClick={() => setShowMenu(false)}
-					>
-						Experience
-					</Link>
-					{/* <Link
-						to="/about"
-						className="block text-left text-lg text-primary-dark dark:text-ternary-light hover:text-secondary-dark dark:hover:text-secondary-light  sm:mx-4 mb-2 sm:py-2 border-t-2 pt-3 sm:pt-2 sm:border-t-0 border-primary-light dark:border-secondary-dark"
-						aria-label="About Me"
-					>
-						About Me
-					</Link> */}
-					{/* <div className="border-t-2 pt-3 sm:pt-0 sm:border-t-0 border-primary-light dark:border-secondary-dark">
-						<span
-							onClick={showHireMeModal}
-							className="font-general-medium sm:hidden block text-left text-md bg-indigo-500 hover:bg-indigo-600 text-white shadow-sm rounded-sm px-4 py-2 mt-2 duration-300 w-24"
-							aria-label="Hire Me Button"
-						>
-							<Button title="Hire Me" />
-						</span>
-					</div> */}
-				</div>
+					{open ? <FiX className="h-6 w-6" /> : <FiMenu className="h-6 w-6" />}
+				</button>
+			</Container>
 
-				{/* Header links large screen */}
-				<div className="font-general-medium hidden m-0 sm:ml-4 mt-5 sm:mt-3 sm:flex p-5 sm:p-0 justify-center items-center shadow-lg sm:shadow-none">
-					<Link
-						to="/projects"
-						className="block text-left text-lg text-primary-dark dark:text-ternary-light hover:text-secondary-dark dark:hover:text-secondary-light  sm:mx-4 mb-2 sm:py-2"
-						aria-label="Projects"
-					>
-						Projects
-					</Link>
-					<Link
-						to="/experience"
-						className="block text-left text-lg text-primary-dark dark:text-ternary-light hover:text-secondary-dark dark:hover:text-secondary-light  sm:mx-4 mb-2 sm:py-2"
-						aria-label="Experience"
-					>
-						Experience
-					</Link>
-					{/* <Link
-						to="/about"
-						className="block text-left text-lg text-primary-dark dark:text-ternary-light hover:text-secondary-dark dark:hover:text-secondary-light  sm:mx-4 mb-2 sm:py-2"
-						aria-label="About Me"
-					>
-						About Me
-					</Link> */}
-				</div>
-
-				{/* Header right section buttons */}
-				<div className="hidden sm:flex justify-between items-center flex-col md:flex-row">
-					{/* <div className="hidden md:flex">
-						<span
-							onClick={showHireMeModal}
-							className="text-md font-general-medium bg-indigo-500 hover:bg-indigo-600 text-white shadow-sm rounded-md px-5 py-2.5 duration-300"
-							aria-label="Hire Me Button"
-						>
-							<Button title="Hire Me" />
-						</span>
-					</div> */}
-
-					{/* Theme switcher large screen */}
-					<div
-						onClick={() => setTheme(activeTheme)}
-						aria-label="Theme Switcher"
-						className="ml-8 bg-primary-light dark:bg-ternary-dark p-3 shadow-sm rounded-xl cursor-pointer"
-					>
-						{activeTheme === 'dark' ? (
-							<FiMoon className="text-ternary-dark hover:text-gray-400 dark:text-ternary-light dark:hover:text-primary-light text-xl" />
-						) : (
-							<FiSun className="text-gray-200 hover:text-gray-50 text-xl" />
-						)}
-					</div>
-				</div>
-			</div>
-			{/* Hire me modal */}
-			<div>
-				{showModal ? (
-					<HireMeModal
-						onClose={showHireMeModal}
-						onRequest={showHireMeModal}
-					/>
-				) : null}
-				{showModal ? showHireMeModal : null}
-			</div>
-		</motion.nav>
+			{open && (
+				<nav aria-label="Main" className="md:hidden border-t border-white/10">
+					<Container className="flex flex-col gap-1 py-3">
+						{navItems.map((item) => (
+							<NavItem key={item.label} item={item} onClick={() => setOpen(false)} />
+						))}
+					</Container>
+				</nav>
+			)}
+		</header>
 	);
 };
 

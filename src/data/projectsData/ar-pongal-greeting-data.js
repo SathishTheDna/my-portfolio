@@ -1,5 +1,5 @@
-import arPongalGreetings1 from '../../images/projects/ar-pongal-greetings/pongal-1.png';
-import arPongalGreetings3 from '../../images/projects/ar-pongal-greetings/pongal-3.png';
+import arPongalGreetings1 from '../../images/projects/ar-pongal-greetings/pongal-1.webp';
+import arPongalGreetings3 from '../../images/projects/ar-pongal-greetings/pongal-3.webp';
 
 export const arPongalGreetingsData = {
 	ProjectId: 'pongal-greetings',

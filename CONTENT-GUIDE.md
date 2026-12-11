@@ -8,9 +8,9 @@ All content is plain JavaScript data or JSX text. There is no CMS or database.
 
 | Content | File | Notes |
 |---|---|---|
-| Name and contact links | `src/components/shared/AppFooter.jsx` | LinkedIn, GitHub and email, in the `socialLinks` list. |
-| Headline and location | `src/components/shared/AppBanner.jsx` | The banner title ("Software Engineer · AI and XR") and location (Bergen, Norway). |
-| About Me | `src/components/about/AboutMe.jsx` | Six paragraphs of plain text, shown on the Home page. |
+| Name, headline, location and contact links | `src/data/profile.js` | `profile` (name, title "Software Engineer · AI and XR", location) and `contactLinks` (LinkedIn, GitHub, email). |
+| About Me | `src/components/about/AboutMe.jsx` | The `paragraphs` list: six paragraphs of plain text, shown on the Home page. |
+| Search descriptions | `src/data/seo.js` | Short descriptions used by search engines and link previews. |
 | Work experience | `src/data/experience.js` → `experienceData` | One entry per company, with one or more roles. |
 | Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis and linked projects. |
 | Spoken languages | `src/data/experience.js` → `languagesData` | Name and proficiency level. |
@@ -19,6 +19,8 @@ All content is plain JavaScript data or JSX text. There is no CMS or database.
 | Project details | `src/data/projectsData/*-data.js` | One file per project, registered in `src/data/projectsDatas.js`. |
 
 Nothing else in `src/data` holds personal content. Images live in `src/images`.
+
+The build (`npm run build`) also pre-renders every page into static HTML and writes `sitemap.xml` (`scripts/prerender.js`). The built pages in `build/` hold the same content as the files above.
 
 ## Experience (`experienceData`)
 

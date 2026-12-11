@@ -1,5 +1,5 @@
-import manomotionShowcase2 from '../../images/projects/manomotion-internship-demo/manomotion-internship-2.png';
-import manomotionShowcase3 from '../../images/projects/manomotion-internship-demo/manomotion-internship-3.png';
+import manomotionShowcase2 from '../../images/projects/manomotion-internship-demo/manomotion-internship-2.webp';
+import manomotionShowcase3 from '../../images/projects/manomotion-internship-demo/manomotion-internship-3.webp';
 
 export const manomotionShowcaseData = {
 	ProjectId: 'manomotion-sdk-showcase',

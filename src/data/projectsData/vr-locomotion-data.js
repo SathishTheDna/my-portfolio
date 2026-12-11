@@ -1,4 +1,4 @@
-import vrLocomotion1 from '../../images/projects/hands-only-locomotion-system/locomotion-1.png';
+import vrLocomotion1 from '../../images/projects/hands-only-locomotion-system/locomotion-1.webp';
 import vrLocomotion4 from '../../images/projects/hands-only-locomotion-system/locomotion-4.png';
 import vrLocomotion5 from '../../images/projects/hands-only-locomotion-system/locomotion-5.png';
 

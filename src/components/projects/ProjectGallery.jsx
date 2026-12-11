@@ -36,12 +36,12 @@ const ProjectGallery = () => {
 
 	return (
 		<>
-			<div className="grid grid-cols-1 sm:grid-cols-3 sm:gap-10 mt-12">
+			<div className={`mt-10 grid gap-4 sm:gap-5 ${items.length === 1 ? 'max-w-4xl' : items.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
 				{items.map((item, index) => {
 					const isVideo = item.type === 'video';
 					return (
 						// Every image and video sits in the same 16:9 frame, so thumbnails line up on every page.
-						<div className="mb-10 sm:mb-0 aspect-video w-full rounded-xl overflow-hidden shadow-lg sm:shadow-none" key={index}>
+						<div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900" key={index}>
 							<button
 								type="button"
 								onClick={() => setOpenIndex(index)}
@@ -50,12 +50,12 @@ const ProjectGallery = () => {
 							>
 								<img
 									src={isVideo ? item.thumbnail : item.img}
-									className="w-full h-full object-cover group-hover:opacity-90 duration-300"
+									className="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]"
 									alt={item.title}
 								/>
 								{isVideo && (
 									<span className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 duration-300">
-										<span className="flex items-center justify-center w-14 h-14 rounded-full bg-white/90 text-primary-dark shadow-lg group-hover:scale-110 duration-300">
+										<span className="flex items-center justify-center w-14 h-14 rounded-full bg-white/90 text-slate-900 shadow-lg group-hover:scale-110 duration-300">
 											<FiPlay className="w-6 h-6 ml-1" />
 										</span>
 									</span>

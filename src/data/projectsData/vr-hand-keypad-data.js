@@ -1,5 +1,5 @@
 import vrHandKeypad1 from '../../images/projects/vr-hand-keypad/vr-hand-keypad-1.png';
-import vrHandKeypad3 from '../../images/projects/vr-hand-keypad/vr-hand-keypad-3.png';
+import vrHandKeypad3 from '../../images/projects/vr-hand-keypad/vr-hand-keypad-3.webp';
 
 export const vrHandKeypadData = {
 	ProjectId: 'vr-hand-keypad',

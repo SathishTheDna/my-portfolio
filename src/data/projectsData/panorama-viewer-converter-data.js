@@ -1,6 +1,6 @@
 import panoramaPipeline from '../../images/projects/panorama-viewer-converter/panorama-pipeline.jpg';
 import converterApp from '../../images/projects/panorama-viewer-converter/panorama-converter-app.jpg';
-import converterReadme from '../../images/projects/panorama-viewer-converter/panorama-converter-readme.jpg';
+import converterReadme from '../../images/projects/panorama-viewer-converter/panorama-converter-readme.webp';
 import panoramaCubemap from '../../images/projects/panorama-viewer-converter/panorama-cubemap.jpg';
 
 export const panoramaViewerConverterData = {

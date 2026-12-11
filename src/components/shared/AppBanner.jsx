@@ -1,95 +1,84 @@
-import useThemeSwitcher from '../../hooks/useThemeSwitcher';
 import { MapPinIcon } from '@heroicons/react/24/solid';
-import developerLight from '../../images/developer.svg';
-import developerDark from '../../images/developer-dark.svg';
-import { motion } from 'framer-motion';
+import { FiArrowRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { contactLinks, profile } from '../../data/profile';
+import { projectsData } from '../../data/projects';
+import profileImage from '../../images/my-pic.png';
+import { ButtonLink, Container } from '../ui';
 
-const AppBanner = () => {
-	const [activeTheme] = useThemeSwitcher();
+const contactIcons = { linkedin: FiLinkedin, github: FiGithub, email: FiMail };
 
-	return (
-		<motion.section
-			initial={{ opacity: 0 }}
-			animate={{ opacity: 1 }}
-			transition={{ ease: 'easeInOut', duration: 0.9, delay: 0.2 }}
-			className="flex flex-col sm:justify-between items-center sm:flex-row mt-12 md:mt-2"
-		>
-			<div className="w-full md:w-1/3 text-left">
-				<motion.h1
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					transition={{
-						ease: 'easeInOut',
-						duration: 0.9,
-						delay: 0.1,
-					}}
-					className="font-general-semibold text-2xl lg:text-3xl xl:text-4xl text-center sm:text-left text-ternary-dark dark:text-primary-light"
-				>
-					Hi, I am Sathish👋
-				</motion.h1>
-				<motion.p
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					transition={{
-						ease: 'easeInOut',
-						duration: 0.9,
-						delay: 0.2,
-					}}
-					className="font-general-medium mt-4 text-lg md:text-xl lg:text-2xl xl:text-3xl text-center sm:text-left leading-normal text-gray-500 dark:text-gray-200"
-				>
-					Software Engineer · AI and XR
-				</motion.p>
-				<motion.p
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					transition={{
-						ease: 'easeInOut',
-						duration: 0.9,
-						delay: 0.3,
-					}}
-					className="font-general-semibold mt-4 flex items-center justify-center sm:justify-start text-lg md:text-xl text-gray-600 dark:text-gray-200"
-				>
-					<MapPinIcon className="h-6 w-6 mr-2 text-red-500" aria-hidden="true" />
-					Bergen, Norway
-				</motion.p>
-				{/* <motion.div
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					transition={{
-						ease: 'easeInOut',
-						duration: 0.9,
-						delay: 0.3,
-					}}
-					className="flex justify-center sm:block"
-				>
-					<a
-						download="Stoman-Resume.pdf"
-						href="/files/Stoman-Resume.pdf"
-						className="font-general-medium flex justify-center items-center w-36 sm:w-48 mt-12 mb-6 sm:mb-0 text-lg border border-indigo-200 dark:border-ternary-dark py-2.5 sm:py-3 shadow-lg rounded-lg bg-indigo-50 focus:ring-1 focus:ring-indigo-900 hover:bg-indigo-500 text-gray-500 hover:text-white duration-500"
-						aria-label="Download Resume"
-					>
-						<FiArrowDownCircle className="mr-2 sm:mr-3 h-5 w-5 sn:w-6 sm:h-6 duration-100"></FiArrowDownCircle>
-						<span className="text-sm sm:text-lg font-general-medium duration-100">
-							Download CV
-						</span>
-					</a>
-				</motion.div> */}
+// Quick facts drawn from the rest of the site.
+const stats = [
+	{ value: '6+', label: 'years of experience' },
+	{ value: String(projectsData.length), label: 'projects' },
+	{ value: '1', label: 'research publication' },
+];
+
+const AppBanner = () => (
+	<section className="relative pt-10 sm:pt-16 pb-14 sm:pb-20">
+		<Container className="grid items-center gap-8 lg:gap-12 lg:grid-cols-[1.35fr_1fr]">
+			<div className="animate-fade-up">
+				<p className="text-lg sm:text-xl text-slate-300">{profile.greeting}</p>
+				<h1 className="mt-3 text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.05] tracking-tight text-gradient">
+					{profile.name}
+				</h1>
+				<p className="mt-5 text-xl sm:text-2xl font-medium text-slate-200">{profile.title}</p>
+				<p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2.5 pr-4 text-base sm:text-lg font-semibold text-slate-100">
+					<MapPinIcon className="h-5 w-5 text-red-500" aria-hidden="true" />
+					{profile.location}
+				</p>
+
+				<div className="mt-8 flex flex-wrap items-center gap-3">
+					<ButtonLink to="/projects">
+						View projects <FiArrowRight aria-hidden="true" />
+					</ButtonLink>
+					<ButtonLink to="/experience" variant="secondary">
+						Experience
+					</ButtonLink>
+					<div className="flex items-center gap-1 sm:ml-2">
+						{contactLinks.map((link) => {
+							const Icon = contactIcons[link.id];
+							const external = !link.url.startsWith('mailto:');
+							return (
+								<a
+									key={link.id}
+									href={link.url}
+									aria-label={link.label}
+									title={link.label}
+									{...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+									className="rounded-xl p-3 text-slate-400 transition hover:bg-white/[0.06] hover:text-white"
+								>
+									<Icon className="h-5 w-5" />
+								</a>
+							);
+						})}
+					</div>
+				</div>
+
+				<ul className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
+					{stats.map((stat) => (
+						<li key={stat.label}>
+							<p className="text-2xl sm:text-3xl font-semibold text-slate-50">{stat.value}</p>
+							<p className="mt-1 text-xs sm:text-sm text-slate-400">{stat.label}</p>
+						</li>
+					))}
+				</ul>
 			</div>
-			<motion.div
-				initial={{ opacity: 0, y: -180 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={{ ease: 'easeInOut', duration: 0.9, delay: 0.2 }}
-				className="w-full sm:w-2/3 text-right float-right mt-8 sm:mt-0"
-			>
-				<img
-					src={
-						activeTheme === 'dark' ? developerLight : developerDark
-					}
-					alt="Developer"
-				/>
-			</motion.div>
-		</motion.section>
-	);
-};
+
+			<div className="relative order-first mx-0 w-32 sm:w-44 lg:order-none lg:mx-auto lg:w-80 animate-fade-up [animation-delay:150ms]">
+				<div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-indigo-500/40 via-cyan-400/20 to-transparent blur-2xl" aria-hidden="true" />
+				<div className="relative rounded-[2rem] bg-gradient-to-br from-indigo-400/70 via-white/20 to-cyan-300/60 p-[2px]">
+					<img
+						src={profileImage}
+						alt={profile.name}
+						width="360"
+						height="360"
+						className="block aspect-square w-full rounded-[calc(2rem-2px)] object-cover"
+					/>
+				</div>
+			</div>
+		</Container>
+	</section>
+);
 
 export default AppBanner;

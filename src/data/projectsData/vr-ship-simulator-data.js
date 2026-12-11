@@ -1,6 +1,6 @@
-import vrShipSimulator1 from '../../images/projects/vr-ship-bridge-simulator/vr-ship-1.png';
-import vrShipSimulator2 from '../../images/projects/vr-ship-bridge-simulator/vr-ship-2.png';
-import vrShipSimulator7 from '../../images/projects/vr-ship-bridge-simulator/vr-ship-7.png';
+import vrShipSimulator1 from '../../images/projects/vr-ship-bridge-simulator/vr-ship-1.webp';
+import vrShipSimulator2 from '../../images/projects/vr-ship-bridge-simulator/vr-ship-2.webp';
+import vrShipSimulator7 from '../../images/projects/vr-ship-bridge-simulator/vr-ship-7.webp';
 
 export const vrShipSimulatorData = {
 	ProjectId: 'vr-ship-and-bridge-simulator',

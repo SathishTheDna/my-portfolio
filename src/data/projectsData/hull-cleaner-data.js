@@ -1,6 +1,6 @@
 import hullCleaner1 from '../../images/projects/hull-cleaner/hull-cleaner-1.jpg';
-import hullCleaner2 from '../../images/projects/hull-cleaner/hull-cleaner-2.png';
-import hullCleaner3 from '../../images/projects/hull-cleaner/hull-cleaner-3.png';
+import hullCleaner2 from '../../images/projects/hull-cleaner/hull-cleaner-2.webp';
+import hullCleaner3 from '../../images/projects/hull-cleaner/hull-cleaner-3.webp';
 
 export const hullCleanerData = {
 	ProjectId: 'hull-cleaning-robot-simulator',

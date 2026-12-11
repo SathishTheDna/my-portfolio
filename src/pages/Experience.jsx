@@ -1,6 +1,4 @@
-import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { FiBookOpen, FiBriefcase, FiExternalLink, FiGlobe, FiMapPin } from 'react-icons/fi';
 import {
 	educationData,
@@ -10,37 +8,44 @@ import {
 	formatRange,
 } from '../data/experience';
 import { projectsData } from '../data/projects';
+import { Container } from '../components/ui';
+import usePageMeta from '../hooks/usePageMeta';
+import { EXPERIENCE_DESCRIPTION } from '../data/seo';
 
 const projectById = Object.fromEntries(projectsData.map((p) => [p.id, p]));
 
-const SectionTitle = ({ children }) => (
-	<p className="font-general-medium text-center text-2xl sm:text-4xl mb-10 sm:mb-14 text-ternary-dark dark:text-ternary-light">
+const SectionTitle = ({ icon, children }) => (
+	<h2 className="mb-8 flex items-center gap-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50">
+		<span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-200 ring-1 ring-inset ring-indigo-400/30">
+			{icon}
+		</span>
 		{children}
-	</p>
+	</h2>
 );
 
 const LinkedProjects = ({ ids, title = 'Projects' }) => {
 	const projects = ids.map((id) => projectById[id]).filter(Boolean);
 	if (!projects.length) return null;
 	return (
-		<div className="mt-5">
-			<p className="font-general-medium text-sm uppercase tracking-wide text-ternary-dark dark:text-ternary-light opacity-70 mb-3">
-				{title}
-			</p>
-			<div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+		<div className="mt-6">
+			<p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-slate-400">{title}</p>
+			<div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
 				{projects.map((project) => (
 					<Link
 						key={project.id}
 						to={`/projects/${project.id}`}
 						aria-label={project.title}
-						className="group rounded-lg overflow-hidden bg-secondary-light dark:bg-secondary-dark shadow-sm hover:shadow-lg duration-300"
+						className="group overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition hover:border-indigo-400/40"
 					>
-						<img
-							src={project.img}
-							alt={project.title}
-							className="w-full aspect-video object-cover group-hover:scale-105 duration-300"
-						/>
-						<p className="font-general-regular text-sm px-3 py-2 text-primary-dark dark:text-ternary-light group-hover:text-indigo-500 dark:group-hover:text-indigo-400">
+						<div className="aspect-video overflow-hidden bg-slate-900">
+							<img
+								src={project.img}
+								alt=""
+								loading="lazy"
+								className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+							/>
+						</div>
+						<p className="px-3 py-2.5 text-sm leading-snug text-slate-300 group-hover:text-white">
 							{project.title}
 						</p>
 					</Link>
@@ -52,19 +57,14 @@ const LinkedProjects = ({ ids, title = 'Projects' }) => {
 
 const Paragraphs = ({ items }) =>
 	items.map((text) => (
-		<p
-			key={text}
-			className="font-general-regular mt-3 text-primary-dark dark:text-ternary-light leading-relaxed"
-		>
+		<p key={text} className="mt-3 leading-relaxed text-slate-300">
 			{text}
 		</p>
 	));
 
 const DateLine = ({ start, end, extra }) => (
-	<p className="font-general-regular text-sm text-ternary-dark dark:text-ternary-light opacity-80">
-		{[extra, formatRange(start, end), formatDuration(start, end)]
-			.filter(Boolean)
-			.join(' · ')}
+	<p className="mt-1 text-sm text-slate-400">
+		{[extra, formatRange(start, end), formatDuration(start, end)].filter(Boolean).join(' · ')}
 	</p>
 );
 
@@ -72,16 +72,14 @@ const Role = ({ role, nested }) => (
 	<div className={nested ? 'relative pl-6 pb-8 last:pb-0' : ''}>
 		{nested && (
 			<>
-				<span className="absolute left-0 top-2 w-2.5 h-2.5 rounded-full bg-indigo-500" />
-				<span className="absolute left-[4px] top-6 bottom-0 w-0.5 bg-indigo-200 dark:bg-ternary-light dark:opacity-20" />
+				<span className="absolute left-0 top-2 h-2.5 w-2.5 rounded-full bg-indigo-400 ring-4 ring-indigo-400/15" />
+				<span className="absolute left-[4px] top-6 bottom-0 w-px bg-white/10" />
 			</>
 		)}
 		<div className="flex flex-wrap items-center gap-3">
-			<p className="font-general-medium text-lg sm:text-xl text-primary-dark dark:text-primary-light">
-				{role.title}
-			</p>
+			<h3 className="text-lg sm:text-xl font-semibold text-slate-50">{role.title}</h3>
 			{!role.end && (
-				<span className="text-xs font-general-medium px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">
+				<span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-xs font-medium text-emerald-300 ring-1 ring-emerald-400/30">
 					Present
 				</span>
 			)}
@@ -89,11 +87,11 @@ const Role = ({ role, nested }) => (
 		<DateLine start={role.start} end={role.end} extra={role.type} />
 		<Paragraphs items={role.summary} />
 		{role.highlights && (
-			<ol className="font-general-regular mt-4 space-y-3 list-decimal pl-5 text-primary-dark dark:text-ternary-light leading-relaxed">
+			<ol className="mt-5 grid gap-3 sm:grid-cols-2">
 				{role.highlights.map((item) => (
-					<li key={item.title}>
-						<span className="font-general-medium">{item.title}</span>{' '}
-						{item.text}
+					<li key={item.title} className="rounded-xl border border-white/10 bg-white/[0.02] p-4 leading-relaxed text-slate-300">
+						<span className="block font-medium text-slate-100">{item.title}</span>
+						<span className="mt-1 block text-[0.95rem]">{item.text}</span>
 					</li>
 				))}
 			</ol>
@@ -103,73 +101,57 @@ const Role = ({ role, nested }) => (
 	</div>
 );
 
-const TimelineItem = ({ id, icon, children }) => (
-	<motion.li
-		id={id}
-		initial={{ opacity: 0, y: 20 }}
-		animate={{ opacity: 1, y: 0 }}
-		transition={{ duration: 0.5, ease: 'easeOut' }}
-		className="relative pl-12 sm:pl-16 pb-10 last:pb-0 scroll-mt-8"
-	>
-		<span className="absolute left-[15px] sm:left-[19px] top-10 bottom-0 w-0.5 bg-indigo-200 dark:bg-ternary-dark" />
-		<span className="absolute left-0 top-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center text-base sm:text-lg shadow-md">
-			{icon}
-		</span>
-		<div className="bg-primary-light dark:bg-ternary-dark p-5 sm:p-7 rounded-xl shadow-md">
-			{children}
-		</div>
-	</motion.li>
+const TimelineItem = ({ id, children }) => (
+	<li id={id} className="relative scroll-mt-28 pb-6 pl-8 sm:pl-10 last:pb-0">
+		<span className="absolute left-[7px] top-8 bottom-0 w-px bg-gradient-to-b from-indigo-400/40 to-white/5" />
+		<span className="absolute left-0 top-7 h-[15px] w-[15px] rounded-full border-2 border-indigo-400 bg-ink" />
+		<div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">{children}</div>
+	</li>
 );
 
 const Heading = ({ title, website, subtitle }) => (
 	<div className="mb-5">
-		<p className="font-general-medium text-xl sm:text-2xl text-primary-dark dark:text-primary-light">
+		<p className="text-xl sm:text-2xl font-semibold text-slate-50">
 			{website ? (
 				<a
 					href={website}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label={`${title} website (opens in a new tab)`}
-					className="inline-flex items-center gap-2 hover:text-indigo-500 dark:hover:text-indigo-400 duration-300"
+					className="inline-flex items-center gap-2 hover:text-indigo-200"
 				>
 					{title}
-					<FiExternalLink className="text-base opacity-70" />
+					<FiExternalLink className="text-base opacity-60" />
 				</a>
 			) : (
 				title
 			)}
 		</p>
-		{subtitle && (
-			<p className="font-general-regular text-sm mt-1 flex items-center gap-1 text-ternary-dark dark:text-ternary-light opacity-80">
-				{subtitle}
-			</p>
-		)}
+		{subtitle && <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-400">{subtitle}</p>}
 	</div>
 );
 
 const Experience = () => {
-	const { hash } = useLocation();
-
-	// Scroll to the company or school a project page linked to.
-	useEffect(() => {
-		if (!hash) return;
-		const timer = setTimeout(() => {
-			document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-		}, 150);
-		return () => clearTimeout(timer);
-	}, [hash]);
+	usePageMeta({ title: 'Experience', description: EXPERIENCE_DESCRIPTION, path: 'experience' });
 
 	return (
-		<div className="container mx-auto mt-10 sm:mt-16 mb-10">
+		<Container className="pt-10 sm:pt-14 pb-10">
+			<header className="mb-12 animate-fade-up">
+				<p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-indigo-300/90">Career</p>
+				<h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight text-slate-50">
+					Experience &amp; Education
+				</h1>
+			</header>
+
 			<section>
-				<SectionTitle>Experience</SectionTitle>
-				<ol className="max-w-4xl mx-auto">
+				<SectionTitle icon={<FiBriefcase />}>Experience</SectionTitle>
+				<ol>
 					{experienceData.map((company) => {
 						const first = company.roles[company.roles.length - 1];
 						const last = company.roles[0];
 						const nested = company.roles.length > 1;
 						return (
-							<TimelineItem key={company.id} id={company.id} icon={<FiBriefcase />}>
+							<TimelineItem key={company.id} id={company.id}>
 								<Heading
 									title={company.company}
 									website={company.website}
@@ -190,11 +172,11 @@ const Experience = () => {
 				</ol>
 			</section>
 
-			<section className="mt-16 sm:mt-24">
-				<SectionTitle>Education</SectionTitle>
-				<ol className="max-w-4xl mx-auto">
+			<section className="mt-16 sm:mt-20">
+				<SectionTitle icon={<FiBookOpen />}>Education</SectionTitle>
+				<ol>
 					{educationData.map((edu) => (
-						<TimelineItem key={edu.id} id={edu.id} icon={<FiBookOpen />}>
+						<TimelineItem key={edu.id} id={edu.id}>
 							<Heading
 								title={edu.school}
 								website={edu.website}
@@ -205,29 +187,24 @@ const Experience = () => {
 									</>
 								}
 							/>
-							<p className="font-general-medium text-lg sm:text-xl text-primary-dark dark:text-primary-light">
+							<p className="text-lg sm:text-xl font-medium text-slate-100">
 								{edu.degree}
-								{edu.grade && (
-									<span className="font-general-regular text-ternary-dark dark:text-ternary-light">
-										{' · '}
-										{edu.grade}
-									</span>
-								)}
+								{edu.grade && <span className="font-normal text-slate-400"> · {edu.grade}</span>}
 							</p>
 							<DateLine start={edu.start} end={edu.end} />
 							{edu.thesis && (
-								<p className="font-general-regular text-lg text-ternary-dark dark:text-ternary-light mt-2">
-									<span className="font-general-medium">Thesis:</span>{' '}
+								<p className="mt-3 text-slate-300">
+									<span className="font-medium text-slate-100">Thesis:</span>{' '}
 									{edu.thesisUrl ? (
 										<a
 											href={edu.thesisUrl}
 											target="_blank"
 											rel="noopener noreferrer"
 											aria-label={`${edu.thesis}, thesis document (opens in a new tab)`}
-											className="inline-flex items-center gap-1 underline decoration-indigo-300 underline-offset-4 hover:text-indigo-500 dark:hover:text-indigo-400 duration-300"
+											className="underline decoration-indigo-400/60 underline-offset-4 hover:text-white"
 										>
 											{edu.thesis}
-											<FiExternalLink className="text-base opacity-70 shrink-0" />
+											<FiExternalLink className="ml-1 inline h-4 w-4 align-[-2px] opacity-70" />
 										</a>
 									) : (
 										edu.thesis
@@ -243,29 +220,18 @@ const Experience = () => {
 				</ol>
 			</section>
 
-			<section className="mt-16 sm:mt-24">
-				<SectionTitle>Languages</SectionTitle>
-				<ol className="max-w-4xl mx-auto">
-					<TimelineItem id="languages" icon={<FiGlobe />}>
-						<ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-							{languagesData.map((lang) => (
-								<li
-									key={lang.name}
-									className="rounded-lg border border-indigo-100 dark:border-secondary-dark px-4 py-3"
-								>
-									<p className="font-general-medium text-lg text-primary-dark dark:text-primary-light">
-										{lang.name}
-									</p>
-									<p className="font-general-regular text-sm text-ternary-dark dark:text-ternary-light opacity-80">
-										{lang.level}
-									</p>
-								</li>
-							))}
-						</ul>
-					</TimelineItem>
-				</ol>
+			<section id="languages" className="mt-16 sm:mt-20 scroll-mt-28">
+				<SectionTitle icon={<FiGlobe />}>Languages</SectionTitle>
+				<ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					{languagesData.map((lang) => (
+						<li key={lang.name} className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
+							<p className="text-lg font-medium text-slate-50">{lang.name}</p>
+							<p className="mt-0.5 text-sm text-slate-400">{lang.level}</p>
+						</li>
+					))}
+				</ul>
 			</section>
-		</div>
+		</Container>
 	);
 };
 

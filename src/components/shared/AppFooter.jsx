@@ -1,58 +1,52 @@
-import {
-	FiGithub,
-	FiLinkedin,
-	FiMail
-} from 'react-icons/fi';
-import AppFooterCopyright from './AppFooterCopyright';
+import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { contactLinks, profile } from '../../data/profile';
+import { Container } from '../ui';
 
-const socialLinks = [
-	{
-		id: 1,
-		icon: <FiLinkedin />,
-		url: 'https://www.linkedin.com/in/sathish-raja-bommannan/',
-	},
-	{
-		id: 2,
-		icon: <FiGithub />,
-		url: 'https://github.com/SathishTheDna',
-	},
-	{
-		id: 3,
-		icon: <FiMail />,
-		url: 'mailto:sathishrajabommannan@gmail.com',
-	},
-	
-];
+const icons = { linkedin: FiLinkedin, github: FiGithub, email: FiMail };
 
-const AppFooter = () => {
-	return (
-		<div className="container mx-auto">
-			<div className="pt-20 sm:pt-30 pb-8 mt-20 border-t-2 border-primary-light dark:border-secondary-dark">
-				{/* Footer social links */}
-				<div className="font-general-regular flex flex-col justify-center items-center mb-12 sm:mb-28">
-					<p className="text-3xl sm:text-4xl text-primary-dark dark:text-primary-light mb-5">
-						Follow me
-					</p>
-					<ul className="flex gap-4 sm:gap-8">
-						{socialLinks.map((link) => (
+// Month the site content was last updated.
+const LAST_UPDATED = 'December 2026';
+
+const AppFooter = () => (
+	<footer className="mt-10 border-t border-white/10">
+		<Container className="flex flex-col items-center gap-5 py-8 text-sm text-slate-500 sm:flex-row sm:justify-between">
+			<p>
+				Copyright © {new Date().getFullYear()}{' '}
+				<a
+					href="https://www.linkedin.com/in/sathish-raja-bommannan/"
+					target="_blank"
+					rel="noopener noreferrer"
+					className="text-slate-300 hover:text-white"
+				>
+					{profile.name}
+				</a>
+			</p>
+
+			<ul className="flex items-center gap-1">
+				{contactLinks.map((link) => {
+					const Icon = icons[link.id];
+					const external = !link.url.startsWith('mailto:');
+					return (
+						<li key={link.id}>
 							<a
 								href={link.url}
-								target="__blank"
-								key={link.id}
-								className="text-gray-400 hover:text-indigo-500 dark:hover:text-indigo-400 cursor-pointer rounded-lg bg-gray-50 dark:bg-ternary-dark hover:bg-gray-100 shadow-sm p-4 duration-300"
+								aria-label={link.label}
+								title={link.label}
+								{...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+								className="block rounded-lg p-2.5 text-slate-400 transition hover:bg-white/[0.06] hover:text-white"
 							>
-								<i className="text-xl sm:text-2xl md:text-3xl">
-									{link.icon}
-								</i>
+								<Icon className="h-5 w-5" />
 							</a>
-						))}
-					</ul>
-				</div>
+						</li>
+					);
+				})}
+			</ul>
 
-				<AppFooterCopyright />
-			</div>
-		</div>
-	);
-};
+			<p>
+				Last Updated: <span className="text-slate-300">{LAST_UPDATED}</span>
+			</p>
+		</Container>
+	</footer>
+);
 
 export default AppFooter;
