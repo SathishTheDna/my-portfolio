@@ -12,7 +12,6 @@ const ProjectsGrid = ({showAll}) => {
 		setSearchProject,
 		searchProjectsByTitle,
 		selectProject,
-		setSelectProject,
 		selectProjectsByCategory,
 	} = useContext(ProjectsContext);
 

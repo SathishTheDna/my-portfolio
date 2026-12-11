@@ -1,10 +1,6 @@
 import salmonFarmShowcase1 from '../../images/projects/salmon-farm-showcase/salmon-1.png';
 import salmonFarmShowcase2 from '../../images/projects/salmon-farm-showcase/salmon-2.jpg';
 import salmonFarmShowcase3 from '../../images/projects/salmon-farm-showcase/salmon-3.jpg';
-import salmonFarmShowcase4 from '../../images/projects/salmon-farm-showcase/salmon-4.jpg';
-import salmonFarmShowcase5 from '../../images/projects/salmon-farm-showcase/salmon-5.jpg';
-import salmonFarmShowcase6 from '../../images/projects/salmon-farm-showcase/salmon-6.jpg';
-import salmonFarmShowcase7 from '../../images/projects/salmon-farm-showcase/salmon-7.jpg';
 
 export const salmonFarmShowcaseData = {
 	ProjectId: 'salmon-farm-showcase',

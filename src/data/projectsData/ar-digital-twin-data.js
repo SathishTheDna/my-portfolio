@@ -1,4 +1,3 @@
-import arDigitalTwin1 from '../../images/projects/ar-digital-twin/ar-digital-twin-1.png';
 import arDigitalTwin2 from '../../images/projects/ar-digital-twin/ar-digital-twin-2.png';
 import arDigitalTwin3 from '../../images/projects/ar-digital-twin/ar-digital-twin-3.png';
 

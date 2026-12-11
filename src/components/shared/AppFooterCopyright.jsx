@@ -20,7 +20,7 @@ function AppFooterCopyright() {
 				</a>
 				<br/>
 				<span className="text-sm">
-					<i> Last Updated On:&nbsp;&nbsp;</i><b>11 Jun 2024.</b>
+					<i> Last Updated On:&nbsp;&nbsp;</i><b>11 Dec 2026.</b>
 				</span>
 			</div>
 		</div>

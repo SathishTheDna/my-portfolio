@@ -1,4 +1,3 @@
-import manomotionShowcase1 from '../../images/projects/manomotion-internship-demo/manomotion-internship-1.png';
 import manomotionShowcase2 from '../../images/projects/manomotion-internship-demo/manomotion-internship-2.png';
 import manomotionShowcase3 from '../../images/projects/manomotion-internship-demo/manomotion-internship-3.png';
 

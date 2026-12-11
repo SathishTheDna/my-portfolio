@@ -1,9 +1,6 @@
 import magistack1 from '../../images/projects/magistack-ar/stack-1.png';
-import magistack2 from '../../images/projects/magistack-ar/stack-2.png';
 import magistack3 from '../../images/projects/magistack-ar/stack-3.png';
 import magistack4 from '../../images/projects/magistack-ar/stack-4.png';
-import magistack5 from '../../images/projects/magistack-ar/stack-5.png';
-import magistack6 from '../../images/projects/magistack-ar/stack-6.png';
 
 export const magistackData = {
 	ProjectId: 'magistack-ar',

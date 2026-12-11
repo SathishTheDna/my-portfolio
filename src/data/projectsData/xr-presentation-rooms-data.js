@@ -1,7 +1,5 @@
 import xrPresentations1 from '../../images/projects/xr-presentations/xr-presentations-1.png';
 import xrPresentations2 from '../../images/projects/xr-presentations/xr-presentations-2.png';
-import xrPresentations3 from '../../images/projects/xr-presentations/xr-presentations-3.png';
-import xrPresentations4 from '../../images/projects/xr-presentations/xr-presentations-4.png';
 
 export const xrPresentationsData = {
 	ProjectId: 'xr-presentation-rooms',

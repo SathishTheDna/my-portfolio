@@ -1,8 +1,5 @@
 import arPongalGreetings1 from '../../images/projects/ar-pongal-greetings/pongal-1.png';
-import arPongalGreetings2 from '../../images/projects/ar-pongal-greetings/pongal-2.png';
 import arPongalGreetings3 from '../../images/projects/ar-pongal-greetings/pongal-3.png';
-import arPongalGreetings4 from '../../images/projects/ar-pongal-greetings/pongal-4.png';
-import arPongalGreetings5 from '../../images/projects/ar-pongal-greetings/pongal-5.png';
 
 export const arPongalGreetingsData = {
 	ProjectId: 'pongal-greetings',

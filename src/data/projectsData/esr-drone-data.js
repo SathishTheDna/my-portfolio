@@ -1,4 +1,3 @@
-import esrDrone1 from '../../images/projects/emergency-rescue-drone/drone-1.png';
 import esrDrone2 from '../../images/projects/emergency-rescue-drone/drone-2.png';
 import esrDrone3 from '../../images/projects/emergency-rescue-drone/drone-3.png';
 

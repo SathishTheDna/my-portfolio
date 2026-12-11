@@ -6,7 +6,6 @@ import HireMeModal from '../HireMeModal';
 import logoLight from '../../images/logo-light.png';
 import logoDark from '../../images/logo-dark.png';
 import { motion } from 'framer-motion';
-import Button from '../reusable/Button';
 
 const AppHeader = () => {
 	const [showMenu, setShowMenu] = useState(false);
