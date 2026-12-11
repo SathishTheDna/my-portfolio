@@ -631,12 +631,6 @@ Ensure the default browser behavior of the `hidden` attribute.
 .ml-8 {
   margin-left: 2rem;
 }
-.mb-8 {
-  margin-bottom: 2rem;
-}
-.mb-20 {
-  margin-bottom: 5rem;
-}
 .block {
   display: block;
 }
@@ -732,9 +726,6 @@ Ensure the default browser behavior of the `hidden` attribute.
 }
 .w-24 {
   width: 6rem;
-}
-.w-64 {
-  width: 16rem;
 }
 .max-w-md {
   max-width: 28rem;
@@ -1058,14 +1049,6 @@ Ensure the default browser behavior of the `hidden` attribute.
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
 }
-.px-10 {
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
-}
-.py-20 {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-}
 .pb-4 {
   padding-bottom: 1rem;
 }
@@ -1111,9 +1094,6 @@ Ensure the default browser behavior of the `hidden` attribute.
 .text-right {
   text-align: right;
 }
-.text-justify {
-  text-align: justify;
-}
 .text-xl {
   font-size: 1.25rem;
   line-height: 1.75rem;
@@ -1141,10 +1121,6 @@ Ensure the default browser behavior of the `hidden` attribute.
 .text-base {
   font-size: 1rem;
   line-height: 1.5rem;
-}
-.text-4xl {
-  font-size: 2.25rem;
-  line-height: 2.5rem;
 }
 .font-bold {
   font-weight: 700;
@@ -1225,6 +1201,9 @@ Ensure the default browser behavior of the `hidden` attribute.
 }
 .underline {
   text-decoration-line: underline;
+}
+.decoration-indigo-300 {
+  text-decoration-color: #a5b4fc;
 }
 .decoration-indigo-400 {
   text-decoration-color: #818cf8;
@@ -1613,10 +1592,6 @@ Ensure the default browser behavior of the `hidden` attribute.
     margin-top: 3rem;
   }
 
-  .sm\:mt-14 {
-    margin-top: 3.5rem;
-  }
-
   .sm\:block {
     display: block;
   }
@@ -1795,11 +1770,6 @@ Ensure the default browser behavior of the `hidden` attribute.
   .sm\:text-base {
     font-size: 1rem;
     line-height: 1.5rem;
-  }
-
-  .sm\:text-3xl {
-    font-size: 1.875rem;
-    line-height: 2.25rem;
   }
 
   .sm\:shadow-none {

@@ -1,3 +1,7 @@
+// Project cards, in display order. `id` is the URL slug and links to the matching detail file
+// in projectsData/ (its ProjectId) and to Experience/Education. `category` is legacy and not shown on the site.
+// See CONTENT-GUIDE.md at the repository root for the full content structure.
+
 import ARDigitalTwin from '../images/projects/ar-digital-twin/ar-digital-twin-3.png';
 import ARPongalGreetings from '../images/projects/ar-pongal-greetings/pongal-1.png';
 import Drone from '../images/projects/emergency-rescue-drone/drone-3.png';
@@ -76,8 +80,8 @@ export const projectsData = [
 		img: Trollheimen,
 	},
 	{
-		id: 'vr-locomotion-system',
-		title: 'Hands-only Locomotion System for Meta Quest',
+		id: 'vr-locomotion-hand-tracking',
+		title: 'Virtual Reality Locomotion using Oculus Quest Hand Tracking Technology',
 		category: 'Unity VR Application',
 		img: HandsOnlyLocomotion,
 	},

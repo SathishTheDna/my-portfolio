@@ -7,7 +7,6 @@ import AppHeader from './components/shared/AppHeader';
 import './css/App.css';
 import UseScrollToTop from './hooks/useScrollToTop';
 
-// const About = lazy(() => import('./pages/AboutMe')); // About route is turned off below
 const Home = lazy(() => import('./pages/Home'));
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectSingle = lazy(() => import('./pages/ProjectSingle.jsx'));
@@ -31,7 +30,6 @@ function App() {
 							/>
 							<Route path="experience" element={<Experience />} />
 
-							{/* <Route path="about" element={<About />} /> */}
 							<Route path="*" element={<Navigate to="/" />} />
 						</Routes>
 					</Suspense>

@@ -1,3 +1,6 @@
+// Skills, grouped by category. Content: the `title` of each item. Ignore `icon` (display only).
+// See CONTENT-GUIDE.md at the repository root for where all portfolio content lives.
+
 import { FaAws, FaPython, FaJava, FaReact, FaHtml5, FaCss3Alt } from 'react-icons/fa';
 import {
 	SiCsharp, SiCplusplus, SiTypescript, SiJavascript, SiVercel, SiOnnx, SiNvidia, SiOpencv,

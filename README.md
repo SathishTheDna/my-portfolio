@@ -4,6 +4,10 @@ A portfolio of [Sathish Raja Bommannan](https://www.linkedin.com/in/sathish-raja
 
 Made with React and Tailwind CSS.
 
+## Content
+
+All portfolio content (experience, education, skills, projects and About Me) is plain data in this repository. [CONTENT-GUIDE.md](CONTENT-GUIDE.md) explains where each piece lives and what each field means, for example for generating a CV.
+
 ## Live URL
 
 https://sathishthedna.github.io/my-portfolio/

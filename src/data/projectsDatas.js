@@ -1,3 +1,7 @@
+// Registry of all project detail files in projectsData/. Each file exports one project:
+// ProjectHeader (title, timeline, tags), ProjectMedia, and ProjectInfo (tools, Overview, details, links).
+// See CONTENT-GUIDE.md at the repository root for what each field means.
+
 import { viscoMetaSearchData } from "./projectsData/visco-metasearch-data";
 import { seaqBridgeVrData } from "./projectsData/seaq-bridge-vr-data";
 import { jarvisData } from "./projectsData/jarvis-data";

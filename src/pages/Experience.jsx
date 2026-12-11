@@ -207,8 +207,33 @@ const Experience = () => {
 							/>
 							<p className="font-general-medium text-lg sm:text-xl text-primary-dark dark:text-primary-light">
 								{edu.degree}
+								{edu.grade && (
+									<span className="font-general-regular text-ternary-dark dark:text-ternary-light">
+										{' · '}
+										{edu.grade}
+									</span>
+								)}
 							</p>
 							<DateLine start={edu.start} end={edu.end} />
+							{edu.thesis && (
+								<p className="font-general-regular text-lg text-ternary-dark dark:text-ternary-light mt-2">
+									<span className="font-general-medium">Thesis:</span>{' '}
+									{edu.thesisUrl ? (
+										<a
+											href={edu.thesisUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`${edu.thesis}, thesis document (opens in a new tab)`}
+											className="inline-flex items-center gap-1 underline decoration-indigo-300 underline-offset-4 hover:text-indigo-500 dark:hover:text-indigo-400 duration-300"
+										>
+											{edu.thesis}
+											<FiExternalLink className="text-base opacity-70 shrink-0" />
+										</a>
+									) : (
+										edu.thesis
+									)}
+								</p>
+							)}
 							<Paragraphs items={edu.summary} />
 							{edu.projectGroups.map((group) => (
 								<LinkedProjects key={group.title} title={group.title} ids={group.projects} />

@@ -73,13 +73,17 @@ export const gestureGloveData = {
 			{
 				id: 8,
 				details: `Outcome: We published the work at the International Conference on Intelligent Computing, Information and Control Systems (Springer, 2021), with a best accuracy of 98.41%. I later used the same approach, a TensorFlow Lite model running inside Unity, for my hands-only VR locomotion system.`
+			},
+			{
+				id: 9,
+				details: `Publication: Bommannan, S. R., Vineeth, C., Uma Hema Sri, M., Sri Vidya, B., and Vidhya, S. (2021). Real-Time Numerical Gesture Recognition Using MPU9250 Motion Sensor. In Proceedings of International Conference on Intelligent Computing, Information and Control Systems, Advances in Intelligent Systems and Computing, pp. 39-55. Springer, Singapore. DOI: 10.1007/978-981-15-8443-5_4`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
 		ExternalLinks: [
             {
                 id: 1,
-                name: 'Research Publication',
+                name: 'Research Publication (Springer)',
                 url: 'https://link.springer.com/chapter/10.1007/978-981-15-8443-5_4'
             },
             {

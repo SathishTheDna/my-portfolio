@@ -1,3 +1,4 @@
+// The About Me text shown on the Home page. See CONTENT-GUIDE.md at the repository root.
 import profileImage from '../../images/my-pic.png';
 
 const AboutMe = () => {

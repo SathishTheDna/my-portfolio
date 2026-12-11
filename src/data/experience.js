@@ -3,6 +3,7 @@
 // Project pages use findProjectOrigins() to link back here.
 // Text follows LinkedIn. summary is a list of paragraphs; highlights are optional titled points.
 // Dates use 'Mon YYYY'; end: null means Present.
+// See CONTENT-GUIDE.md at the repository root for where all portfolio content lives.
 
 export const experienceData = [
 	{
@@ -106,7 +107,7 @@ export const experienceData = [
 					'Developed a robust hands-only locomotion system for the Meta Quest VR headset, integrating real-time static and dynamic hand gestures, leveraging the TensorFlow Lite Unity SDK.',
 					'Prototyped a VR Hand Keypad using a neural network model for intuitive interaction.',
 				],
-				projects: ['vr-locomotion-system', 'vr-hand-keypad'],
+				projects: ['vr-locomotion-hand-tracking', 'vr-hand-keypad'],
 			},
 		],
 	},
@@ -195,7 +196,10 @@ export const educationData = [
 		school: 'Amrita Vishwa Vidyapeetham',
 		website: 'https://www.amrita.edu',
 		location: 'Coimbatore, India',
-		degree: 'Bachelor of Technology, Computer Science',
+		degree: 'Bachelor of Technology, Computer Science and Engineering',
+		grade: 'CGPA 8.87 / 10.0',
+		thesis: 'Virtual Reality Locomotion using Oculus Quest Hand Tracking Technology',
+		thesisUrl: 'https://drive.google.com/drive/folders/1dcRdWIGYduhs0uA7kBf8RuTSOvqn_t8B?usp=sharing',
 		start: 'Jul 2016',
 		end: 'Jun 2020',
 		summary: [
@@ -203,12 +207,10 @@ export const educationData = [
 		],
 		projectGroups: [
 			{
-				title: 'Bachelor Thesis and Research Publication',
-				projects: ['vr-locomotion-system', 'gesture-recognition-glove'],
-			},
-			{
 				title: 'Projects',
 				projects: [
+					'vr-locomotion-hand-tracking',
+					'gesture-recognition-glove',
 					'ar-digital-twin',
 					'emergency-search-rescue-drone',
 					'pongal-greetings',

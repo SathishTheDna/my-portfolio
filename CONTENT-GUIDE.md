@@ -1,0 +1,77 @@
+# Content Guide
+
+This guide is for anyone, person or AI tool, who reads this repository to reuse its content, for example to generate a CV. It explains where each piece of content lives and what each field means.
+
+All content is plain JavaScript data or JSX text. There is no CMS or database.
+
+## Source of truth
+
+| Content | File | Notes |
+|---|---|---|
+| Name and contact links | `src/components/shared/AppFooter.jsx` | LinkedIn, GitHub and email, in the `socialLinks` list. |
+| Headline and location | `src/components/shared/AppBanner.jsx` | The banner title ("Software Engineer · AI and XR") and location (Bergen, Norway). |
+| About Me | `src/components/about/AboutMe.jsx` | Six paragraphs of plain text, shown on the Home page. |
+| Work experience | `src/data/experience.js` → `experienceData` | One entry per company, with one or more roles. |
+| Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis and linked projects. |
+| Spoken languages | `src/data/experience.js` → `languagesData` | Name and proficiency level. |
+| Skills | `src/data/skills.js` → `skillsData` | Grouped skill categories. Ignore the `icon` fields. |
+| Project list | `src/data/projects.js` | One card per project, in display order. |
+| Project details | `src/data/projectsData/*-data.js` | One file per project, registered in `src/data/projectsDatas.js`. |
+
+Nothing else in `src/data` holds personal content. Images live in `src/images`.
+
+## Experience (`experienceData`)
+
+- `company`, `website`, `location`: the employer.
+- `roles[]`: one entry per position at that company.
+  - `title`, `type` (e.g. "Full-time · On-site"), `start`, `end`.
+  - Dates use `'Mon YYYY'`. `end: null` means the role is current.
+  - `summary[]`: paragraphs describing the role.
+  - `highlights[]` (optional): titled key points, `{ title, text }`.
+  - `closing[]` (optional): closing paragraphs.
+  - `projects[]`: project ids (from `projects.js`) done in this role.
+- Some roles are internships or part-time work. The `type` field says which.
+- `formatDuration`, `formatRange` and `findProjectOrigins` are helpers, not content.
+
+## Education (`educationData`)
+
+- `school`, `website`, `location`, `degree`, `start`, `end`.
+- `grade`: the final grade, e.g. "CGPA 8.87 / 10.0".
+- `thesis`: the exact, official thesis title. `thesisUrl` links to the thesis documents.
+- `summary[]`: a short description of the programme.
+- `projectGroups[]`: projects done during the degree, as project ids.
+
+## Projects
+
+`src/data/projects.js` lists the cards: `id`, `title`, `img`.
+
+- **`id` links everything together.** It is the project's URL slug, it matches `ProjectId` in the detail file, and it is what Experience and Education refer to.
+- **The `category` field is legacy.** It is no longer shown on the site, so don't use it.
+
+Each detail file in `src/data/projectsData/` exports one object:
+
+- `ProjectHeader`:
+  - `title`;
+  - `timeline` (`'Mon YYYY - Mon YYYY'`, or a single month or year range);
+  - `tags` (comma-separated domains, e.g. "AI, VR, Unity").
+- `ProjectMedia[]`: images and videos.
+  - `title` is the image's description, used as alt text. It is never shown as a caption.
+  - Video entries have a YouTube `url`.
+- `ProjectInfo.Technologies[0].techs`: the tools and technologies used.
+- `ProjectInfo.ObjectivesDetails`: a one- or two-sentence **Overview**, the best short summary of the project.
+- `ProjectInfo.ProjectDetails[]`: the full write-up, as an ordered list of `details` strings. Each one starts with a label:
+  - `At a Glance:` key facts, separated by ` · `;
+  - an untitled intro paragraph (context and the problem);
+  - `What I did:` a heading, followed by numbered points such as `1. Title: text`;
+  - `Findings:` (optional) what was learned;
+  - `Outcome:` the result;
+  - `Publication:` or `Thesis:` (optional) a formal reference.
+- `ProjectInfo.ExternalLinks[]`: useful links, `{ name, url }`, such as demos, documents and publications.
+
+## Notes for reuse
+
+- The text is written for a public audience: recruiters, hiring managers and engineers. It can be reused as it is.
+- Years of experience are counted from full-time roles only (Aug 2020 onwards), not from internships or part-time work.
+- The publication citation is in the Real-time Numerical Gesture Recognition project (`gesture-recognition-glove`).
+- The thesis is in `educationData.thesis` and the `vr-locomotion-hand-tracking` project.
+- Personal details that are not public, such as a phone number or work permit status, are deliberately not in this repository.

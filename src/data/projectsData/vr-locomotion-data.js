@@ -3,9 +3,9 @@ import vrLocomotion4 from '../../images/projects/hands-only-locomotion-system/lo
 import vrLocomotion5 from '../../images/projects/hands-only-locomotion-system/locomotion-5.png';
 
 export const vrLocomotionData = {
-	ProjectId: 'vr-locomotion-system',
+	ProjectId: 'vr-locomotion-hand-tracking',
 	ProjectHeader: {
-		title: 'Hands-only Locomotion System for Meta Quest',
+		title: 'Virtual Reality Locomotion using Oculus Quest Hand Tracking Technology',
 		timeline: 'Feb 2020 - May 2020',
 		tags: 'AI, VR, Unity'
 	},
@@ -73,6 +73,10 @@ export const vrLocomotionData = {
 			{
 				id: 8,
 				details: `Outcome: The locomotion modules can be dropped into any VR app and adapted to any headset with hand tracking. The thesis showed that hands-only locomotion is practical, and that it will only get more reliable as hand tracking improves.`
+			},
+			{
+				id: 9,
+				details: `Thesis: "Virtual Reality Locomotion using Oculus Quest Hand Tracking Technology", Bachelor of Technology in Computer Science and Engineering, Amrita University, June 2020.`
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
