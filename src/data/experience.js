@@ -25,7 +25,7 @@ export const experienceData = [
 		roles: [
 			{
 				title: 'Software Engineer - AI and XR',
-				type: 'Full-time · On-site',
+				type: 'Full-time',
 				start: 'Jun 2024',
 				end: null,
 				summary: [
@@ -113,7 +113,7 @@ export const experienceData = [
 			},
 			{
 				title: 'XR Developer Intern',
-				type: 'Internship',
+				type: 'Full-time',
 				start: 'Feb 2020',
 				end: 'Jul 2020',
 				summary: [
@@ -134,7 +134,7 @@ export const experienceData = [
 		roles: [
 			{
 				title: 'AR Developer Partner',
-				type: 'Partner',
+				type: 'Part-time',
 				start: 'Dec 2018',
 				end: 'Jan 2020',
 				summary: [
@@ -146,7 +146,7 @@ export const experienceData = [
 			},
 			{
 				title: 'XR Developer Intern',
-				type: 'Internship',
+				type: 'Part-time',
 				start: 'May 2019',
 				end: 'Sep 2019',
 				summary: [
@@ -166,7 +166,7 @@ export const experienceData = [
 		roles: [
 			{
 				title: 'AR Developer Partner',
-				type: 'Partner',
+				type: 'Part-time',
 				start: 'Aug 2018',
 				end: 'Dec 2019',
 				summary: [
@@ -196,7 +196,7 @@ export const experienceData = [
 		roles: [
 			{
 				title: 'XR Developer Intern',
-				type: 'Internship',
+				type: 'Full-time',
 				start: 'May 2018',
 				end: 'Jun 2018',
 				summary: [
@@ -220,6 +220,7 @@ export const educationData = [
 		grade: 'CGPA 8.87 / 10.0',
 		thesis: 'Virtual Reality Locomotion using Oculus Quest Hand Tracking Technology',
 		thesisUrl: 'https://drive.google.com/file/d/192Tr0xyf0VZ-t1fR2DG1v0fAXGDa55Ns/view?usp=sharing',
+		type: 'Full-time',
 		start: 'Jul 2016',
 		end: 'Jun 2020',
 		summary: [

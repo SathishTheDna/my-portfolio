@@ -98,6 +98,14 @@ export const ButtonLink = ({ to, href, variant = 'primary', className = '', chil
 };
 
 // "View all" style text link with an arrow.
+// Small grey pill for a role's employment type (Full-time / Part-time).
+export const TypeBadge = ({ children }) =>
+	children ? (
+		<span className="whitespace-nowrap rounded-full bg-white/5 px-2 py-0.5 text-xs font-medium text-slate-400 ring-1 ring-white/10">
+			{children}
+		</span>
+	) : null;
+
 export const ArrowLink = ({ to, children }) => (
 	<Link
 		to={to}

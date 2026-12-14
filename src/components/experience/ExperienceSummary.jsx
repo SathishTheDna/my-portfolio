@@ -1,7 +1,7 @@
 // Compact work-experience list for the Home page's Work Experience section. Full details live on the Experience page.
 import { Link } from 'react-router-dom';
 import { experienceData, formatDuration, formatRange } from '../../data/experience';
-import { OrgLogo } from '../ui';
+import { OrgLogo, TypeBadge } from '../ui';
 
 const ExperienceSummary = () => (
 	<ol className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
@@ -33,7 +33,10 @@ const ExperienceSummary = () => (
 									key={role.title + role.start}
 									className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5"
 								>
-									<span className="font-medium text-slate-200">{role.title}</span>
+									<span className="flex flex-wrap items-center gap-2">
+										<span className="font-medium text-slate-200">{role.title}</span>
+										<TypeBadge>{role.type}</TypeBadge>
+									</span>
 									<span className="text-sm tabular-nums text-slate-400">
 										{formatRange(role.start, role.end)} · {formatDuration(role.start, role.end)}
 									</span>

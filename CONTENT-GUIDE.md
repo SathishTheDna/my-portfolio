@@ -12,7 +12,7 @@ All content is plain JavaScript data or JSX text. There is no CMS or database.
 | About Me | `src/components/about/AboutMe.jsx` | `lead`: the short lines in the left column. `sections`: the right column, each `{ title, text }`, where `text` is one paragraph or a list of paragraphs. `**double asterisks**` mark highlighted words. Shown on the Home page. |
 | Search descriptions | `src/data/seo.js` | Short descriptions used by search engines and link previews. |
 | Work experience | `src/data/experience.js` → `experienceData` | One entry per company, with one or more roles. `logo` is a square image in `src/images/logos/`. A role can have `certificate: { name, url }` (a Google Drive file link), such as an internship certificate. |
-| Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis, linked projects and `logo`. |
+| Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis, linked projects, `logo` and `type` ("Full-time", shown before the dates). |
 | Spoken languages | `src/data/experience.js` → `languagesData` | Name, CEFR level (A1–C2) or Native, and a short label. Optional `certificate: { name, url }` (a Google Drive file link). Don't name a mother tongue. |
 | Skills | `src/data/skills.js` → `skillsData` | Grouped skill categories. Ignore the `icon` fields. |
 | Project list | `src/data/projects.js` | One card per project, in display order. |
@@ -26,13 +26,13 @@ The build (`npm run build`) also pre-renders every page into static HTML and wri
 
 - `company`, `website`, `location`: the employer.
 - `roles[]`: one entry per position at that company.
-  - `title`, `type` (e.g. "Full-time · On-site"), `start`, `end`.
+  - `title`, `type` ("Full-time" or "Part-time", shown as a grey label), `start`, `end`.
   - Dates use `'Mon YYYY'`. `end: null` means the role is current.
   - `summary[]`: paragraphs describing the role.
   - `highlights[]` (optional): titled key points, `{ title, text }`.
   - `closing[]` (optional): closing paragraphs.
   - `projects[]`: project ids (from `projects.js`) done in this role.
-- Some roles are internships or part-time work. The `type` field says which.
+- `type` says whether a role was full-time or part-time. Internships have "Intern" in the title. All ManoMotion and Ludenso work was part-time.
 - `formatDuration`, `formatRange` and `findProjectOrigins` are helpers, not content.
 
 ## Education (`educationData`)

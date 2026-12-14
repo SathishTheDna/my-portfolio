@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { FiBookOpen, FiBriefcase, FiExternalLink, FiFileText, FiMapPin } from 'react-icons/fi';
 import { educationData, experienceData, formatDuration, formatRange } from '../data/experience';
 import { projectsData } from '../data/projects';
-import { Container, IconHeading, OrgLogo } from '../components/ui';
+import { Container, IconHeading, OrgLogo, TypeBadge } from '../components/ui';
 import usePageMeta from '../hooks/usePageMeta';
 import { EXPERIENCE_DESCRIPTION } from '../data/seo';
 import { DocLink } from '../components/shared/DocumentViewer';
@@ -46,9 +46,10 @@ const Paragraphs = ({ items }) =>
 		</p>
 	));
 
-const DateLine = ({ start, end, extra }) => (
+const DateLine = ({ start, end, prefix }) => (
 	<p className="mt-1 text-sm text-slate-400">
-		{[extra, formatRange(start, end), formatDuration(start, end)].filter(Boolean).join(' · ')}
+		{prefix && `${prefix}: `}
+		{formatRange(start, end)} · {formatDuration(start, end)}
 	</p>
 );
 
@@ -67,8 +68,9 @@ const Role = ({ role, nested }) => (
 					Present
 				</span>
 			)}
+			<TypeBadge>{role.type}</TypeBadge>
 		</div>
-		<DateLine start={role.start} end={role.end} extra={role.type} />
+		<DateLine start={role.start} end={role.end} />
 		{role.certificate && (
 			<DocLink
 				url={role.certificate.url}
@@ -194,7 +196,7 @@ const Experience = () => {
 								{edu.degree}
 								{edu.grade && <span className="font-normal text-slate-400"> · {edu.grade}</span>}
 							</p>
-							<DateLine start={edu.start} end={edu.end} />
+							<DateLine start={edu.start} end={edu.end} prefix={edu.type} />
 							{edu.thesis && (
 								<p className="mt-3 text-slate-300">
 									<span className="font-medium text-slate-100">Thesis:</span>{' '}

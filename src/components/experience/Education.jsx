@@ -26,7 +26,7 @@ const Education = () => (
 							{edu.grade && <p className="mt-0.5 text-sm text-slate-400">{edu.grade}</p>}
 						</div>
 						<span className="text-sm tabular-nums text-slate-400">
-							{formatRange(edu.start, edu.end)} · {formatDuration(edu.start, edu.end)}
+							{edu.type && `${edu.type}: `}{formatRange(edu.start, edu.end)} · {formatDuration(edu.start, edu.end)}
 						</span>
 					</div>
 				</Link>
