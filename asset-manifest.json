@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/my-portfolio/static/css/main.6d54b49e.css",
-    "main.js": "/my-portfolio/static/js/main.eacbdf4f.js",
+    "main.js": "/my-portfolio/static/js/main.262a7bc3.js",
     "static/js/453.27fda5b5.chunk.js": "/my-portfolio/static/js/453.27fda5b5.chunk.js",
     "static/media/vcog-vr-2.webp": "/my-portfolio/static/media/vcog-vr-2.5bdb4daf3de2a67241ad.webp",
     "static/media/vcog-vr-3.png": "/my-portfolio/static/media/vcog-vr-3.16f411992505b73abc26.png",
@@ -121,11 +121,11 @@
     "static/media/signalr.svg": "/my-portfolio/static/media/signalr.b47ec3b3fcff92d4b40de923d8635f30.svg",
     "static/media/babylon.svg": "/my-portfolio/static/media/babylon.6739da6fa6c5a1f31a021d5bd4227c41.svg",
     "main.6d54b49e.css.map": "/my-portfolio/static/css/main.6d54b49e.css.map",
-    "main.eacbdf4f.js.map": "/my-portfolio/static/js/main.eacbdf4f.js.map",
+    "main.262a7bc3.js.map": "/my-portfolio/static/js/main.262a7bc3.js.map",
     "453.27fda5b5.chunk.js.map": "/my-portfolio/static/js/453.27fda5b5.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.6d54b49e.css",
-    "static/js/main.eacbdf4f.js"
+    "static/js/main.262a7bc3.js"
   ]
 }
