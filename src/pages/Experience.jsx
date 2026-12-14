@@ -46,10 +46,12 @@ const Paragraphs = ({ items }) =>
 		</p>
 	));
 
-const DateLine = ({ start, end, prefix }) => (
-	<p className="mt-1 text-sm text-slate-400">
-		{prefix && `${prefix}: `}
-		{formatRange(start, end)} · {formatDuration(start, end)}
+const DateLine = ({ start, end, badge }) => (
+	<p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-400">
+		<span>
+			{formatRange(start, end)} · {formatDuration(start, end)}
+		</span>
+		<TypeBadge>{badge}</TypeBadge>
 	</p>
 );
 
@@ -196,7 +198,7 @@ const Experience = () => {
 								{edu.degree}
 								{edu.grade && <span className="font-normal text-slate-400"> · {edu.grade}</span>}
 							</p>
-							<DateLine start={edu.start} end={edu.end} prefix={edu.type} />
+							<DateLine start={edu.start} end={edu.end} badge={edu.type} />
 							{edu.thesis && (
 								<p className="mt-3 text-slate-300">
 									<span className="font-medium text-slate-100">Thesis:</span>{' '}

@@ -1,9 +1,9 @@
 // Education card for the Home page: the same row layout as Work Experience.
-// Left: logo, university and location. Right: degree with grade below, dates on the far right.
+// Left: logo, university and location. Right: degree with grade below, dates on the far right with the Full-time label under them.
 // The thesis, summary and linked projects are on the Experience page ("Thesis and projects" link).
 import { Link } from 'react-router-dom';
 import { educationData, formatDuration, formatRange } from '../../data/experience';
-import { OrgLogo } from '../ui';
+import { OrgLogo, TypeBadge } from '../ui';
 
 const Education = () => (
 	<ol className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
@@ -25,9 +25,12 @@ const Education = () => (
 							<p className="font-medium text-slate-200">{edu.degree}</p>
 							{edu.grade && <p className="mt-0.5 text-sm text-slate-400">{edu.grade}</p>}
 						</div>
-						<span className="text-sm tabular-nums text-slate-400">
-							{edu.type && `${edu.type}: `}{formatRange(edu.start, edu.end)} · {formatDuration(edu.start, edu.end)}
-						</span>
+						<div className="flex flex-col items-start gap-1.5">
+							<span className="text-sm tabular-nums text-slate-400">
+								{formatRange(edu.start, edu.end)} · {formatDuration(edu.start, edu.end)}
+							</span>
+							<TypeBadge>{edu.type}</TypeBadge>
+						</div>
 					</div>
 				</Link>
 			</li>

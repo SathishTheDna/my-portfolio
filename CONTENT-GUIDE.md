@@ -12,7 +12,7 @@ All content is plain JavaScript data or JSX text. There is no CMS or database.
 | About Me | `src/components/about/AboutMe.jsx` | `lead`: the short lines in the left column. `sections`: the right column, each `{ title, text }`, where `text` is one paragraph or a list of paragraphs. `**double asterisks**` mark highlighted words. Shown on the Home page. |
 | Search descriptions | `src/data/seo.js` | Short descriptions used by search engines and link previews. |
 | Work experience | `src/data/experience.js` → `experienceData` | One entry per company, with one or more roles. `logo` is a square image in `src/images/logos/`. A role can have `certificate: { name, url }` (a Google Drive file link), such as an internship certificate. |
-| Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis, linked projects, `logo` and `type` ("Full-time", shown before the dates). |
+| Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis, linked projects, `logo` and `type` ("Full-time", shown as a grey label with the dates). |
 | Spoken languages | `src/data/experience.js` → `languagesData` | Name, CEFR level (A1–C2) or Native, and a short label. Optional `certificate: { name, url }` (a Google Drive file link). Don't name a mother tongue. |
 | Skills | `src/data/skills.js` → `skillsData` | Grouped skill categories. Ignore the `icon` fields. |
 | Project list | `src/data/projects.js` | One card per project, in display order. |
