@@ -1,29 +1,44 @@
 // Shared building blocks for the site's layout and look.
 import { Link } from 'react-router-dom';
 
+// Heading with an icon badge. Every Home section and every part of the Experience page uses it,
+// so all section titles look the same across the site.
+export const IconHeading = ({ icon, className = 'mb-8', children }) => (
+	<h2 className={`flex items-center gap-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50 ${className}`}>
+		<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-200 ring-1 ring-inset ring-indigo-400/30">
+			{icon}
+		</span>
+		{children}
+	</h2>
+);
+
+// Square company/university logo (white tile). Decorative: the name is always written next to it.
+export const OrgLogo = ({ src, size = 'h-11 w-11', className = '' }) =>
+	src ? (
+		<img
+			src={src}
+			alt=""
+			width="160"
+			height="160"
+			loading="lazy"
+			className={`${size} shrink-0 rounded-lg bg-white object-contain ring-1 ring-white/15 ${className}`}
+		/>
+	) : null;
+
 // Page-width wrapper used by every section.
 export const Container = ({ className = '', children }) => (
 	<div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>
 );
 
-// A titled page section. `eyebrow` is the small label above the title.
-export const Section = ({ id, eyebrow, title, action, className = '', children }) => (
-	<section id={id} className={`py-14 sm:py-20 ${className}`}>
+// A titled page section: icon heading on the left, optional link (e.g. "All 25 projects") on the right.
+export const Section = ({ id, icon, title, action, className = '', children }) => (
+	<section id={id} className={`scroll-mt-20 py-12 sm:py-16 ${className}`}>
 		<Container>
-			{(title || eyebrow) && (
-				<div className="mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-4">
-					<div>
-						{eyebrow && (
-							<p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-indigo-300/90">
-								{eyebrow}
-							</p>
-						)}
-						{title && (
-							<h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-tight text-slate-50">
-								{title}
-							</h2>
-						)}
-					</div>
+			{title && (
+				<div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+					<IconHeading icon={icon} className="">
+						{title}
+					</IconHeading>
 					{action}
 				</div>
 			)}

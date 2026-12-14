@@ -88,13 +88,18 @@ export const vrLocomotionData = {
             },
             {
                 id: 2,
-                name: 'Bachelor Degree Thesis Documents',
-                url: 'https://drive.google.com/drive/folders/1dcRdWIGYduhs0uA7kBf8RuTSOvqn_t8B?usp=sharing'
+                name: 'Thesis Document',
+                url: 'https://drive.google.com/file/d/192Tr0xyf0VZ-t1fR2DG1v0fAXGDa55Ns/view?usp=sharing'
             },
             {
                 id: 3,
+                name: 'Thesis Presentation Slides',
+                url: 'https://drive.google.com/file/d/1axVOE93FXMX0g8TGMnzWTQ4URV47VeI-/view?usp=sharing'
+            },
+            {
+                id: 4,
                 name: 'Internship Completion Certificate',
-                url: 'https://drive.google.com/drive/folders/138wzuj1raJX7pOgcXlUFha3XFGRLdiM8?usp=sharing'
+                url: 'https://drive.google.com/file/d/1DMTig1rJikueTTTvQ2a9tWE3hj_dGfzc/view?usp=sharing'
             }
         ]
 	}

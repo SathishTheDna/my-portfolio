@@ -1,23 +1,41 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { FiArrowLeft, FiBriefcase, FiCalendar } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { getPreviousPath } from '../ScrollToTop';
 import { findProjectOrigins } from '../../data/experience';
 import SingleProjectContext from '../../context/SingleProjectContext';
+
+// Where the back link goes depends on where the reader came from.
+// Came from one of these pages: go back there (keeping the scroll position).
+// Landed directly (Google, LinkedIn, a shared link) or came from another project: open the full list.
+const backTargets = {
+	'/projects': 'Back to projects',
+	'/': 'Back to home',
+	'/experience': 'Back to experience',
+};
+
+const backClass = 'inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white';
 
 const ProjectSingleHeader = () => {
 	const { singleProjectData } = useContext(SingleProjectContext);
 	const { title, timeline, tags } = singleProjectData.ProjectHeader;
 	const origins = findProjectOrigins(singleProjectData.ProjectId);
 	const tagList = tags ? tags.split(',').map((t) => t.trim()).filter(Boolean) : [];
+	const { pathname } = useLocation();
+	const navigate = useNavigate();
+	const [backLabel] = useState(() => backTargets[getPreviousPath(pathname)]);
 
 	return (
 		<header className="animate-fade-up">
-			<Link
-				to="/projects"
-				className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white"
-			>
-				<FiArrowLeft aria-hidden="true" /> All projects
-			</Link>
+			{backLabel ? (
+				<button type="button" onClick={() => navigate(-1)} className={backClass}>
+					<FiArrowLeft aria-hidden="true" /> {backLabel}
+				</button>
+			) : (
+				<Link to="/projects" className={backClass}>
+					<FiArrowLeft aria-hidden="true" /> All projects
+				</Link>
+			)}
 
 			<h1 className="mt-6 max-w-4xl text-3xl sm:text-5xl font-semibold leading-tight tracking-tight text-slate-50">
 				{title}

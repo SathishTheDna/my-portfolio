@@ -71,6 +71,12 @@ export const vrHandKeypadData = {
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
-		ExternalLinks: []
+		ExternalLinks: [
+			{
+				id: 1,
+				name: 'Internship Completion Certificate',
+				url: 'https://drive.google.com/file/d/1DMTig1rJikueTTTvQ2a9tWE3hj_dGfzc/view?usp=sharing'
+			}
+		]
 	}
 }

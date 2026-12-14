@@ -1,27 +1,13 @@
 import { Link } from 'react-router-dom';
-import { FiBookOpen, FiBriefcase, FiExternalLink, FiGlobe, FiMapPin } from 'react-icons/fi';
-import {
-	educationData,
-	experienceData,
-	languagesData,
-	formatDuration,
-	formatRange,
-} from '../data/experience';
+import { FiBookOpen, FiBriefcase, FiExternalLink, FiFileText, FiMapPin } from 'react-icons/fi';
+import { educationData, experienceData, formatDuration, formatRange } from '../data/experience';
 import { projectsData } from '../data/projects';
-import { Container } from '../components/ui';
+import { Container, IconHeading, OrgLogo } from '../components/ui';
 import usePageMeta from '../hooks/usePageMeta';
 import { EXPERIENCE_DESCRIPTION } from '../data/seo';
+import { DocLink } from '../components/shared/DocumentViewer';
 
 const projectById = Object.fromEntries(projectsData.map((p) => [p.id, p]));
-
-const SectionTitle = ({ icon, children }) => (
-	<h2 className="mb-8 flex items-center gap-3 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50">
-		<span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-200 ring-1 ring-inset ring-indigo-400/30">
-			{icon}
-		</span>
-		{children}
-	</h2>
-);
 
 const LinkedProjects = ({ ids, title = 'Projects' }) => {
 	const projects = ids.map((id) => projectById[id]).filter(Boolean);
@@ -45,9 +31,7 @@ const LinkedProjects = ({ ids, title = 'Projects' }) => {
 								className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
 							/>
 						</div>
-						<p className="px-3 py-2.5 text-sm leading-snug text-slate-300 group-hover:text-white">
-							{project.title}
-						</p>
+						<p className="px-3 py-2.5 text-sm leading-snug text-slate-300 group-hover:text-white">{project.title}</p>
 					</Link>
 				))}
 			</div>
@@ -85,11 +69,24 @@ const Role = ({ role, nested }) => (
 			)}
 		</div>
 		<DateLine start={role.start} end={role.end} extra={role.type} />
+		{role.certificate && (
+			<DocLink
+				url={role.certificate.url}
+				title={role.certificate.name}
+				className="mt-2 inline-flex items-center gap-1.5 text-sm text-indigo-300 underline-offset-4 hover:text-indigo-200 hover:underline"
+			>
+				<FiFileText className="h-4 w-4" />
+				{role.certificate.name}
+			</DocLink>
+		)}
 		<Paragraphs items={role.summary} />
 		{role.highlights && (
 			<ol className="mt-5 grid gap-3 sm:grid-cols-2">
 				{role.highlights.map((item) => (
-					<li key={item.title} className="rounded-xl border border-white/10 bg-white/[0.02] p-4 leading-relaxed text-slate-300">
+					<li
+						key={item.title}
+						className="rounded-xl border border-white/10 bg-white/[0.02] p-4 leading-relaxed text-slate-300"
+					>
 						<span className="block font-medium text-slate-100">{item.title}</span>
 						<span className="mt-1 block text-[0.95rem]">{item.text}</span>
 					</li>
@@ -109,42 +106,46 @@ const TimelineItem = ({ id, children }) => (
 	</li>
 );
 
-const Heading = ({ title, website, subtitle }) => (
-	<div className="mb-5">
-		<p className="text-xl sm:text-2xl font-semibold text-slate-50">
-			{website ? (
-				<a
-					href={website}
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label={`${title} website (opens in a new tab)`}
-					className="inline-flex items-center gap-2 hover:text-indigo-200"
-				>
-					{title}
-					<FiExternalLink className="text-base opacity-60" />
-				</a>
-			) : (
-				title
-			)}
-		</p>
-		{subtitle && <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-400">{subtitle}</p>}
+const Heading = ({ title, website, logo, subtitle }) => (
+	<div className="mb-5 flex items-center gap-4">
+		<OrgLogo src={logo} size="h-12 w-12 sm:h-14 sm:w-14" />
+		<div>
+			<p className="text-xl sm:text-2xl font-semibold text-slate-50">
+				{website ? (
+					<a
+						href={website}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`${title} website (opens in a new tab)`}
+						className="inline-flex items-center gap-2 hover:text-indigo-200"
+					>
+						{title}
+						<FiExternalLink className="text-base opacity-60" />
+					</a>
+				) : (
+					title
+				)}
+			</p>
+			{subtitle && <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-400">{subtitle}</p>}
+		</div>
 	</div>
 );
 
 const Experience = () => {
-	usePageMeta({ title: 'Experience', description: EXPERIENCE_DESCRIPTION, path: 'experience' });
+	usePageMeta({
+		title: 'Experience',
+		description: EXPERIENCE_DESCRIPTION,
+		path: 'experience',
+	});
 
 	return (
 		<Container className="pt-10 sm:pt-14 pb-10">
 			<header className="mb-12 animate-fade-up">
-				<p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-indigo-300/90">Career</p>
-				<h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight text-slate-50">
-					Experience &amp; Education
-				</h1>
+				<h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-50">Experience</h1>
 			</header>
 
 			<section>
-				<SectionTitle icon={<FiBriefcase />}>Experience</SectionTitle>
+				<IconHeading icon={<FiBriefcase />}>Work Experience</IconHeading>
 				<ol>
 					{experienceData.map((company) => {
 						const first = company.roles[company.roles.length - 1];
@@ -155,6 +156,7 @@ const Experience = () => {
 								<Heading
 									title={company.company}
 									website={company.website}
+									logo={company.logo}
 									subtitle={
 										<>
 											<FiMapPin className="shrink-0" />
@@ -172,14 +174,15 @@ const Experience = () => {
 				</ol>
 			</section>
 
-			<section className="mt-16 sm:mt-20">
-				<SectionTitle icon={<FiBookOpen />}>Education</SectionTitle>
+			<section id="education" className="mt-16 sm:mt-20 scroll-mt-28">
+				<IconHeading icon={<FiBookOpen />}>Education</IconHeading>
 				<ol>
 					{educationData.map((edu) => (
 						<TimelineItem key={edu.id} id={edu.id}>
 							<Heading
 								title={edu.school}
 								website={edu.website}
+								logo={edu.logo}
 								subtitle={
 									<>
 										<FiMapPin className="shrink-0" />
@@ -196,16 +199,15 @@ const Experience = () => {
 								<p className="mt-3 text-slate-300">
 									<span className="font-medium text-slate-100">Thesis:</span>{' '}
 									{edu.thesisUrl ? (
-										<a
-											href={edu.thesisUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-											aria-label={`${edu.thesis}, thesis document (opens in a new tab)`}
+										<DocLink
+											url={edu.thesisUrl}
+											title={`Thesis: ${edu.thesis}`}
+											ariaLabel={`${edu.thesis}, open the thesis document`}
 											className="underline decoration-indigo-400/60 underline-offset-4 hover:text-white"
 										>
 											{edu.thesis}
-											<FiExternalLink className="ml-1 inline h-4 w-4 align-[-2px] opacity-70" />
-										</a>
+											<FiFileText className="ml-1 inline h-4 w-4 align-[-2px] opacity-70" />
+										</DocLink>
 									) : (
 										edu.thesis
 									)}
@@ -218,18 +220,6 @@ const Experience = () => {
 						</TimelineItem>
 					))}
 				</ol>
-			</section>
-
-			<section id="languages" className="mt-16 sm:mt-20 scroll-mt-28">
-				<SectionTitle icon={<FiGlobe />}>Languages</SectionTitle>
-				<ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-					{languagesData.map((lang) => (
-						<li key={lang.name} className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
-							<p className="text-lg font-medium text-slate-50">{lang.name}</p>
-							<p className="mt-0.5 text-sm text-slate-400">{lang.level}</p>
-						</li>
-					))}
-				</ul>
 			</section>
 		</Container>
 	);

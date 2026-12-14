@@ -4,12 +4,13 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { profile } from '../../data/profile';
 import { Container } from '../ui';
 
-// Home sections are linked with a hash; Projects and Experience are their own pages.
+// Every menu item is a page, so a click always opens a page (never scrolls within one).
+// Home holds the overview (About, Work Experience, Education, Languages, Featured Projects, Skills).
+// The Experience and Projects pages hold the depth.
 const navItems = [
-	{ label: 'About', to: '/#about' },
-	{ label: 'Experience', to: '/experience', page: true },
-	{ label: 'Projects', to: '/projects', page: true },
-	{ label: 'Skills', to: '/#skills' },
+	{ label: 'Home', to: '/', end: true },
+	{ label: 'Experience', to: '/experience' },
+	{ label: 'Projects', to: '/projects' },
 ];
 
 const linkClass = (active) =>
@@ -17,16 +18,12 @@ const linkClass = (active) =>
 		active ? 'text-white bg-white/[0.07]' : 'text-slate-300 hover:text-white hover:bg-white/[0.05]'
 	}`;
 
-const NavItem = ({ item, onClick }) =>
-	item.page ? (
-		<NavLink to={item.to} onClick={onClick} className={({ isActive }) => linkClass(isActive)}>
-			{item.label}
-		</NavLink>
-	) : (
-		<Link to={item.to} onClick={onClick} className={linkClass(false)}>
-			{item.label}
-		</Link>
-	);
+// NavLink keeps Projects highlighted on a single project page too (/projects/...).
+const NavItem = ({ item, onClick }) => (
+	<NavLink to={item.to} end={item.end} onClick={onClick} className={({ isActive }) => linkClass(isActive)}>
+		{item.label}
+	</NavLink>
+);
 
 const AppHeader = () => {
 	const [open, setOpen] = useState(false);

@@ -79,7 +79,7 @@ export const emergencySearchDroneData = {
             {
                 id: 1,
                 name: 'Cisco thingQbator Certificate',
-                url: 'https://drive.google.com/drive/folders/1Tarfjzbklv95NnfM1i37UV1w71RnjO0a?usp=sharing'
+                url: 'https://drive.google.com/file/d/1EgtCl0Qzpl4DT2Q6130MyGCSZ8GIHuYZ/view?usp=sharing'
             }
         ]
 	}

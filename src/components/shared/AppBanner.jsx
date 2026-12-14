@@ -1,18 +1,10 @@
 import { MapPinIcon } from '@heroicons/react/24/solid';
 import { FiArrowRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { contactLinks, profile } from '../../data/profile';
-import { projectsData } from '../../data/projects';
 import profileImage from '../../images/my-pic.png';
 import { ButtonLink, Container } from '../ui';
 
 const contactIcons = { linkedin: FiLinkedin, github: FiGithub, email: FiMail };
-
-// Quick facts drawn from the rest of the site.
-const stats = [
-	{ value: '6+', label: 'years of experience' },
-	{ value: String(projectsData.length), label: 'projects' },
-	{ value: '1', label: 'research publication' },
-];
 
 const [firstName, ...familyParts] = profile.name.split(' ');
 const familyName = familyParts.join(' ');
@@ -34,11 +26,12 @@ const AppBanner = () => (
 				</p>
 
 				<div className="mt-8 flex flex-wrap items-center gap-3">
-					<ButtonLink to="/projects">
-						View projects <FiArrowRight aria-hidden="true" />
+					{/* Same order as the top menu: Experience, then Projects. */}
+					<ButtonLink to="/experience">
+						View experience <FiArrowRight aria-hidden="true" />
 					</ButtonLink>
-					<ButtonLink to="/experience" variant="secondary">
-						Experience
+					<ButtonLink to="/projects" variant="secondary">
+						Projects
 					</ButtonLink>
 					<div className="flex items-center gap-1 sm:ml-2">
 						{contactLinks.map((link) => {
@@ -59,15 +52,6 @@ const AppBanner = () => (
 						})}
 					</div>
 				</div>
-
-				<ul className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
-					{stats.map((stat) => (
-						<li key={stat.label}>
-							<p className="text-2xl sm:text-3xl font-semibold text-slate-50">{stat.value}</p>
-							<p className="mt-1 text-xs sm:text-sm text-slate-400">{stat.label}</p>
-						</li>
-					))}
-				</ul>
 			</div>
 
 			<div className="relative order-first mx-0 w-32 sm:w-44 lg:order-none lg:mx-auto lg:w-80 animate-fade-up [animation-delay:150ms]">

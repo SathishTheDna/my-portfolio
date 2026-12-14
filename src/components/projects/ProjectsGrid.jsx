@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { FiSearch } from 'react-icons/fi';
+import { FiGrid, FiSearch } from 'react-icons/fi';
 import ProjectSingle from './ProjectSingle';
 import { ProjectsContext } from '../../context/ProjectsContext';
 import { ArrowLink, Section } from '../ui';
@@ -30,7 +30,7 @@ const ProjectsGrid = ({ showAll }) => {
 		return (
 			<Section
 				id="projects"
-				eyebrow="Selected work"
+				icon={<FiGrid />}
 				title="Featured Projects"
 				action={<ArrowLink to="/projects">All {projects.length} projects</ArrowLink>}
 			>
@@ -43,8 +43,7 @@ const ProjectsGrid = ({ showAll }) => {
 		<Section className="pt-10 sm:pt-14">
 			<div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
 				<div>
-					<p className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-indigo-300/90">Portfolio</p>
-					<h1 className="mt-2 text-3xl sm:text-5xl font-semibold tracking-tight text-slate-50">Projects</h1>
+					<h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-slate-50">Projects</h1>
 					<p className="mt-3 text-slate-400">
 						{projects.length} projects across AI, XR, IoT and full-stack software.
 					</p>

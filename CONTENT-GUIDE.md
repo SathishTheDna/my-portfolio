@@ -9,11 +9,11 @@ All content is plain JavaScript data or JSX text. There is no CMS or database.
 | Content | File | Notes |
 |---|---|---|
 | Name, headline, location and contact links | `src/data/profile.js` | `profile` (name, title "Software Engineer · AI and XR", location) and `contactLinks` (LinkedIn, GitHub, email). |
-| About Me | `src/components/about/AboutMe.jsx` | The `paragraphs` list: six paragraphs of plain text, shown on the Home page. |
+| About Me | `src/components/about/AboutMe.jsx` | `lead`: the short lines in the left column. `sections`: the right column, each `{ title, text }`, where `text` is one paragraph or a list of paragraphs. `**double asterisks**` mark highlighted words. Shown on the Home page. |
 | Search descriptions | `src/data/seo.js` | Short descriptions used by search engines and link previews. |
-| Work experience | `src/data/experience.js` → `experienceData` | One entry per company, with one or more roles. |
-| Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis and linked projects. |
-| Spoken languages | `src/data/experience.js` → `languagesData` | Name and proficiency level. |
+| Work experience | `src/data/experience.js` → `experienceData` | One entry per company, with one or more roles. `logo` is a square image in `src/images/logos/`. A role can have `certificate: { name, url }` (a Google Drive file link), such as an internship certificate. |
+| Education | `src/data/experience.js` → `educationData` | Degree, grade, thesis, linked projects and `logo`. |
+| Spoken languages | `src/data/experience.js` → `languagesData` | Name, CEFR level (A1–C2) or Native, and a short label. Optional `certificate: { name, url }` (a Google Drive file link). Don't name a mother tongue. |
 | Skills | `src/data/skills.js` → `skillsData` | Grouped skill categories. Ignore the `icon` fields. |
 | Project list | `src/data/projects.js` | One card per project, in display order. |
 | Project details | `src/data/projectsData/*-data.js` | One file per project, registered in `src/data/projectsDatas.js`. |
@@ -39,7 +39,7 @@ The build (`npm run build`) also pre-renders every page into static HTML and wri
 
 - `school`, `website`, `location`, `degree`, `start`, `end`.
 - `grade`: the final grade, e.g. "CGPA 8.87 / 10.0".
-- `thesis`: the exact, official thesis title. `thesisUrl` links to the thesis documents.
+- `thesis`: the exact, official thesis title. `thesisUrl` is the Google Drive link to the thesis document.
 - `summary[]`: a short description of the programme.
 - `projectGroups[]`: projects done during the degree, as project ids.
 
@@ -68,7 +68,7 @@ Each detail file in `src/data/projectsData/` exports one object:
   - `Findings:` (optional) what was learned;
   - `Outcome:` the result;
   - `Publication:` or `Thesis:` (optional) a formal reference.
-- `ProjectInfo.ExternalLinks[]`: useful links, `{ name, url }`, such as demos, documents and publications.
+- `ProjectInfo.ExternalLinks[]`: useful links, `{ name, url }`, such as demos, documents and publications. Links to single Google Drive files (`drive.google.com/file/d/…`) open in the site's document viewer; documents are kept on Drive, not in this public repo.
 
 ## Notes for reuse
 

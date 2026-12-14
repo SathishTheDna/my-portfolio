@@ -6,4 +6,4 @@ export const PROJECTS_DESCRIPTION =
 	'Projects by Sathish Raja Bommannan: AI platforms, LLM and RAG tools, VR and AR applications, IoT prototypes and published research.';
 
 export const EXPERIENCE_DESCRIPTION =
-	'Experience, education and languages of Sathish Raja Bommannan, software engineer in AI and XR based in Bergen, Norway.';
+	'Work experience and education of Sathish Raja Bommannan, software engineer in AI and XR based in Bergen, Norway.';

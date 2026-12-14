@@ -25,10 +25,18 @@ process.env.NODE_ENV = 'production';
 // --- Let Node load the app's source: JSX, ES modules, and asset imports -------------------
 
 const manifest = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, 'asset-manifest.json'), 'utf8')).files;
+// Images under 10 KB are inlined by the build as data URLs (CRA's IMAGE_INLINE_SIZE_LIMIT),
+// so they have no built file: inline them the same way here.
+const INLINE_LIMIT = 10000;
+const mimeTypes = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 const assetUrl = (file) => {
 	const url = manifest[`static/media/${path.basename(file)}`];
-	if (!url) throw new Error(`No built file found for ${path.relative(ROOT, file)}`);
-	return url;
+	if (url) return url;
+	const mime = mimeTypes[path.extname(file).toLowerCase()];
+	if (mime && fs.statSync(file).size < INLINE_LIMIT) {
+		return `data:${mime};base64,${fs.readFileSync(file).toString('base64')}`;
+	}
+	throw new Error(`No built file found for ${path.relative(ROOT, file)}`);
 };
 
 const compile = (module, filename) => {

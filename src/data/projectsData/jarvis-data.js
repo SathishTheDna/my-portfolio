@@ -82,8 +82,18 @@ export const jarvisData = {
 			},
 			{
 				id: 2,
-				name: 'Jarvis Pitch Slides',
-				url: 'https://drive.google.com/drive/folders/1JQYzdSY9SjsmYe52bRvD2ShWyRQUsYKy?usp=sharing'
+				name: 'Slide: Meet Jarvis',
+				url: 'https://drive.google.com/file/d/16PphIrpj1MfgCkv_tBpbULtSGRphi-KG/view?usp=sharing'
+			},
+			{
+				id: 3,
+				name: 'Slide: Jarvis Architecture',
+				url: 'https://drive.google.com/file/d/1KtjV49P4hwNRss-Hx9JT5HQpQGwtUmu3/view?usp=sharing'
+			},
+			{
+				id: 4,
+				name: 'Slide: Beyond Microsoft 365 Copilot',
+				url: 'https://drive.google.com/file/d/1sSP7LmcLxo9uTi83PpZDOdAIttDEXNFm/view?usp=sharing'
 			}
 		]
 	}

@@ -71,6 +71,12 @@ export const manomotionShowcaseData = {
 			}
 		],
 		ExternalLinksHeading: 'Useful Links',
-		ExternalLinks: []
+		ExternalLinks: [
+			{
+				id: 1,
+				name: 'Internship Completion Certificate',
+				url: 'https://drive.google.com/file/d/1QWmCdDqo_--UidhnzJXd9lKji3j1f0vm/view?usp=sharing'
+			}
+		]
 	}
 }

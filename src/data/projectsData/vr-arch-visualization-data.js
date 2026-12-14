@@ -63,7 +63,7 @@ export const vrArchVizData = {
             {
                 id: 1,
                 name: 'Internship Completion Certificate',
-                url: 'https://drive.google.com/drive/folders/1zSK_ZAPVaOsX0KPjkdLixhvUz424JiMx'
+                url: 'https://drive.google.com/file/d/14slPKimp-Pmo7-03GF90lpv1uFO6ex_m/view?usp=sharing'
             }
         ]
 	}

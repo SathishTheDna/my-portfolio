@@ -1,3 +1,8 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Avoid a single word left alone on the last line of a paragraph. */
+p {
+	text-wrap: pretty;
+}

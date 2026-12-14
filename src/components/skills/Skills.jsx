@@ -1,3 +1,4 @@
+import { FiCpu } from 'react-icons/fi';
 import { skillsData } from '../../data/skills';
 import { Card, Chip, Section } from '../ui';
 
@@ -20,7 +21,7 @@ const isWide = (category) =>
 	(flatIds.length % 2 === 1 && category.id === flatIds[flatIds.length - 1]);
 
 const Skills = () => (
-	<Section id="skills" eyebrow="Toolbox" title="Skills">
+	<Section id="skills" icon={<FiCpu />} title="Skills">
 		<div className="grid gap-5 md:grid-cols-2">
 			{ordered.map((category) => (
 				<Card

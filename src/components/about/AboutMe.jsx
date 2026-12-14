@@ -1,28 +1,77 @@
 // The About Me text shown on the Home page. See CONTENT-GUIDE.md at the repository root.
+import { FiCompass } from 'react-icons/fi';
 import { Section } from '../ui';
 
-const paragraphs = [
-	"I'm a software engineer with 6+ years of experience, now focused on using AI to solve real business problems and leading AI initiatives. I start with the problem, not the ticket: what the business does, who its clients are, and how the work will improve their day-to-day.",
-	"Before I build, I look at the bigger picture: the company's goals, where the market is going and what competitors are doing. I weigh all of that in every decision, from the overall direction down to a single small feature, and take the initiative to act on it.",
-	"My background is in hands-on engineering, from AI and full-stack software to immersive VR, and my projects show the details. I still write code, design the architecture and work through the hard technical problems. AI now speeds up much of that work, which gives me room for the higher-level decisions too: what to build and why, and leading the way there. I'm not tied to one kind of problem. I learn fast, stay open to change, and take on whatever matters most.",
-	"I see AI as trading a small car for a Ferrari: the destination hasn't changed, but the driver now carries more responsibility. I decide where we are going and the checkpoints along the way, speed up where the road is clear, slow down where it isn't, and review and stand behind every result. I train my mind for this new kind of work the way I train my body for a new sport. I read a lot, build mental models and reflect on how I think, so I keep reimagining my own workflow as AI gets better.",
-	"I work closely with teams, mentor developers and lead projects end to end. I ask questions early, raise concerns when I see them and speak up when something needs to change, which brings clarity to the whole team. I deliver on what I promise, with courage, craftsmanship and an old-school work ethic.",
-	"Outside work, I play badminton actively and train regularly. I used to be a regular archer and archery instructor, competing in national and regional championships and winning several medals. These days I go to archery now and then, and I love hiking and exploring nature in Norway.",
+// Left column: short lead lines, each shown as its own paragraph.
+const lead = [
+	"I'm a Software Engineer with 6+ years of experience, focused on Applied AI that brings tangible business value.",
+	'I treat myself as a one-person company providing a service to the company I work for, and I seek domain and industry knowledge as much as technical depth.',
+	"I make decisions keeping leadership's direction, clients, and competitors in mind, right from system architecture down to a single feature.",
 ];
 
+// Right column: titled blocks. `text` is one paragraph, or a list of paragraphs.
+// A block with empty text shows only its title. Wrap words in **double asterisks** to highlight them.
+const sections = [
+	{
+		title: 'How I Approach AI',
+		text: 'My motto since I began my career has always been to **redefine how humans interact with computers**. Earlier, I saw XR redefining the physical interface, and now I see AI redefining the cognitive interface. Both help me chase the same goal.',
+	},
+	{
+		title: 'How I Build',
+		text: [
+			// Breadth
+			"I'm not tied to any one tech stack. I pick what fits the problem, whether that's .NET, React, or something I haven't used before. With every stack I work on, I keep building my depth and understanding, which helps me in the next project. With AI in my daily workflow, picking up a new technology has become much easier.",
+			// Depth
+			'My experience with XR taught me to respect every millisecond. When performance matters, I go right down to the hardware level, be it CPU and GPU load, memory bandwidth or latency. But I never build more than what the problem needs. If the goal is 10 miles away, I walk 10, not 20.',
+			// Building with AI
+			'For me, building with AI is like trading a small car for a Ferrari. The destination is the same, but the speed brings more responsibility. I set the checkpoints, and I make sure I meet them by slowing down or speeding up when necessary, and I take full accountability for what I ship.',
+		],
+	},
+	{
+		title: 'What I Bring to a Team',
+		text: [
+			"I love hiking and archery. Archery taught me the difference between a thought and thinking. Thoughts and distractions will come. I don't get pulled into thinking about them. I just stay focused on the task in front of me. That gave me mental toughness. Hiking Norway's steep trails taught me never to quit when the going gets tough. I look within and take the next step. That gave me resilience and pain tolerance. That toughness and resilience comes with me to work.",
+			"I lead work end to end. I'm known for my structured way of working. I document all the work on one canvas, so every stakeholder can keep track and everyone stays on the same page. I don't like to stay in a box. I love working with people across departments and disciplines. When I see a real risk, an inefficiency or a problem in the organization, I raise it boldly and early with the right people, so either we align or we fix it before it costs us.",
+		],
+	},
+];
+
+// Keeps the last three words together, so a paragraph never ends with one or two words on their own line.
+const keepEndTogether = (text) => text.replace(/ (\S+) (\S+)$/, '\u00a0$1\u00a0$2');
+
+// Turns **marked** words into highlighted text.
+const withHighlights = (text) =>
+	keepEndTogether(text).split(/\*\*(.+?)\*\*/).map((part, i) =>
+		i % 2 ? (
+			<strong key={i} className="font-semibold text-indigo-200">
+				{part}
+			</strong>
+		) : (
+			part
+		)
+	);
+
 const AboutMe = () => {
-	const [lead, ...rest] = paragraphs;
 	return (
-		<Section id="about" eyebrow="About" title="About Me">
+		<Section id="about" icon={<FiCompass />} title="About Me">
 			<div className="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-				<p className="text-xl sm:text-2xl leading-relaxed text-slate-100 lg:sticky lg:top-28 lg:self-start">
-					{lead}
-				</p>
-				<div className="space-y-5">
-					{rest.map((text) => (
-						<p key={text} className="text-base sm:text-lg leading-relaxed text-slate-300">
-							{text}
+				<div className="space-y-5 lg:sticky lg:top-28 lg:self-start">
+					{lead.map((text) => (
+						<p key={text} className="text-xl sm:text-2xl leading-relaxed text-slate-100">
+							{keepEndTogether(text)}
 						</p>
+					))}
+				</div>
+				<div className="space-y-10">
+					{sections.map((section) => (
+						<div key={section.title}>
+							<h3 className="text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-indigo-300/90">{section.title}</h3>
+							{[].concat(section.text || []).map((text) => (
+								<p key={text} className="mt-3 text-base sm:text-lg leading-relaxed text-slate-300">
+									{withHighlights(text)}
+								</p>
+							))}
+						</div>
 					))}
 				</div>
 			</div>

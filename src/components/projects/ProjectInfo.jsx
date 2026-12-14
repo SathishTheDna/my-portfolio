@@ -1,7 +1,7 @@
 import { useContext } from 'react';
-import { FiArrowUpRight } from 'react-icons/fi';
 import SingleProjectContext from '../../context/SingleProjectContext';
 import { Card, Chip } from '../ui';
+import { DocLink, LinkIcon } from '../shared/DocumentViewer';
 
 // Project details are plain strings that start with a label, such as "At a Glance:",
 // "What I did:", "1. Title: text" or "Outcome:". This turns them into typed blocks
@@ -155,15 +155,17 @@ const ProjectInfo = () => {
 						<ul className="mt-4 space-y-2">
 							{links.map((link) => (
 								<li key={link.id}>
-									<a
-										href={link.url}
-										target="_blank"
-										rel="noopener noreferrer"
+									<DocLink
+										url={link.url}
+										title={link.name}
 										className="group flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-slate-200 transition hover:border-indigo-400/40 hover:bg-white/[0.06] hover:text-white"
 									>
 										<span>{link.name}</span>
-										<FiArrowUpRight className="shrink-0 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-indigo-300" />
-									</a>
+										<LinkIcon
+											url={link.url}
+											className="shrink-0 text-slate-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-indigo-300"
+										/>
+									</DocLink>
 								</li>
 							))}
 						</ul>

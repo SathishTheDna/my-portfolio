@@ -2,12 +2,23 @@
 // Each role lists project ids, and each degree lists groups of project ids, (from projects.js) it links to.
 // Project pages use findProjectOrigins() to link back here.
 // Text follows LinkedIn. summary is a list of paragraphs; highlights are optional titled points.
-// Dates use 'Mon YYYY'; end: null means Present.
+// certificate ({ name, url }, optional) is a Google Drive file shown in the site's document viewer.
+// Dates use 'Mon YYYY'; end: null means Present. logo is a square image shown next to the name.
 // See CONTENT-GUIDE.md at the repository root for where all portfolio content lives.
+
+// Logos: square 160px tiles on white, taken from each organisation's own website (Dec 2026).
+import amritaLogo from '../images/logos/amrita.png';
+import breachLogo from '../images/logos/breach.png';
+import focuzArLogo from '../images/logos/focuz-ar.png';
+import ludensoLogo from '../images/logos/ludenso.png';
+import manomotionLogo from '../images/logos/manomotion.png';
+import mountVisualLogo from '../images/logos/mount-visual.png';
+import viscoLogo from '../images/logos/visco.png';
 
 export const experienceData = [
 	{
 		id: 'visco',
+		logo: viscoLogo,
 		company: 'Visco',
 		website: 'https://visco.no',
 		location: 'Bergen, Norway',
@@ -53,6 +64,7 @@ export const experienceData = [
 	},
 	{
 		id: 'mount-visual',
+		logo: mountVisualLogo,
 		company: 'Mount Visual',
 		website: 'https://www.mountvisual.no',
 		location: 'Bergen, Norway',
@@ -78,6 +90,7 @@ export const experienceData = [
 	},
 	{
 		id: 'breach',
+		logo: breachLogo,
 		company: 'Breach',
 		website: 'https://breachvr.com',
 		location: 'Trondheim, Norway',
@@ -108,11 +121,13 @@ export const experienceData = [
 					'Prototyped a VR Hand Keypad using a neural network model for intuitive interaction.',
 				],
 				projects: ['vr-locomotion-hand-tracking', 'vr-hand-keypad'],
+				certificate: { name: 'Internship Completion Certificate', url: 'https://drive.google.com/file/d/1DMTig1rJikueTTTvQ2a9tWE3hj_dGfzc/view?usp=sharing' },
 			},
 		],
 	},
 	{
 		id: 'manomotion',
+		logo: manomotionLogo,
 		company: 'ManoMotion',
 		website: 'https://www.manomotion.com',
 		location: 'Stockholm, Sweden',
@@ -138,11 +153,13 @@ export const experienceData = [
 					'Contributed to the Vuforia, Wikitude and AR Foundation add-on plugins for the ManoMotion Hand Gesture Recognition SDK.',
 				],
 				projects: ['manomotion-addon-plugins', 'manomotion-sdk-showcase'],
+				certificate: { name: 'Internship Completion Certificate', url: 'https://drive.google.com/file/d/1QWmCdDqo_--UidhnzJXd9lKji3j1f0vm/view?usp=sharing' },
 			},
 		],
 	},
 	{
 		id: 'ludenso',
+		logo: ludensoLogo,
 		company: 'Ludenso',
 		website: 'https://www.ludenso.com',
 		location: 'Oslo, Norway',
@@ -172,6 +189,7 @@ export const experienceData = [
 	},
 	{
 		id: 'focuz-ar',
+		logo: focuzArLogo,
 		company: 'Focuz AR',
 		website: 'https://www.focuzar.com',
 		location: 'Chennai, India',
@@ -185,6 +203,7 @@ export const experienceData = [
 					'Developed a VR architecture visualization app targeting the Lenovo Mirage Solo VR headset.',
 				],
 				projects: ['vr-architecture-visualization'],
+				certificate: { name: 'Internship Completion Certificate', url: 'https://drive.google.com/file/d/14slPKimp-Pmo7-03GF90lpv1uFO6ex_m/view?usp=sharing' },
 			},
 		],
 	},
@@ -193,17 +212,19 @@ export const experienceData = [
 export const educationData = [
 	{
 		id: 'amrita',
+		logo: amritaLogo,
 		school: 'Amrita Vishwa Vidyapeetham',
 		website: 'https://www.amrita.edu',
 		location: 'Coimbatore, India',
 		degree: 'Bachelor of Technology, Computer Science and Engineering',
 		grade: 'CGPA 8.87 / 10.0',
 		thesis: 'Virtual Reality Locomotion using Oculus Quest Hand Tracking Technology',
-		thesisUrl: 'https://drive.google.com/drive/folders/1dcRdWIGYduhs0uA7kBf8RuTSOvqn_t8B?usp=sharing',
+		thesisUrl: 'https://drive.google.com/file/d/192Tr0xyf0VZ-t1fR2DG1v0fAXGDa55Ns/view?usp=sharing',
 		start: 'Jul 2016',
 		end: 'Jun 2020',
 		summary: [
 			'A four-year programme covering the core of computer science and engineering: programming, data structures and algorithms, operating systems, computer networks, databases and software engineering, built on mathematics for computing and hands-on lab work.',
+			'It also covered artificial intelligence, neural networks, digital image processing and computer vision, along with cybersecurity and cloud computing, laying an early foundation for my work in AI.',
 		],
 		projectGroups: [
 			{
@@ -232,14 +253,20 @@ const toMonthIndex = (date) => {
 };
 
 // Inclusive month count, formatted like "2 yrs 7 mos".
-// Spoken languages, in LinkedIn's proficiency terms.
+// Spoken languages. `level` is the CEFR scale (A1-C2, the European standard) or 'Native';
+// `label` says it in words. Don't name a mother tongue (the user's choice).
 export const languagesData = [
-	{ name: 'English', level: 'Full working proficiency' },
-	{ name: 'Norwegian', level: 'B1 (intermediate)' },
-	{ name: 'Tamil', level: 'Native or bilingual' },
-	{ name: 'Kannada', level: 'Native or bilingual' },
-	{ name: 'Telugu', level: 'Native or bilingual' },
-	{ name: 'Hindi', level: 'Elementary' },
+	{ name: 'English', level: 'C2', label: 'Proficient' },
+	{
+		name: 'Norwegian',
+		level: 'B1',
+		label: 'Intermediate',
+		certificate: { name: 'Norsk B1 certificate (Lingu)', url: 'https://drive.google.com/file/d/14TlGp7sL6qNJ_Kwuff0lJjRn17HDcRtl/view?usp=sharing' },
+	},
+	{ name: 'Tamil', level: 'Native', label: 'Fluent' },
+	{ name: 'Kannada', level: 'Native', label: 'Spoken only' },
+	{ name: 'Telugu', level: 'Native', label: 'Spoken only' },
+	{ name: 'Hindi', level: 'A1', label: 'Elementary' },
 ];
 
 export const formatDuration = (start, end) => {

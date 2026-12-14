@@ -88,8 +88,8 @@ export const gestureGloveData = {
             },
             {
                 id: 2,
-                name: 'Certificate and Documents',
-                url: 'https://drive.google.com/drive/folders/1HVtepCSkabNUFUkSdx7smFGBIIoIpSMe?usp=sharing'
+                name: 'Project Document',
+                url: 'https://drive.google.com/file/d/1K6qgMTzH4YHqVYqgWN_uM7gPUQ9bBUSX/view?usp=sharing'
             },
         ]
 	}
