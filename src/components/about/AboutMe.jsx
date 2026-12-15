@@ -4,17 +4,17 @@ import { Section } from '../ui';
 
 // Left column: short lead lines, each shown as its own paragraph.
 const lead = [
-	"I'm a Software Engineer with 6+ years of experience, focused on Applied AI that brings tangible business value.",
+	"I'm a Software Engineer with 6+ years of experience, focused on solving real-world problems and building Applied AI solutions that deliver tangible business value.",
 	'I treat myself as a one-person company providing a service to the company I work for, and I seek domain and industry knowledge as much as technical depth.',
-	"I make decisions keeping leadership's direction, clients, and competitors in mind, right from system architecture down to a single feature.",
+	"I make decisions keeping leadership's direction, client's needs, and competitors in mind, right from system architecture down to a single feature.",
 ];
 
 // Right column: titled blocks. `text` is one paragraph, or a list of paragraphs.
 // A block with empty text shows only its title. Wrap words in **double asterisks** to highlight them.
 const sections = [
 	{
-		title: 'How I Approach AI',
-		text: 'My motto since I began my career has always been to **redefine how humans interact with computers**. Earlier, I saw XR redefining the physical interface, and now I see AI redefining the cognitive interface. Both help me chase the same goal.',
+		title: 'How I Approach Technology',
+		text: 'My motto since I began my career has always been to **redefine how humans interact with computers**. I initially saw XR redefining the physical interface. Today, I see AI redefining the cognitive interface. Different technologies, but the same underlying ambition.',
 	},
 	{
 		title: 'How I Build',
@@ -30,8 +30,8 @@ const sections = [
 	{
 		title: 'What I Bring to a Team',
 		text: [
-			"I love hiking and archery. Archery taught me the difference between a thought and thinking. Thoughts and distractions will come. I don't get pulled into thinking about them. I just stay focused on the task in front of me. That gave me mental toughness. Hiking Norway's steep trails taught me never to quit when the going gets tough. I look within and take the next step. That gave me resilience and pain tolerance. That toughness and resilience comes with me to work.",
-			"I lead work end to end. I'm known for my structured way of working. I document all the work on one canvas, so every stakeholder can keep track and everyone stays on the same page. I don't like to stay in a box. I love working with people across departments and disciplines. When I see a real risk, an inefficiency or a problem in the organization, I raise it boldly and early with the right people, so either we align or we fix it before it costs us.",
+			"I love hiking and archery. Archery taught me the difference between a thought and thinking. Thoughts and distractions will come. I don't get pulled into thinking about them. I consciously bring my attention back to the task at hand instead of engaging with those thoughts. That built my mental toughness. Hiking Norway's steep trails taught me to keep pushing when things get tough. I look within and focus on the next step. It built my resilience and pain tolerance. I carry these qualities with me to work.",
+			"I lead work end to end. I'm known for my structured way of working. I document all the work on one canvas, so stakeholders can track progress and everyone stays on the same page. I don't like limiting myself to one box. I love working with people across departments and disciplines. When I spot a real risk, inefficiency or organizational problem, I raise it boldly and early with the right people. We either align or fix it before it costs us.",
 		],
 	},
 ];
