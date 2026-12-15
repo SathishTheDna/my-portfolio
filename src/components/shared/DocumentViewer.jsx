@@ -88,13 +88,14 @@ const Viewer = ({ title, fileId, url, onClose }) => {
 
 // A link that opens Drive files in the viewer and everything else in a new tab.
 // `title` names the document in the viewer header.
-export const DocLink = ({ url, title, className, ariaLabel, children }) => {
+// `tooltip` (optional) shows on hover, useful when the link is only an icon.
+export const DocLink = ({ url, title, className, ariaLabel, tooltip, children }) => {
 	const [open, setOpen] = useState(false);
 	const fileId = getDriveFileId(url);
 
 	if (!fileId) {
 		return (
-			<a href={url} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel} className={className}>
+			<a href={url} target="_blank" rel="noopener noreferrer" aria-label={ariaLabel} title={tooltip} className={className}>
 				{children}
 			</a>
 		);
@@ -112,6 +113,7 @@ export const DocLink = ({ url, title, className, ariaLabel, children }) => {
 				}}
 				aria-haspopup="dialog"
 				aria-label={ariaLabel}
+				title={tooltip}
 				className={className}
 			>
 				{children}

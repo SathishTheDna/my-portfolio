@@ -254,20 +254,20 @@ const toMonthIndex = (date) => {
 };
 
 // Inclusive month count, formatted like "2 yrs 7 mos".
-// Spoken languages. `level` is the CEFR scale (A1-C2, the European standard) or 'Native';
-// `label` says it in words. Don't name a mother tongue (the user's choice).
+// Spoken languages. `label` is a plain-word level (Fluent, Intermediate, Basic), with a middle dot
+// for extra detail. No CEFR scale except Norwegian's B1, which matches its certificate.
+// Don't name a mother tongue (the user's choice).
 export const languagesData = [
-	{ name: 'English', level: 'C2', label: 'Proficient' },
+	{ name: 'English', label: 'Fluent' },
 	{
 		name: 'Norwegian',
-		level: 'B1',
-		label: 'Intermediate',
+		label: 'Intermediate · B1',
 		certificate: { name: 'Norsk B1 certificate (Lingu)', url: 'https://drive.google.com/file/d/14TlGp7sL6qNJ_Kwuff0lJjRn17HDcRtl/view?usp=sharing' },
 	},
-	{ name: 'Tamil', level: 'Native', label: 'Fluent' },
-	{ name: 'Kannada', level: 'Native', label: 'Spoken only' },
-	{ name: 'Telugu', level: 'Native', label: 'Spoken only' },
-	{ name: 'Hindi', level: 'A1', label: 'Elementary' },
+	{ name: 'Tamil', label: 'Fluent' },
+	{ name: 'Kannada', label: 'Fluent · Only spoken' },
+	{ name: 'Telugu', label: 'Fluent · Only spoken' },
+	{ name: 'Hindi', label: 'Basic' },
 ];
 
 export const formatDuration = (start, end) => {
