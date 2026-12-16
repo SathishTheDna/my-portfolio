@@ -4,9 +4,9 @@ import { Section } from '../ui';
 
 // Left column: short lead lines, each shown as its own paragraph.
 const lead = [
-	"I'm a Software Engineer with 6+ years of experience, focused on solving real-world problems and building Applied AI solutions that deliver tangible business value.",
-	'I treat myself as a one-person company providing a service to the company I work for, and I seek domain and industry knowledge as much as technical depth.',
-	"I make decisions keeping leadership's direction, client's needs, and competitors in mind, right from system architecture down to a single feature.",
+	"I'm a Software Engineer with 6+ years of experience, focused on building solutions that create clear business value and reimagining workflows with Applied AI.",
+	'I naturally work like a one-person company providing a service to the company I work for, and I seek domain and industry knowledge as much as technical depth.',
+	"I make every decision with leadership's direction, clients' needs, and competitors in mind, be it a system architecture or a small feature.",
 ];
 
 // Right column: titled blocks. `text` is one paragraph, or a list of paragraphs.
@@ -14,15 +14,15 @@ const lead = [
 const sections = [
 	{
 		title: 'How I Approach Technology',
-		text: 'My motto since I began my career has always been to **redefine how humans interact with computers**. I initially saw XR redefining the physical interface. Today, I see AI redefining the cognitive interface. Different technologies, but the same underlying ambition.',
+		text: 'My motto since I began my career has always been to **redefine how humans interact with computers**. Earlier in my career, I saw XR redefining the physical interface. Now I see AI redefining the cognitive interface. Both help me chase the same goal.',
 	},
 	{
 		title: 'How I Build',
 		text: [
 			// Breadth
-			"I'm not tied to any one tech stack. I pick what fits the problem, whether that's .NET, React, or something I haven't used before. With every stack I work on, I keep building my depth and understanding, which helps me in the next project. With AI in my daily workflow, picking up a new technology has become much easier.",
+			"With AI in my daily workflow, picking up a new technology has become much easier. I'm not tied to any one tech stack. I pick what fits the problem, whether that's .NET, React, or something I haven't used before. With every stack I work on, I keep building my depth and understanding, which helps me in the next project.",
 			// Depth
-			'My experience with XR taught me to respect every millisecond. When performance matters, I go right down to the hardware level, be it CPU and GPU load, memory bandwidth or latency. But I never build more than what the problem needs. If the goal is 10 miles away, I walk 10, not 20.',
+			'My experience with XR taught me to respect every millisecond, as we have only 13.9 ms to render each frame. When performance matters, I go right down to the hardware level, be it CPU and GPU load, memory bandwidth or latency. But I never build more than what the problem needs. If the goal is 10 miles away, I walk 10, not 20.',
 			// Building with AI
 			'For me, building with AI is like trading a small car for a Ferrari. The destination is the same, but the speed brings more responsibility. I set the checkpoints, and I make sure I meet them by slowing down or speeding up when necessary, and I take full accountability for what I ship.',
 		],
