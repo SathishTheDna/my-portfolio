@@ -258,15 +258,15 @@ const toMonthIndex = (date) => {
 // for extra detail. No CEFR scale except Norwegian's B1, which matches its certificate.
 // Don't name a mother tongue (the user's choice).
 export const languagesData = [
-	{ name: 'English', label: 'Fluent' },
+	{ name: 'English', label: 'Full professional' },
 	{
 		name: 'Norwegian',
 		label: 'Intermediate · B1',
 		certificate: { name: 'Norsk B1 certificate (Lingu)', url: 'https://drive.google.com/file/d/14TlGp7sL6qNJ_Kwuff0lJjRn17HDcRtl/view?usp=sharing' },
 	},
-	{ name: 'Tamil', label: 'Fluent' },
-	{ name: 'Kannada', label: 'Fluent · Only spoken' },
-	{ name: 'Telugu', label: 'Fluent · Only spoken' },
+	{ name: 'Tamil', label: 'Native' },
+	{ name: 'Kannada', label: 'Native · Spoken only' },
+	{ name: 'Telugu', label: 'Native · Spoken only' },
 	{ name: 'Hindi', label: 'Basic' },
 ];
 
