@@ -19,6 +19,14 @@ module.exports = {
 			},
 			colors: {
 				ink: '#070b14',
+				// Dusty (muted) indigo: used only for the gradients (name, logo, photo, page glows).
+				dusty: {
+					300: '#b0b4de',
+					400: '#8f95cf',
+					500: '#7c82c4',
+					600: '#5b60aa',
+					700: '#4b4f9e',
+				},
 				'primary-light': '#F7F8FC',
 				'secondary-light': '#FFFFFF',
 				'ternary-light': '#f6f7f8',

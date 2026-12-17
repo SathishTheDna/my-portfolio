@@ -55,8 +55,8 @@ const AppBanner = () => (
 			</div>
 
 			<div className="relative order-first mx-0 w-32 sm:w-44 lg:order-none lg:mx-auto lg:w-80 animate-fade-up [animation-delay:150ms]">
-				<div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-indigo-500/40 via-cyan-400/20 to-transparent blur-2xl" aria-hidden="true" />
-				<div className="relative rounded-[2rem] bg-gradient-to-br from-indigo-400/70 via-white/20 to-cyan-300/60 p-[2px]">
+				<div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-dusty-600/40 via-dusty-400/20 to-transparent blur-2xl" aria-hidden="true" />
+				<div className="relative rounded-[2rem] bg-gradient-to-br from-dusty-500/70 via-white/20 to-dusty-300/50 p-[2px]">
 					<img
 						src={profileImage}
 						alt={profile.name}

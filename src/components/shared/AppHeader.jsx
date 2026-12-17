@@ -49,8 +49,9 @@ const AppHeader = () => {
 		>
 			<Container className="flex h-16 sm:h-[4.5rem] items-center justify-between">
 				<Link to="/" className="group flex items-center gap-3" aria-label={`${profile.name}, home`}>
-					<span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 text-[0.95rem] font-bold text-white shadow-lg shadow-indigo-500/30">
-						SR
+					{/* Same as the browser tab icon: an orange S on a navy square, a little lighter than the page. */}
+					<span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-slate-800 text-xl font-semibold leading-none text-orange-500">
+						S
 					</span>
 					<span className="hidden sm:block text-[1.05rem] font-semibold tracking-tight text-slate-100 group-hover:text-white">
 						{profile.name}

@@ -68,7 +68,7 @@ export const Chip = ({ children, icon, className = '' }) => (
 
 const buttonStyles = {
 	primary:
-		'bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 hover:bg-indigo-400',
+		'border border-dusty-400/30 bg-dusty-600/40 text-white hover:border-dusty-400/50 hover:bg-dusty-600/60',
 	secondary:
 		'border border-white/15 bg-white/[0.04] text-slate-100 hover:border-white/30 hover:bg-white/[0.08]',
 	ghost: 'text-slate-300 hover:text-white hover:bg-white/[0.06]',
