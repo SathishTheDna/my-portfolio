@@ -5,8 +5,7 @@ import { Section } from '../ui';
 // Left column: short lead lines, each shown as its own paragraph.
 const lead = [
 	"I'm a Software Engineer with 6+ years of experience, focused on building solutions that create clear business value and reimagining workflows with Applied AI.",
-	'I naturally work like a one-person company providing a service to the company I work for, and I seek domain and industry knowledge as much as technical depth.',
-	"I make every decision with leadership's direction, clients' needs, and competitors in mind, be it a system architecture or a small feature.",
+	'I approach my career like a one-person company, where the company I work for is my client. That means I seek to understand its business, industry, clients, competitors and strategic direction as deeply as the technology we use. I make every decision with those in mind, be it a system architecture or a small feature.',
 ];
 
 // Right column: titled blocks. `text` is one paragraph, or a list of paragraphs.
@@ -22,16 +21,16 @@ const sections = [
 			// Breadth
 			"With AI in my daily workflow, picking up a new technology has become much easier. I'm not tied to any one tech stack. I pick what fits the problem, whether that's .NET, React, or something I haven't used before. With every stack I work on, I keep building my depth and understanding, which helps me in the next project.",
 			// Depth
-			'My experience with XR taught me to respect every millisecond, as we have only 13.9 ms to render each frame. When performance matters, I go right down to the hardware level, be it CPU and GPU load, memory bandwidth or latency. But I never build more than what the problem needs. If the goal is 10 miles away, I walk 10, not 20.',
+			'My experience with XR taught me to respect every millisecond. VR headsets typically need 72 FPS or more to feel smooth, which leaves only 13.9 ms to render each frame. When performance matters, I go right down to the hardware level, be it CPU and GPU load, memory bandwidth or latency. But I never build more than what the problem needs. If the goal is 10 miles away, I walk 10, not 20.',
 			// Building with AI
-			'For me, building with AI is like trading a small car for a Ferrari. The destination is the same, but the speed brings more responsibility. I set the checkpoints, and I make sure I meet them by slowing down or speeding up when necessary, and I take full accountability for what I ship.',
+			'For me, building with AI is like trading a small car for a Ferrari. The destination is the same, but the speed brings more responsibility. I set the checkpoints and keep all the work on one canvas, so everyone can see where things stand. I slow down or speed up when necessary, and I take full accountability for what I ship.',
 		],
 	},
 	{
-		title: 'What I Bring to a Team',
+		title: 'Beyond Work',
 		text: [
-			"I love hiking and archery. Archery taught me the difference between a thought and thinking. Thoughts and distractions will come. I don't get pulled into thinking about them. I consciously bring my attention back to the task at hand instead of engaging with those thoughts. That built my mental toughness. Hiking Norway's steep trails taught me to keep pushing when things get tough. I look within and focus on the next step. It built my resilience and pain tolerance. I carry these qualities with me to work.",
-			"I lead work end to end. I'm known for my structured way of working. I document all the work on one canvas, so stakeholders can track progress and everyone stays on the same page. I don't like limiting myself to one box. I love working with people across departments and disciplines. When I spot a real risk, inefficiency or organizational problem, I raise it boldly and early with the right people. We either align or fix it before it costs us.",
+			'I love being active as it recharges me. I play badminton and practice archery, competing in both regularly. I also enjoy hiking.',
+			"Sports shape me into a better person. They teach me qualities that can only be built through real experience. Archery taught me the difference between a thought and thinking, and what it really means to stay focused on the task at hand. Hiking Norway's steep trails taught me something I carry into my work. When I face a challenge I've never dealt with before, I sometimes doubt whether I can make it. I treat it like another hike. I look within and focus on one step at a time. Somehow, I always find my way through. These qualities I'm building are becoming second nature to me, both at work and beyond.",
 		],
 	},
 ];
