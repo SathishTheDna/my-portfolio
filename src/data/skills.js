@@ -62,7 +62,6 @@ export const skillsData = [
 					{ title: 'AI Agents', icon: <TbRobot /> },
 					{ title: 'MCP', icon: <TbPlugConnected />, level: 'core' },
 					{ title: 'Embeddings', icon: <TbVectorTriangle /> },
-					{ title: 'Vector Search', icon: <TbVectorTriangle /> },
 					{ title: 'Vercel AI SDK', icon: <SiVercel /> },
 				],
 			},
