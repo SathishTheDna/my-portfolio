@@ -5,7 +5,7 @@ import { Section } from '../ui';
 // Left column: short lead lines, each shown as its own paragraph.
 const lead = [
 	"I'm a Software Engineer with 6+ years of experience, focused on building solutions that create clear business value and reimagining workflows with Applied AI.",
-	'I approach my career like a one-person company, where the company I work for is my client. That means I seek to understand its business, industry, clients, competitors, and strategic direction as deeply as the technology I use. I make every decision with those in mind, be it a system architecture or a small feature.',
+	"I approach my career like running a one-person company, with my employer as my client. I keep myself up to date with the industry, our position in it, who we compete with, and where we're heading. I take this into account in every decision I make at work. I build my skills ahead of time so I'm ready when our business needs them.",
 ];
 
 // Right column: titled blocks. `text` is one paragraph, or a list of paragraphs.
@@ -28,15 +28,13 @@ const sections = [
 	},
 	{
 		title: 'Beyond Work',
-		text: [
-			'I love being active, as it recharges me. I play badminton and practice archery, and I compete in both regularly. But hiking is my favorite.',
-			"Sports shape me into a better person. They teach me qualities that can only be built through real experience. Archery taught me the difference between a thought and thinking, and what it really means to stay focused on the task at hand. Hiking Norway's steep trails taught me something I carry into my work. When I face a challenge I've never dealt with before, I sometimes doubt whether I can make it. I treat it like another hike. I look within and focus on one step at a time. Somehow, I always find my way through. I'm still learning from every game and every hike.",
-		],
+		text: "I love being active, as it recharges me. I play badminton and practice archery, and I compete in both regularly. I'm also an archery instructor. I've won several medals at regional and national archery championships and a few in regional badminton tournaments. Sports have shaped me into a better person. They keep me grounded and always give me something new to learn. But nothing beats a good hike.",
 	},
 ];
 
-// Keeps the last three words together, so a paragraph never ends with one or two words on their own line.
-const keepEndTogether = (text) => text.replace(/ (\S+) (\S+)$/, '\u00a0$1\u00a0$2');
+// Keeps the last two words together, so a paragraph never ends with one word on its own line.
+// (Locking three words pushed whole phrases down and left two short lines at the end.)
+const keepEndTogether = (text) => text.replace(/ (\S+)$/, '\u00a0$1');
 
 // Turns **marked** words into highlighted text.
 const withHighlights = (text) =>
